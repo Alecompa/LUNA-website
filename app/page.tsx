@@ -22,7 +22,7 @@ export default async function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <h1 id="hero-title">Laboratory for Underground Nuclear Astrophysics</h1>
+          <h1 id="hero-title">The nuclear reactions of&nbsp;stars, measured underground</h1>
           <p>
             LUNA measures the cross sections of nuclear reactions that occur in
             stars and in the Big Bang, at astrophysical energies, with
