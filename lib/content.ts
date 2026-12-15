@@ -25,17 +25,16 @@ export type Stage = {
   short: string;
   where: string;
   temperature: string;
-  color: string;
 };
 export const STAGES: Stage[] = [
-  { id: "bbn", name: "Big Bang nucleosynthesis", short: "Big Bang", where: "The first minutes", temperature: "≈ 1 GK", color: "#7c6cf2" },
-  { id: "pp", name: "p–p chain", short: "p–p chain", where: "The Sun and low-mass stars", temperature: "≈ 15 MK", color: "#e9a23b" },
-  { id: "cno", name: "CNO cycles", short: "CNO", where: "Massive stars, giants, novae", temperature: "20–80 MK", color: "#e2582f" },
-  { id: "nena", name: "NeNa & MgAl cycles", short: "NeNa · MgAl", where: "AGB stars, novae, globular clusters", temperature: "> 50 MK", color: "#c8325f" },
-  { id: "he", name: "Helium burning & s-process", short: "He · s-process", where: "AGB and massive stars", temperature: "0.1–0.3 GK", color: "#8a3fb0" },
-  { id: "c", name: "Carbon burning", short: "Carbon", where: "Massive stars, supernovae", temperature: "≈ 0.8 GK", color: "#3657c9" },
+  { id: "bbn", name: "Big Bang nucleosynthesis", short: "Big Bang", where: "The first minutes", temperature: "≈ 1 GK" },
+  { id: "pp", name: "p–p chain", short: "p–p chain", where: "The Sun and low-mass stars", temperature: "≈ 15 MK" },
+  { id: "cno", name: "CNO cycles", short: "CNO", where: "Massive stars, giants, novae", temperature: "20–80 MK" },
+  { id: "nena", name: "NeNa & MgAl cycles", short: "NeNa · MgAl", where: "AGB stars, novae, globular clusters", temperature: "> 50 MK" },
+  { id: "he", name: "Helium burning & s-process", short: "He · s-process", where: "AGB and massive stars", temperature: "0.1–0.3 GK" },
+  { id: "c", name: "Carbon burning", short: "Carbon", where: "Massive stars, supernovae", temperature: "≈ 0.8 GK" },
 ];
-export const METHODS_STAGE: Stage = { id: "methods", name: "Methods & instrumentation", short: "Methods", where: "", temperature: "", color: "#8b8b8b" };
+export const METHODS_STAGE: Stage = { id: "methods", name: "Methods & instrumentation", short: "Methods", where: "", temperature: "" };
 export const stageById = (id: StageId) =>
   id === "methods" ? METHODS_STAGE : STAGES.find((s) => s.id === id)!;
 
@@ -78,25 +77,14 @@ export const FIGURES = {
 export type FigureId = keyof typeof FIGURES;
 
 export const PHOTOS = {
-  hero: "/media/photos/luna-5258.webp",
-  tube: "/media/photos/source.webp",
-  hall: "/media/photos/accelerator.webp",
+  hero: "/media/photos/luna-5218.webp",
   luna400: "/media/photos/luna-5218.webp",
   collab: "/media/photos/collab-3.webp",
   collab2: "/media/photos/collab-2.webp",
 };
 
-export const facilityPhoto = (facility: string) =>
-  facility.startsWith("Bellotti") ? PHOTOS.hall : facility.includes("50") ? PHOTOS.tube : PHOTOS.luna400;
 
 // ------------------------------------------------------------ facilities
-export const SITE_FACTS = [
-  { value: "1.4 km", label: "of rock above the laboratory" },
-  { value: "10⁻⁶", label: "residual cosmic-ray muon flux" },
-  { value: "1991", label: "the first deep-underground accelerator lab" },
-  { value: "90+", label: "refereed publications" },
-];
-
 export type Facility = {
   id: string;
   name: string;

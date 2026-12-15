@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { asset, legacy } from "@/lib/site";
 import LegacyContent from "./legacy-content";
 
@@ -35,30 +36,30 @@ export default function NetworkCards() {
   // Retain each complete source description behind the concise card summary.
   const descriptions = legacy.pages.network.html.match(/<p>[\s\S]*?<\/p>/g) || [];
   return (
-    <section className="network-grid" aria-label="LUNA scientific networks">
+    <div className="network-grid">
       {networks.map((network, index) => (
         <article className="network-card" key={network.name}>
           <div className="network-logo">
             <img
-              className={network.name === "IReNA" ? "network-logo-square" : undefined}
+              className={network.name === "IReNA" ? "square" : undefined}
               src={asset(`/legacy/images/Network/${network.image}`)}
               alt={`${network.name} logo`}
             />
           </div>
           <div className="network-card-body">
             <span className="network-scope">{network.scope}</span>
-            <h2>{network.name}</h2>
-            <p className="network-summary">{network.summary}</p>
+            <h3>{network.name}</h3>
+            <p>{network.summary}</p>
             <details className="network-details">
               <summary>Network details</summary>
-              <LegacyContent html={descriptions[index] || ""} />
+              <LegacyContent html={descriptions[index] || ""} level={4} />
             </details>
-            <a className="network-link" href={network.href}>
-              {network.link} <span aria-hidden="true">↗</span>
+            <a className="text-link" href={network.href}>
+              {network.link} <ArrowUpRight size={16} aria-hidden />
             </a>
           </div>
         </article>
       ))}
-    </section>
+    </div>
   );
 }

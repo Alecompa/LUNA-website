@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { REACTION_TYPES, type Network, type Reaction } from "@/lib/networks";
 import { reactionHtml } from "@/lib/format";
 
@@ -21,19 +20,12 @@ const parts = (label: string) => {
 
 export default function NetworkChart({
   network,
-  color,
   exps,
 }: {
   network: Network;
-  color: string;
   exps: Record<string, ExpInfo>;
 }) {
   const [active, setActive] = useState<number | null>(null);
-  const [motion, setMotion] = useState(false);
-  useEffect(() => {
-    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setMotion(!q.matches);
-  }, []);
   useEffect(() => setActive(null), [network]);
 
   const { nodes, edges, width, height } = useMemo(() => {
@@ -88,10 +80,9 @@ export default function NetworkChart({
   const sel = active !== null ? edges[active] : null;
   const selExps = sel ? (sel.exps ?? []).map((id) => exps[id]).filter(Boolean) : [];
   const measured = edges.filter((e) => e.measured);
-  const style = { "--c": color } as React.CSSProperties;
 
   return (
-    <div className="net" style={style}>
+    <div className="net">
       <div className="net-chart">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Reaction network: ${network.title}`}>
           <defs>
@@ -100,9 +91,6 @@ export default function NetworkChart({
                 <path d="M0,1 L9,5 L0,9 z" className={`net-head ${k}`} />
               </marker>
             ))}
-            <filter id="net-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="3" />
-            </filter>
           </defs>
 
           {!network.schematic && (
@@ -126,7 +114,6 @@ export default function NetworkChart({
             const head = e.measured ? "hot" : e.planned ? "plan" : "muted";
             return (
               <g key={i} className={cls}>
-                {e.measured && <path d={e.d} className="net-halo" filter="url(#net-glow)" />}
                 <path d={e.d} className="net-line" markerEnd={`url(#arrow-${head})`} />
                 <path
                   d={e.d}
@@ -142,15 +129,6 @@ export default function NetworkChart({
             );
           })}
 
-          {/* Particles flowing along the main cycle */}
-          {motion &&
-            edges.map((e, i) =>
-              e.flow ? (
-                <circle key={`p${i}`} r={3.2} className="net-particle">
-                  <animateMotion dur={`${(1.1 + e.len / 130).toFixed(2)}s`} begin={`${((i * 0.37) % 2).toFixed(2)}s`} repeatCount="indefinite" path={e.d} />
-                </circle>
-              ) : null,
-            )}
 
           {/* Nuclides */}
           {nodes.map((n) => {
@@ -158,7 +136,7 @@ export default function NetworkChart({
             const [x, y] = n.xy;
             return (
               <g key={n.id} className={`net-node ${n.unstable ? "unstable" : ""} ${n.compound ? "compound" : ""}`} transform={`translate(${x - BOX / 2},${y - BOX / 2})`}>
-                <rect width={BOX} height={BOX} rx={10} />
+                <rect width={BOX} height={BOX} rx={4} />
                 <text x={BOX / 2} y={BOX / 2 + 6} textAnchor="middle">
                   {a && <tspan className="net-a" dy={-6}>{a}</tspan>}
                   <tspan dy={a ? 6 : 0}>{el}</tspan>
@@ -170,14 +148,13 @@ export default function NetworkChart({
           {/* Label of the active reaction */}
           {sel && (
             <g className="net-tag" transform={`translate(${sel.mid[0]},${sel.mid[1]})`} pointerEvents="none">
-              <rect x={-sel.label.length * 3.9 - 10} y={-15} width={sel.label.length * 7.8 + 20} height={26} rx={13} />
+              <rect x={-sel.label.length * 3.9 - 10} y={-15} width={sel.label.length * 7.8 + 20} height={26} rx={4} />
               <text textAnchor="middle" y={4}>{sel.label}</text>
             </g>
           )}
         </svg>
         <ul className="net-legend" aria-label="Legend">
           <li><i className="lg measured" />Measured at LUNA</li>
-          <li><i className="lg live" />Data taking now</li>
           <li><i className="lg planned" />Planned</li>
           <li><i className="lg beta" />β decay</li>
           <li><i className="lg box-u" />Unstable nucleus</li>
@@ -187,19 +164,17 @@ export default function NetworkChart({
       <aside className="net-info" aria-live="polite">
         {sel ? (
           <>
-            <span className="label">{REACTION_TYPES[sel.type]}</span>
+            <span className="net-kind">{REACTION_TYPES[sel.type]}</span>
             <h3 dangerouslySetInnerHTML={{ __html: sel.label }} />
-            <div className="net-status">
-              {sel.live ? (
-                <span className="chip chip-live"><i />Data taking</span>
-              ) : sel.measured ? (
-                <span className="chip">Measured at LUNA</span>
-              ) : sel.planned ? (
-                <span className="chip">Planned or under way</span>
-              ) : (
-                <span className="chip">Not measured by LUNA</span>
-              )}
-            </div>
+            <span className={sel.live ? "status ongoing" : "status"}>
+              {sel.live
+                ? "Ongoing at LUNA"
+                : sel.measured
+                  ? "Measured at LUNA"
+                  : sel.planned
+                    ? "Planned or under way"
+                    : "Not measured by LUNA"}
+            </span>
             {selExps.map((e) => (
               <Link key={e.id} href={`/experiments/${e.id}/`} className="net-exp">
                 <span>
@@ -207,21 +182,19 @@ export default function NetworkChart({
                   <small>{e.facility} · {e.status === "ongoing" ? "ongoing" : "completed"}</small>
                   {e.result && <em>{e.result}</em>}
                 </span>
-                <ArrowUpRight size={16} />
               </Link>
             ))}
-            <button className="link net-back" onClick={() => setActive(null)}>← Back to overview</button>
+            <button className="net-back" onClick={() => setActive(null)}>Back to the overview</button>
           </>
         ) : (
           <>
-            <span className="label">Reaction network</span>
+            <span className="net-kind">Reaction network</span>
             <h3>{network.title}</h3>
             <p>{network.text}</p>
-            <p className="net-hint">Hover or tap an arrow to see the reaction and the LUNA measurement behind it.</p>
-            <div className="net-chips">
+            <p>Select an arrow, or a reaction below, to see the LUNA measurement behind it.</p>
+            <div className="net-reactions">
               {measured.map((e) => (
-                <button key={e.label} className={`chip ${e.live ? "chip-live" : ""}`} onClick={() => setActive(edges.indexOf(e))}>
-                  {e.live && <i />}
+                <button key={e.label} className={e.live ? "live" : undefined} onClick={() => setActive(edges.indexOf(e))}>
                   {e.label}
                 </button>
               ))}

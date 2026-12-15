@@ -1,6 +1,6 @@
 # LUNA website
 
-The LUNA collaboration website, built on the existing Next.js / React / Tailwind project. It exports a complete static HTML site with local CSS, JavaScript, images, fonts and reaction-rate downloads.
+The LUNA collaboration website, built with Next.js and React, styled with one plain CSS file. It exports a complete static HTML site with local CSS, JavaScript, images, fonts and reaction-rate downloads.
 
 - GitHub: https://github.com/Alecompa/LUNA-website
 - Testing deployment: https://luna-website-pi.vercel.app

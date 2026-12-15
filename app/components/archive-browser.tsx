@@ -10,17 +10,22 @@ export default function ArchiveBrowser({ sections, kind }: { sections: Section[]
   return (
     <>
       <div className="toolbar">
-        <span className="count" style={{ margin: 0 }}>{visible.length} years</span>
-        <input type="search" className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Author, supervisor, reaction" aria-label={`Search ${kind}`} />
+        <span className="count">{visible.length} years</span>
+        <input type="search" className="field" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Author, supervisor, reaction" aria-label={`Search ${kind}`} />
       </div>
       <div className="pub-list">
         {visible.map((s) => (
           <section className="pub-year" key={s.year}>
             <h2>{s.year}</h2>
-            <LegacyContent html={s.html} className="archive" />
+            <LegacyContent html={s.html} level={3} className="archive" />
           </section>
         ))}
-        {!visible.length && <div className="empty-state">Nothing matches.</div>}
+        {!visible.length && (
+          <div className="empty-state">
+            Nothing matches this search.
+            <button onClick={() => setQuery("")}>Clear search</button>
+          </div>
+        )}
       </div>
     </>
   );

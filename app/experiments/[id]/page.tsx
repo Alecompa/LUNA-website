@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { experiments, experimentById, asset } from "@/lib/site";
+import { experiments, experimentById, asset, rateFor } from "@/lib/site";
 import { FIGURES, stageById } from "@/lib/content";
 import { publicationsFor } from "@/lib/publications";
-import { PageHead, Fig, Rx, StageChip, StatusChip } from "@/app/components/ui";
+import { PageHead, Fig, Rx, Status } from "@/app/components/ui";
 import LegacyContent from "@/app/components/legacy-content";
 
 export const dynamicParams = false;
@@ -27,30 +26,27 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
   const pubs = publicationsFor(e.id);
   const figs = (e.figures ?? []).map((f) => FIGURES[f]);
   const siblings = experiments.filter((x) => x.name === e.name && x.id !== e.id);
+  const rate = rateFor(e.name);
   return (
     <>
       <PageHead crumbs={[["Experiments", "/experiments/"], [e.name]]} title={<Rx html={e.title} />}>
-        <div className="meta">
-          <StatusChip status={e.status} />
-          <StageChip id={e.stage} />
-          <span className="chip">{e.facility}</span>
-        </div>
+        <p className="meta">
+          <Status status={e.status} />
+          <span>{stage.name}</span>
+          <span>{e.facility}</span>
+        </p>
       </PageHead>
-      <div className="shell detail">
-        <article style={{ "--c": stage.color } as React.CSSProperties}>
+      <div className="shell detail page-end">
+        <article>
           {e.result && (
             <div className="result">
-              <span className="label">Key result</span>
+              <h2>Key result</h2>
               <p>{e.result}</p>
             </div>
           )}
-          {e.image && (
-            <div style={{ marginBottom: 40 }}>
-              <img src={asset(e.image)} alt={`Setup for ${e.name}`} style={{ width: "100%", borderRadius: 14, maxHeight: 520, objectFit: "cover" }} />
-            </div>
-          )}
+          {e.image && <img className="detail-photo" src={asset(e.image)} alt={`Setup for ${e.name}`} />}
           {figs.length > 0 && (
-            <div className={`detail-figs ${figs.length > 1 ? "two" : ""}`}>
+            <div className={figs.length > 1 ? "detail-figs two" : "detail-figs"}>
               {figs.map((f) => <Fig key={f.src} figure={f} />)}
             </div>
           )}
@@ -61,8 +57,8 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
               <div className="related">
                 {pubs.map((p) => (
                   <Link key={p.slug} href={`/publications/${p.slug}/`}>
-                    <Rx as="span" html={p.titleHtml} className="h4" />
-                    <div className="pub-meta" style={{ marginTop: 4 }}>{p.journal}</div>
+                    <Rx as="strong" html={p.titleHtml} />
+                    <span>{p.journal}</span>
                   </Link>
                 ))}
               </div>
@@ -71,20 +67,25 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
         </article>
         <aside>
           <dl className="facts">
-            <div><dt>Status</dt><dd>{e.status === "ongoing" ? "Data taking" : "Completed"}</dd></div>
+            <div><dt>Status</dt><dd>{e.status === "ongoing" ? "Ongoing" : "Completed"}</dd></div>
             <div><dt>Facility</dt><dd>{e.facility}</dd></div>
             <div><dt>Burning stage</dt><dd>{stage.name}</dd></div>
             {stage.temperature && <div><dt>Temperature</dt><dd>{stage.temperature}</dd></div>}
             {e.energies && <div><dt>Energies</dt><dd>{e.energies}</dd></div>}
             {e.technique && <div><dt>Technique</dt><dd>{e.technique}</dd></div>}
-            {e.pi && <div><dt>{e.pi.match(/,| and |\//) ? "PIs" : "PI"}</dt><dd>{e.pi}</dd></div>}
+            {e.pi && <div><dt>{e.pi.match(/,| and |\//) ? "Principal investigators" : "Principal investigator"}</dt><dd>{e.pi}</dd></div>}
           </dl>
-          {siblings.map((s) => (
-            <Link key={s.id} href={`/experiments/${s.id}/`} className="link">
-              Also at {s.facility} <ArrowUpRight size={15} />
-            </Link>
-          ))}
-          <Link href="/experiments/" className="link"><ArrowLeft size={15} /> All experiments</Link>
+          {rate && (
+            <Link className="btn btn-primary" href={`/reaction-rates/?rate=${rate.id}`}>Reaction rate table</Link>
+          )}
+          <div className="aside-links">
+            {siblings.map((s) => (
+              <Link key={s.id} href={`/experiments/${s.id}/`} className="text-link">
+                Same reaction at {s.facility}
+              </Link>
+            ))}
+            <Link href="/experiments/" className="back-link">All experiments</Link>
+          </div>
         </aside>
       </div>
     </>

@@ -4,15 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { asset } from "@/lib/paths";
+
 const links = [
-  ["About", "/about/"],
   ["Experiments", "/experiments/"],
-  ["Facilities", "/facilities/"],
   ["Publications", "/publications/"],
-  ["Data", "/reaction-rates/"],
+  ["Reaction rates", "/reaction-rates/"],
+  ["Facilities", "/facilities/"],
   ["Collaboration", "/collaboration/"],
   ["News", "/news/"],
+  ["About", "/about/"],
+  ["Contact", "/contact/"],
 ];
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -22,7 +25,7 @@ export default function Header() {
     <header className="site-header">
       <div className="shell header-inner">
         <Link href="/" className="brand" aria-label="LUNA home" onClick={() => setOpen(false)}>
-          <img src={asset("/logo_v5h.png")} alt="LUNA" width="88" height="35" />
+          <img src={asset("/logo_v5h.png")} alt="LUNA" width="88" height="42" />
         </Link>
         <button
           className="menu-toggle"
@@ -31,7 +34,7 @@ export default function Header() {
           aria-controls="main-nav"
           aria-label={open ? "Close menu" : "Open menu"}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
         <nav id="main-nav" aria-label="Main" className={open ? "nav is-open" : "nav"}>
           {links.map(([name, href]) => (
@@ -39,9 +42,6 @@ export default function Header() {
               {name}
             </Link>
           ))}
-          <Link className="nav-cta" href="/contact/" aria-current={current("/contact/")} onClick={() => setOpen(false)}>
-            Contact
-          </Link>
         </nav>
       </div>
     </header>

@@ -4,7 +4,7 @@ import { NETWORKS } from "@/lib/networks";
 import StageExplorer, { type StageColumn } from "./stage-explorer";
 import type { ExpInfo } from "./network-chart";
 
-/** The programme laid out along the life of a star, coolest to hottest. */
+/** The programme by burning stage: the Big Bang, then stellar stages in order of ignition. */
 export default function StageMap() {
   const columns: StageColumn[] = STAGES.map((s) => ({
     ...s,

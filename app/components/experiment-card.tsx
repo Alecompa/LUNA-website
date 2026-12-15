@@ -1,23 +1,19 @@
 import Link from "next/link";
-import { asset } from "@/lib/paths";
 import type { Experiment } from "@/lib/site";
-import { Glyph, Rx, StageChip, StatusChip } from "./ui";
-import { facilityPhoto } from "@/lib/content";
+import { stageById } from "@/lib/content";
+import { Rx, Status } from "./ui";
 
+/** A text card for one experiment: status, reaction, stage and facility. */
 export default function ExperimentCard({ e }: { e: Experiment }) {
   return (
-    <Link href={`/experiments/${e.id}/`} className="card exp-card">
-      <div className="card-media">
-        {e.image ? <img src={asset(e.image)} alt="" loading="lazy" /> : <Glyph html={e.title} stage={e.stage} photo={facilityPhoto(e.facility)} />}
-      </div>
-      <div className="card-body">
-        <div className="card-top">
-          <StageChip id={e.stage} />
-          <StatusChip status={e.status} />
-        </div>
-        <Rx as="h3" html={e.title} />
-        <p>{e.facility}{e.pi ? ` · PI ${e.pi}` : ""}</p>
-      </div>
+    <Link href={`/experiments/${e.id}/`} className="exp-card">
+      <Status status={e.status} />
+      <Rx html={e.title} className="rx" />
+      <span className="where">
+        {stageById(e.stage).name}
+        <br />
+        {e.facility}
+      </span>
     </Link>
   );
 }

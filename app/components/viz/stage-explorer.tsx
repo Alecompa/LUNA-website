@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { Stage, StageId } from "@/lib/content";
@@ -9,10 +9,9 @@ import NetworkChart, { type ExpInfo } from "./network-chart";
 
 export type StageColumn = Stage & { items: { id: string; title: string; live: boolean }[] };
 
-/** Stage columns that open an interactive reaction network underneath. */
+/** Stage columns; each opens its reaction network underneath. */
 export default function StageExplorer({ columns, exps }: { columns: StageColumn[]; exps: Record<string, ExpInfo> }) {
   const [open, setOpen] = useState<StageId | null>(null);
-  const panel = useRef<HTMLDivElement>(null);
   const current = columns.find((c) => c.id === open);
   const network = open ? networkFor(open) : undefined;
 
@@ -22,63 +21,43 @@ export default function StageExplorer({ columns, exps }: { columns: StageColumn[
     if (q && columns.some((c) => c.id === q)) setOpen(q as StageId);
   }, [columns]);
 
-  const toggle = (id: StageId) => {
-    const next = open === id ? null : id;
-    setOpen(next);
-    if (next) {
-      // Bring the opened chart into view once it starts expanding.
-      window.setTimeout(() => {
-        const r = panel.current?.getBoundingClientRect();
-        if (r && r.top > window.innerHeight * 0.55) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
-    }
-  };
-
   return (
     <>
       <div className="stages">
         {columns.map((s) => (
-          <section
-            key={s.id}
-            className={`stage ${open === s.id ? "open" : ""} ${open && open !== s.id ? "muted-col" : ""}`}
-            style={{ "--c": s.color } as React.CSSProperties}
-          >
+          <section key={s.id} className={open === s.id ? "stage open" : "stage"} aria-label={s.name}>
             <button
               className="stage-toggle"
               aria-expanded={open === s.id}
               aria-controls="stage-network"
-              onClick={() => toggle(s.id)}
+              onClick={() => setOpen(open === s.id ? null : s.id)}
             >
               <span className="t">{s.temperature}</span>
               <h3>{s.name}</h3>
               <p>{s.where}</p>
               <span className="stage-cta">
-                {open === s.id ? "Close network" : "Explore network"} <ChevronDown size={14} />
+                {open === s.id ? "Close network" : "Show network"} <ChevronDown size={15} aria-hidden />
               </span>
             </button>
-            <ul>
-              {s.items.map((e) => (
-                <li key={e.id}>
-                  <Link
-                    href={`/experiments/${e.id}/`}
-                    className={e.live ? "live" : undefined}
-                    dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) }}
-                  />
-                </li>
-              ))}
-            </ul>
+            {s.items.length > 0 && (
+              <ul>
+                {s.items.map((e) => (
+                  <li key={e.id}>
+                    <Link
+                      href={`/experiments/${e.id}/`}
+                      className={e.live ? "live" : undefined}
+                      dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) + (e.live ? " · ongoing" : "") }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         ))}
       </div>
-      <div className="temp-axis" aria-hidden>
-        <span>cooler</span>
-        <span />
-        <span>hotter</span>
-      </div>
-      <div id="stage-network" ref={panel} className={`stage-panel ${network ? "is-open" : ""}`} aria-hidden={!network}>
-        <div>
-          {network && current && <NetworkChart network={network} color={current.color} exps={exps} />}
-        </div>
+      <p className="stage-note">Temperatures are typical burning temperatures (MK = 10⁶ K, GK = 10⁹ K).</p>
+      <div id="stage-network" className="stage-panel" hidden={!network}>
+        {network && current && <NetworkChart network={network} exps={exps} />}
       </div>
     </>
   );

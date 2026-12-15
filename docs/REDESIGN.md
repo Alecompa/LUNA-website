@@ -1,17 +1,17 @@
 # 2026 redesign
 
-Branch `redesign/modern-site`. Same Next.js static export, new information architecture and visual system.
+Same Next.js static export, new information architecture (branch `redesign/modern-site`) and, from December 2026, a plain institutional visual system (branch `redesign/institute`).
 
 ## Site map
 
 | Route | Content |
 | --- | --- |
-| `/` | Hero, latest paper, ongoing experiments, programme by burning stage, why underground, highlights, data, news, collaboration |
-| `/about/` | Gamow window, underground background, burning networks, timeline, open questions (replaces the old About text) |
+| `/` | Hero, shortcuts to publications, reaction rates and experiments, ongoing experiments, latest papers, rates, why underground, news, collaboration |
+| `/about/` | Gamow window, underground background, burning stages with their reaction networks (`?network=cno#networks` opens one), timeline, open questions |
 | `/experiments/`, `/experiments/[id]/` | Filter by burning stage and facility; detail pages with key result, facts panel, review figures and linked papers |
 | `/facilities/` | Bellotti IBF, LUNA 400 kV, LUNA 50 kV with specifications; merges the old `/resources/50-kv`, `/resources/400-kv` and `/experiments/future` pages |
 | `/publications/`, `/publications/[slug]/` | One page per paper (98) with figure, summary, authors, related experiment; the Nature deuterium story lives on its paper page |
-| `/reaction-rates/` | Unchanged explorer, restyled |
+| `/reaction-rates/` | Rate explorer; `?rate=<id>` opens a table; method and reference shown with the downloads; catalogue-only reactions link to their experiment |
 | `/collaboration/` | Institutions parsed from the archive, networks (merges `/network/`) |
 | `/theses/`, `/work-with-us/`, `/news/`, `/contact/` | Restyled archive content |
 
@@ -34,10 +34,17 @@ Every figure carries a caption and source credit. **Before public release, confi
 
 ## Design system
 
-Palette (fixed): Pearl `#F7F6F6` background, Silver mist `#ECEBEB` panels, Bianco `#FFFFFF` cards/tables/fields, Rosso LUNA `#AF2F37` accents (hover `#90272D`), Carbone `#222222` text, footer and dark sections, Grigio medio `#666666` notes, borders `#DEDFD9`. Burning-stage hues in `STAGES` are used only to encode data.
+Plain, institutional and print-like: white cards on a pale page, one red accent, one typeface, no decoration. It is meant to be easy to keep consistent: new pages should reuse the classes below instead of adding new styles.
 
-Tokens are CSS variables at the top of `app/globals.css`. System font stack, no external fonts or CDNs.
+- **Palette (fixed):** `#222222` text, footer and dark hero; `#AF2F37` accent (hover `#90272D`); `#F7F6F6` page; `#ECEBEB` panels; `#FFFFFF` cards, tables and fields. Muted text and rules are mixed from the text colour (`--muted`, `--rule`). There are no per-stage colours: stages are named in text.
+- **Type:** Hanken Grotesk (variable, self-hosted in `app/fonts/`, OFL), falling back to Helvetica/Arial, which also supply Greek letters. Body 17 px, headings 600 weight, no uppercase labels or eyebrows.
+- **Styles:** a single plain CSS file, `app/globals.css`, with tokens at the top and sections per component. No Tailwind, PostCSS or CSS-in-JS, and no inline `style` attributes in components.
+- **Motion:** none beyond colour changes on hover. No hover lifts, glows, gradients, blur or animated diagrams.
+- **Icons:** lucide-react only: menu, close, chevrons, download, and an arrow on external links.
+- **Status:** "Ongoing" is set in the accent colour; "Completed" is plain text.
 
-## Adding interactive or 3D content
+Shared building blocks live in `app/components/ui.tsx` (`PageHead`, `Fig`, `Rx`, `StageTag`, `Status`). Archive HTML goes through `LegacyContent`, which re-levels its headings to fit the page outline (`level` prop).
 
-`app/components/viz/viz-slot.tsx` is the mount point. Wrap static fallback markup in `<VizSlot scene="name">…</VizSlot>` and register a loader in its `scenes` map. The scene is code-split and only fetched in the browser when the slot scrolls into view, so libraries like three.js never affect the static HTML or first paint. The home-page stage map already sits in a slot (`scene="stage-map"`) as the first candidate.
+## Checks
+
+`npm run export:html` runs the content checks, the static build and the link check, and writes `exports/luna-website-html.zip`. `npm run typecheck` and `npm run lint` should both be clean.

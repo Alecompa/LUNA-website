@@ -8,9 +8,9 @@ export default function Experiments() {
       <PageHead
         crumbs={[["Experiments"]]}
         title="Experiments"
-        lead={`${experiments.length} campaigns across three accelerators, from Big Bang nucleosynthesis to carbon burning.`}
+        lead={`${experiments.length} campaigns at three accelerators, from Big Bang nucleosynthesis to carbon burning.`}
       />
-      <section className="shell" style={{ paddingBottom: 112 }}>
+      <section className="shell page-end" aria-label="All experiments">
         <ExperimentBrowser items={experiments} />
       </section>
     </>

@@ -6,7 +6,7 @@ export default function WorkWithUs() {
   return (
     <>
       <PageHead crumbs={[["Collaboration", "/collaboration/"], ["Work with us"]]} title="Work with us" lead="Thesis projects, PhD studentships and postdoctoral fellowships. Check the linked institutions for current calls." />
-      <div className="shell" style={{ paddingBottom: 112 }}>
+      <div className="shell page-end">
         <LegacyContent html={legacy.pages["work-with-us"].html} />
       </div>
     </>

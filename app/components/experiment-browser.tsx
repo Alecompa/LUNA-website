@@ -6,9 +6,8 @@ import type { Experiment } from "@/lib/site";
 import { reactionHtml } from "@/lib/format";
 import ExperimentCard from "./experiment-card";
 
-const FACILITIES = ["Bellotti IBF", "LUNA 400 kV", "LUNA 50 kV"];
-
 export default function ExperimentBrowser({ items }: { items: Experiment[] }) {
+  const facilities = useMemo(() => [...new Set(items.map((e) => e.facility))].sort(), [items]);
   const [stage, setStage] = useState("all");
   const [facility, setFacility] = useState("all");
   const [query, setQuery] = useState("");
@@ -16,56 +15,69 @@ export default function ExperimentBrowser({ items }: { items: Experiment[] }) {
     const h = window.location.hash.slice(1);
     if (STAGES.some((s) => s.id === h)) setStage(h);
   }, []);
-  const match = (e: Experiment) =>
-    (stage === "all" || e.stage === stage) &&
-    (facility === "all" || e.facility === facility) &&
-    `${e.name} ${e.pi} ${e.facility}`.toLowerCase().includes(query.toLowerCase());
-  const ongoing = useMemo(() => items.filter((e) => e.status === "ongoing" && match(e)), [items, stage, facility, query]); // eslint-disable-line react-hooks/exhaustive-deps
-  const past = useMemo(() => items.filter((e) => e.status === "past" && match(e)), [items, stage, facility, query]); // eslint-disable-line react-hooks/exhaustive-deps
+  const filtered = useMemo(() => {
+    const q = query.toLowerCase();
+    return items.filter(
+      (e) =>
+        (stage === "all" || e.stage === stage) &&
+        (facility === "all" || e.facility === facility) &&
+        `${e.name} ${e.pi} ${e.facility}`.toLowerCase().includes(q),
+    );
+  }, [items, stage, facility, query]);
+  const ongoing = filtered.filter((e) => e.status === "ongoing");
+  const past = filtered.filter((e) => e.status === "past");
+  const reset = () => {
+    setStage("all");
+    setFacility("all");
+    setQuery("");
+  };
   return (
     <>
       <div className="toolbar">
-        <div className="seg" role="group" aria-label="Burning stage">
-          <button aria-pressed={stage === "all"} onClick={() => setStage("all")}>All</button>
+        <div className="filters" role="group" aria-label="Burning stage">
+          <button aria-pressed={stage === "all"} onClick={() => setStage("all")}>All stages</button>
           {STAGES.map((s) => (
-            <button
-              key={s.id}
-              aria-pressed={stage === s.id}
-              onClick={() => setStage(s.id)}
-              style={{ "--c": s.color } as React.CSSProperties}
-            >
-              <i />
+            <button key={s.id} aria-pressed={stage === s.id} onClick={() => setStage(s.id)}>
               {s.short}
             </button>
           ))}
         </div>
-        <div className="seg" style={{ gap: 8 }}>
-          <select className="select" value={facility} onChange={(e) => setFacility(e.target.value)} aria-label="Facility">
+        <div className="fields">
+          <select className="field" value={facility} onChange={(e) => setFacility(e.target.value)} aria-label="Facility">
             <option value="all">All facilities</option>
-            {FACILITIES.map((f) => <option key={f}>{f}</option>)}
+            {facilities.map((f) => <option key={f}>{f}</option>)}
           </select>
-          <input className="search" placeholder="Search reaction or PI" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search experiments" />
+          <input type="search" className="field" placeholder="Search reaction or PI" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search experiments" />
         </div>
       </div>
 
       {ongoing.length > 0 && (
         <>
-          <h2 className="block-title" style={{ marginTop: 24 }} id="ongoing">Ongoing · {ongoing.length}</h2>
-          <div className="exp-grid">
+          <h2 className="block-title" id="ongoing">Ongoing ({ongoing.length})</h2>
+          <div className="exp-cards">
             {ongoing.map((e) => <ExperimentCard key={e.id} e={e} />)}
           </div>
         </>
       )}
-      <h2 className="block-title" id="past">Completed · {past.length}</h2>
-      <div className="exp-list">
-        {past.map((e) => (
-          <Link key={e.id} href={`/experiments/${e.id}/`} className="exp-mini" style={{ "--c": stageById(e.stage).color } as React.CSSProperties}>
-            <strong dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) }} />
-            <span><i />{stageById(e.stage).short} · {e.facility}</span>
-          </Link>
-        ))}
-        {!past.length && !ongoing.length && <div className="empty-state">No experiments match.</div>}
-      </div>
+      {past.length > 0 && (
+        <>
+          <h2 className="block-title" id="past">Completed ({past.length})</h2>
+          <div className="exp-list">
+            {past.map((e) => (
+              <Link key={e.id} href={`/experiments/${e.id}/`} className="exp-row">
+                <strong dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) }} />
+                <span>{stageById(e.stage).name} · {e.facility}</span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+      {!filtered.length && (
+        <div className="empty-state">
+          No experiments match these filters.
+          <button onClick={reset}>Clear filters</button>
+        </div>
+      )}
     </>
   );
 }

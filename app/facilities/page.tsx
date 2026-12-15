@@ -12,18 +12,16 @@ export default function Facilities() {
         title="Facilities"
         lead="Two accelerators in operation in the LNGS underground halls, and the pilot machine that started it all."
       />
-      <div className="shell" style={{ paddingBottom: 72 }}>
+      <div className="shell page-end">
         {FACILITIES.map((f) => (
-          <section key={f.id} id={f.id} className="facility">
-            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <section key={f.id} id={f.id} className="facility" aria-labelledby={`h-${f.id}`}>
+            <div className="facility-figs">
               <div className="facility-media"><img src={asset(f.image)} alt={f.name} loading="lazy" /></div>
               {f.figure && <Fig figure={FIGURES[f.figure]} />}
             </div>
             <div>
-              <div style={{ display: "flex", gap: 8 }}>
-                <span className={f.status === "operating" ? "chip chip-live" : "chip"}><i />{f.years}</span>
-              </div>
-              <h2 className="h2">{f.name}</h2>
+              <span className="years">{f.years}</span>
+              <h2 className="h2" id={`h-${f.id}`}>{f.name}</h2>
               <p>{f.lead}</p>
               <dl className="spec">
                 {f.specs.map(([k, v]) => (
@@ -31,27 +29,33 @@ export default function Facilities() {
                 ))}
               </dl>
               {f.paper && (
-                <a className="link" href={f.paper.href} style={{ marginTop: 20 }}>
-                  {f.paper.label} <ArrowUpRight size={15} />
+                <a className="text-link" href={f.paper.href}>
+                  {f.paper.label} <ArrowUpRight size={16} aria-hidden />
                 </a>
               )}
               {f.id === "bellotti" && (
                 <details className="more">
                   <summary>Original facility proposal</summary>
                   <div>
-                    <p className="notice" style={{ marginBottom: 16 }}>Written before installation; the facility was inaugurated in October 2023.</p>
-                    <LegacyContent html={legacy.pages.future.html} />
+                    <p className="notice">Written before installation; the facility was inaugurated in October 2023.</p>
+                    <LegacyContent html={legacy.pages.future.html} level={3} />
                   </div>
                 </details>
               )}
             </div>
           </section>
         ))}
-      </div>
-      <section className="section panel-bg">
-        <div className="shell">
-          <span className="label">Setups</span>
-          <h2 className="h2" style={{ margin: "14px 0 40px" }}>Targets and detectors</h2>
+
+        <section className="section" aria-labelledby="h-setups">
+          <div className="section-head">
+            <div>
+              <h2 className="h2" id="h-setups">Targets and detectors</h2>
+              <p>
+                The ¹²C/¹³C campaign combined LUNA data with measurements at the
+                shallow-underground Felsenkeller laboratory in Dresden.
+              </p>
+            </div>
+          </div>
           <div className="grid-3">
             <Fig figure={FIGURES.bgo} />
             <Fig figure={FIGURES.particles} />
@@ -60,11 +64,8 @@ export default function Facilities() {
             <Fig figure={FIGURES.nealpha} />
             <Fig figure={FIGURES.beamlines} />
           </div>
-          <p className="muted" style={{ marginTop: 40, fontSize: 14 }}>
-            The ¹²C/¹³C campaign combined LUNA data with measurements at the shallow-underground Felsenkeller laboratory in Dresden.
-          </p>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

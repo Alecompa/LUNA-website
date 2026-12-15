@@ -4,6 +4,7 @@ import { asset } from "@/lib/paths";
 import { reactionHtml } from "@/lib/format";
 import Zoomable from "./zoomable";
 
+/** A reaction written with superscript mass numbers, e.g. 14N(p,γ)15O. */
 export const Rx = ({
   html,
   as: Tag = "span",
@@ -19,50 +20,43 @@ export const Rx = ({
   />
 );
 
-export const StageChip = ({ id }: { id: StageId }) => {
-  const s = stageById(id);
-  return (
-    <span className="chip" style={{ "--c": s.color } as React.CSSProperties}>
-      <i />
-      {s.short}
-    </span>
-  );
-};
+/** Burning stage, as plain text. */
+export const StageTag = ({ id }: { id: StageId }) => (
+  <span className="tag">{stageById(id).name}</span>
+);
 
-export const StatusChip = ({ status }: { status: string }) =>
+/** Experiment status, as plain text; ongoing work is set in the accent colour. */
+export const Status = ({ status }: { status: string }) =>
   status === "ongoing" ? (
-    <span className="chip chip-live">
-      <i />
-      Ongoing
-    </span>
+    <span className="status ongoing">Ongoing</span>
   ) : (
-    <span className="chip">Completed</span>
+    <span className="status">Completed</span>
   );
 
 export function PageHead({
   crumbs = [],
   title,
   lead,
-  night,
   children,
 }: {
   crumbs?: [string, string?][];
   title: React.ReactNode;
   lead?: React.ReactNode;
-  night?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <header className={night ? "page-head page-head-night" : "page-head"}>
+    <header className="page-head">
       <div className="shell">
-        <nav className="crumbs label" aria-label="Breadcrumb">
-          <Link href="/">LUNA</Link>
-          {crumbs.map(([label, href]) => (
-            <span key={label} className="contents">
-              <span aria-hidden>/</span>
-              {href ? <Link href={href}>{label}</Link> : <span>{label}</span>}
-            </span>
-          ))}
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          {crumbs.map(([label, href]) => [
+            <span key={`${label}-sep`} aria-hidden>/</span>,
+            href ? (
+              <Link key={label} href={href}>{label}</Link>
+            ) : (
+              <span key={label} aria-current="page">{label}</span>
+            ),
+          ])}
         </nav>
         <h1 className="h1">{title}</h1>
         {lead && <p className="lead">{lead}</p>}
@@ -72,6 +66,7 @@ export function PageHead({
   );
 }
 
+/** A numbered review figure or archive image, shown whole, with its source. */
 export function Fig({
   figure,
   cover,
@@ -102,13 +97,3 @@ export function Fig({
     </figure>
   );
 }
-
-/** Reaction label over a darkened facility photo, for items without imagery. */
-export const Glyph = ({ html, stage, photo }: { html: string; stage: StageId; photo?: string }) => (
-  <div
-    className="glyph"
-    style={{ "--c": stageById(stage).color, backgroundImage: photo ? `url(${asset(photo)})` : undefined } as React.CSSProperties}
-  >
-    <span dangerouslySetInnerHTML={{ __html: reactionHtml(html) }} />
-  </div>
-);

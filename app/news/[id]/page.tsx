@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { allNews } from "@/lib/news";
 import { formatDate } from "@/lib/format";
 import { plainTitle } from "@/lib/site";
@@ -21,10 +20,17 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
   if (!n) notFound();
   return (
     <>
-      <PageHead crumbs={[["News", "/news/"], [formatDate(n.date)]]} title={<span dangerouslySetInnerHTML={{ __html: n.title }} />} />
-      <article className="shell" style={{ paddingBottom: 112 }}>
+      <PageHead
+        crumbs={[["News", "/news/"], [formatDate(n.date)]]}
+        title={<span dangerouslySetInnerHTML={{ __html: n.title }} />}
+      >
+        <p className="meta"><time dateTime={n.date}>{formatDate(n.date)}</time></p>
+      </PageHead>
+      <article className="shell page-end">
         <LegacyContent html={n.html ?? ""} />
-        <Link className="link" href="/news/" style={{ marginTop: 32 }}><ArrowLeft size={15} /> All news</Link>
+        <div className="actions">
+          <Link className="back-link" href="/news/">All news</Link>
+        </div>
       </article>
     </>
   );
