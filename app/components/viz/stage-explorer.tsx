@@ -26,19 +26,20 @@ export default function StageExplorer({ columns, exps }: { columns: StageColumn[
       <div className="stages">
         {columns.map((s) => (
           <section key={s.id} className={open === s.id ? "stage open" : "stage"} aria-label={s.name}>
-            <button
-              className="stage-toggle"
-              aria-expanded={open === s.id}
-              aria-controls="stage-network"
-              onClick={() => setOpen(open === s.id ? null : s.id)}
-            >
-              <span className="t">{s.temperature}</span>
+            <div className="stage-head">
               <h3>{s.name}</h3>
               <p>{s.where}</p>
-              <span className="stage-cta">
+              <p className="t">{s.temperature}</p>
+              <button
+                className="stage-cta"
+                aria-expanded={open === s.id}
+                aria-controls="stage-network"
+                aria-label={`${open === s.id ? "Close" : "Show"} the ${s.name} reaction network`}
+                onClick={() => setOpen(open === s.id ? null : s.id)}
+              >
                 {open === s.id ? "Close network" : "Show network"} <ChevronDown size={15} aria-hidden />
-              </span>
-            </button>
+              </button>
+            </div>
             {s.items.length > 0 && (
               <ul>
                 {s.items.map((e) => (

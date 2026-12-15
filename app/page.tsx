@@ -40,7 +40,7 @@ export default function Home() {
         <nav className="quick" aria-label="Results and data">
           <Link href="/publications/">
             <h2>Publications</h2>
-            <p>{publications.length} refereed papers since {firstYear}, each with a summary.</p>
+            <p>{publications.length} publications since {firstYear}, each with its own page and summary.</p>
             <span>Browse publications</span>
           </Link>
           <Link href="/reaction-rates/">

@@ -20,8 +20,8 @@ export default function Facilities() {
               {f.figure && <Fig figure={FIGURES[f.figure]} />}
             </div>
             <div>
-              <span className="years">{f.years}</span>
               <h2 className="h2" id={`h-${f.id}`}>{f.name}</h2>
+              <p className="years">{f.years}</p>
               <p>{f.lead}</p>
               <dl className="spec">
                 {f.specs.map(([k, v]) => (

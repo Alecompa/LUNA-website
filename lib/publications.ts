@@ -68,7 +68,7 @@ function build(): Publication[] {
     const title = plainTitle(p.titleHtml);
     const journalHtml = p.parts[0] || "";
     const authorsHtml = p.parts.slice(1).join("");
-    let slug = `${p.year}-${slugify(title)}`;
+    let slug = `${p.year}-${slugify(plainTitle(p.slugSource))}`;
     while (seen.has(slug)) slug += "-2";
     seen.add(slug);
     const extras = PUBLICATION_EXTRA.filter((x) => x.match.test(title));

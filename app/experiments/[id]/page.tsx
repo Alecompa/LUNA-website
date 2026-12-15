@@ -19,6 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 const body = (html: string) =>
   html.replace(/^\s*<div>\s*<h4>[\s\S]*?<\/h4>\s*/, "<div>").replace(/<h5>\s*PI:[\s\S]*?<\/h5>/i, "").replace(/<h5>\s*<\/h5>/g, "");
 
+// Some archive bodies end with their own publication list; the page renders a linked one.
+const withoutPublications = (html: string) =>
+  html.replace(/<(h4|p)>\s*(?:<strong>)?Publications:?(?:<\/strong>)?\s*<\/\1>[\s\S]*$/, "</div>");
+
 export default async function ExperimentPage({ params }: { params: Promise<{ id: string }> }) {
   const e = experimentById((await params).id);
   if (!e) notFound();
@@ -50,7 +54,7 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
               {figs.map((f) => <Fig key={f.src} figure={f} />)}
             </div>
           )}
-          <LegacyContent html={body(e.html)} />
+          <LegacyContent html={pubs.length ? withoutPublications(body(e.html)) : body(e.html)} />
           {pubs.length > 0 && (
             <>
               <h2 className="block-title">Publications</h2>

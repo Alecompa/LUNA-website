@@ -13,7 +13,7 @@ export default function Publications() {
       <PageHead
         crumbs={[["Publications"]]}
         title="Publications"
-        lead={`${publications.length} refereed papers since ${firstYear}. Updated ${archiveUpdated}.`}
+        lead={`${publications.length} publications since ${firstYear}: journal papers, proceedings and errata. Updated ${archiveUpdated}.`}
       >
         <p className="meta">
           <Link href="/theses/">Theses</Link>

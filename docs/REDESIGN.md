@@ -34,6 +34,8 @@ Every figure carries a caption and source credit. **Before public release, confi
 
 ## Design system
 
+Full reference for maintainers: `DESIGN.md` at the repository root.
+
 Plain, institutional and print-like: white cards on a pale page, one red accent, one typeface, no decoration. It is meant to be easy to keep consistent: new pages should reuse the classes below instead of adding new styles.
 
 - **Palette (fixed):** `#222222` text, footer and dark hero; `#AF2F37` accent (hover `#90272D`); `#F7F6F6` page; `#ECEBEB` panels; `#FFFFFF` cards, tables and fields. Muted text and rules are mixed from the text colour (`--muted`, `--rule`). There are no per-stage colours: stages are named in text.

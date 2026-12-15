@@ -1,6 +1,24 @@
-import data from "@/content/imported/legacy.json";
+import rawData from "@/content/imported/legacy.json";
 import updates from "@/content/updates.json";
 import { EXPERIMENT_EXTRA, type ExperimentExtra } from "./content";
+// Typographic fixes for the archive text, applied at load so the pinned
+// import stays byte-identical: ASCII g/a for γ/α in reaction notation,
+// mathematical-italic letters the web font lacks, a reversed quote, and a
+// placeholder page number on an accepted paper.
+const GAP = String.raw`((?:</?(?:b|i|strong|em|span)[^>]*>|\s)*)`;
+const NOTATION = new RegExp(String.raw`\(${GAP}([pnaα])${GAP},${GAP}([gnpaγα])${GAP}\)`, "g");
+const MATH_ITALIC: Record<string, string> = { "𝑝": "p", "𝑛": "n", "𝛾": "γ", "𝛼": "α" };
+const tidy = (s: string) =>
+  s
+    // Inline tags may split the notation, e.g. "N(p,</b>g<b>)" from old Symbol-font text.
+    .replace(NOTATION, (_, t1, a: string, t2, t3, b: string, t4) =>
+      `(${t1}${a === "a" ? "α" : a}${t2},${t3}${b === "g" ? "γ" : b === "a" ? "α" : b}${t4})`,
+    )
+    .replace(/[𝑝𝑛𝛾𝛼]/gu, (c) => MATH_ITALIC[c])
+    .replace(/Clover (<\/b>)?g(<b>)? -detector/g, "Clover $1γ$2-detector")
+    .replace(/”Federico II”/g, "“Federico II”")
+    .replace(/Phys\. Rev\. C\. 00, 002800 \(2025<\/a>\)/g, "Phys. Rev. C (2025), accepted</a>");
+const data: typeof rawData = JSON.parse(tidy(JSON.stringify(rawData)));
 // Keep additions separate from the pinned legacy import so reimports retain them.
 export const archiveUpdated = updates.updated;
 export const legacy = {
@@ -9,7 +27,14 @@ export const legacy = {
     ...data.pages,
     publications: {
       ...data.pages.publications,
-      records: [...updates.publications, ...data.pages.publications.records],
+      // slugSource keeps the untouched title so page addresses never change.
+      records: [
+        ...updates.publications.map((r) => ({ ...r, slugSource: r.titleHtml })),
+        ...data.pages.publications.records.map((r, i) => ({
+          ...r,
+          slugSource: rawData.pages.publications.records[i].titleHtml,
+        })),
+      ],
     },
   },
   rates: [...data.rates, ...updates.rates],
