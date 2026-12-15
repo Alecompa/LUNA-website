@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T16:17:20+00:00",
+  "title": "Design System: LUNA",
+  "extensions": {
+    "colorMeta": {
+      "carbone": {
+        "role": "neutral",
+        "displayName": "Carbone",
+        "canonical": "#222222",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rosso-luna": {
+        "role": "primary",
+        "displayName": "Rosso LUNA",
+        "canonical": "#af2f37",
+        "tonalRamp": [
+          "#270000",
+          "#500007",
+          "#7b111d",
+          "#aa2c34",
+          "#ca595a",
+          "#e78582",
+          "#ffb0ac",
+          "#ffdbd7"
+        ]
+      },
+      "rosso-luna-deep": {
+        "role": "primary",
+        "displayName": "Rosso LUNA deep (hover)",
+        "canonical": "#90272d",
+        "tonalRamp": [
+          "#260000",
+          "#4e0009",
+          "#781820",
+          "#9e3c3e",
+          "#bc6563",
+          "#d98e8b",
+          "#f6b7b4",
+          "#ffe1de"
+        ]
+      },
+      "pearl": {
+        "role": "neutral",
+        "displayName": "Pearl",
+        "canonical": "#f7f6f6",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#838282",
+          "#a5a5a5",
+          "#cac9c9",
+          "#efeeee"
+        ]
+      },
+      "silver-mist": {
+        "role": "neutral",
+        "displayName": "Silver mist",
+        "canonical": "#ecebeb",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#838282",
+          "#a5a5a5",
+          "#cac9c9",
+          "#efeeee"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "color-mix(in srgb, #222222 70%, #f7f6f6)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "color-mix(in srgb, #222222 14%, #f7f6f6)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule strong",
+        "canonical": "color-mix(in srgb, #222222 32%, #f7f6f6)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "red-tint": {
+        "role": "primary",
+        "displayName": "Red tint",
+        "canonical": "color-mix(in srgb, #af2f37 12%, #ffffff)",
+        "tonalRamp": [
+          "#270000",
+          "#500007",
+          "#7b111d",
+          "#aa2c34",
+          "#ca595a",
+          "#e78582",
+          "#ffb0ac",
+          "#ffdbd7"
+        ]
+      },
+      "on-dark-muted": {
+        "role": "neutral",
+        "displayName": "On-dark muted",
+        "canonical": "color-mix(in srgb, #f7f6f6 76%, #222222)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#838282",
+          "#a5a5a5",
+          "#cac9c9",
+          "#efeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title in PageHead (.h1)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles (.h2); 28px below 980px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": ".h3 and small block headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Muted sentence under a page title or in the hero."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and archive prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, meta lines, crumbs, .where; status and tags at 14px."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "hover-colour",
+        "value": "none (instant colour or border change on :hover)",
+        "purpose": "The only state change; no transitions, lifts or animations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1180px"
+      },
+      {
+        "name": "tablet",
+        "value": "980px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ],
+    "layout": {
+      "shell": "1200px",
+      "header": "76px (64px below 980px)",
+      "focusRing": "2px solid #af2f37, offset 3px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a block.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Explore experiments</a>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-btn{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:var(--r);font-size:16px;font-weight:600;line-height:1.2;border:1px solid transparent;text-decoration:none;} .ds-btn-primary{background:var(--red);color:var(--white);} .ds-btn-primary:hover,.ds-btn-primary:active{background:var(--red-dark);} .ds-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative actions next to a primary button.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Reaction rates</a>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-btn{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:var(--r);font-size:16px;font-weight:600;line-height:1.2;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;} .ds-btn-secondary:hover,.ds-btn-secondary:active{background:var(--ink);color:var(--white);} .ds-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Onward links such as 'See all experiments'.",
+      "html": "<a class=\"ds-text-link\" href=\"#\">All publications</a>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-text-link{font-family:var(--sans);color:var(--red);font-weight:600;font-size:15.5px;text-decoration:none;} .ds-text-link:hover{text-decoration:underline;text-underline-offset:4px;} .ds-text-link:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Experiment Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Text card for one experiment: status, reaction, stage and facility.",
+      "html": "<a class=\"ds-exp-card\" href=\"#\"><span class=\"ds-status ds-ongoing\">Ongoing</span><span class=\"ds-rx\"><sup>14</sup>N(p,&gamma;)<sup>15</sup>O</span><span class=\"ds-where\">Hydrogen burning<br>LUNA 400 kV</span></a>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-exp-card{font-family:var(--sans);display:flex;flex-direction:column;gap:8px;width:240px;background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:22px 20px;min-height:184px;color:var(--ink);text-decoration:none;} .ds-exp-card:hover{border-color:var(--ink);} .ds-exp-card:hover .ds-rx{color:var(--red);} .ds-exp-card:focus-visible{outline:2px solid var(--red);outline-offset:3px;} .ds-status{font-size:14px;font-weight:600;color:var(--muted);} .ds-ongoing{color:var(--red);} .ds-rx{font-size:24px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;} .ds-rx sup{font-size:0.62em;line-height:0;vertical-align:0.6em;} .ds-where{font-size:14.5px;color:var(--muted);margin-top:auto;}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Quiet grouped block on Silver mist.",
+      "html": "<div class=\"ds-panel\"><h2>Reaction rates</h2><p>Tabulated thermonuclear rates with uncertainties.</p></div>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-panel{font-family:var(--sans);background:var(--panel);border-radius:var(--r);padding:32px;color:var(--ink);} .ds-panel h2{font-size:26px;font-weight:600;margin:0;letter-spacing:-0.01em;} .ds-panel p{color:var(--muted);margin:10px 0 0;font-size:17px;line-height:1.6;}"
+    },
+    {
+      "name": "Filters and Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Browse toolbar: pressed filter in Carbone, search field.",
+      "html": "<div class=\"ds-toolbar\"><button class=\"ds-filter\" aria-pressed=\"true\">All</button><button class=\"ds-filter\" aria-pressed=\"false\">Ongoing</button><input class=\"ds-field\" placeholder=\"Search reactions\"></div>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-toolbar{font-family:var(--sans);display:flex;flex-wrap:wrap;gap:6px;align-items:center;} .ds-filter{font:inherit;cursor:pointer;min-height:38px;padding:6px 14px;border:1px solid var(--rule-strong);border-radius:var(--r);font-size:15px;background:var(--white);color:var(--ink);} .ds-filter:hover{border-color:var(--ink);} .ds-filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white);} .ds-field{font:inherit;min-height:38px;padding:6px 12px;border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--white);font-size:15px;color:var(--ink);min-width:240px;margin-left:8px;} .ds-field::placeholder{color:var(--muted);opacity:1;} .ds-filter:focus-visible{outline:2px solid var(--red);outline-offset:3px;} .ds-field:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Page Head",
+      "kind": "custom",
+      "refersTo": "page-head",
+      "description": "Breadcrumbs, title and lead at the top of every inner page.",
+      "html": "<header class=\"ds-page-head\"><nav class=\"ds-crumbs\"><a href=\"#\">Home</a><span>/</span><span>Experiments</span></nav><h1>Experiments</h1><p>Measurements of the reactions that power stars.</p></header>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-page-head{font-family:var(--sans);background:var(--white);border-bottom:1px solid var(--rule);padding:40px 32px 44px;color:var(--ink);} .ds-crumbs{display:flex;gap:8px;font-size:14.5px;color:var(--muted);margin-bottom:18px;} .ds-crumbs a{color:inherit;text-decoration:none;} .ds-crumbs a:hover{color:var(--red);text-decoration:underline;} .ds-page-head h1{font-size:clamp(36px,4.2vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.01em;margin:0;} .ds-page-head p{font-size:19px;color:var(--muted);max-width:58ch;margin:14px 0 0;}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Sticky white header; current page in red with a 2px underline.",
+      "html": "<header class=\"ds-header\"><strong>LUNA</strong><nav><a href=\"#\" aria-current=\"page\">Experiments</a><a href=\"#\">Publications</a><a href=\"#\">Reaction rates</a></nav></header>",
+      "css": ":root{--ink:#222222;--red:#af2f37;--red-dark:#90272d;--bg:#f7f6f6;--panel:#ecebeb;--white:#ffffff;--muted:color-mix(in srgb,#222222 70%,#f7f6f6);--rule:color-mix(in srgb,#222222 14%,#f7f6f6);--rule-strong:color-mix(in srgb,#222222 32%,#f7f6f6);--r:4px;--sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;} .ds-header{font-family:var(--sans);display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 32px;background:var(--white);border-bottom:1px solid var(--rule);color:var(--ink);} .ds-header nav{display:flex;gap:26px;font-size:15.5px;font-weight:500;} .ds-header a{color:inherit;text-decoration:none;} .ds-header a:hover,.ds-header a[aria-current]{color:var(--red);} .ds-header a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;} .ds-header a:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Usual",
+    "overview": "The site looks like a well-kept research institute page, on purpose. Convention is the commitment: a white header with the logo and a plain nav, a white page head with breadcrumbs, white cards with thin rules on a pale page, one red accent, one typeface. Nothing on the page competes with the science; real figures, reaction names, numbers and dates carry it.\n\nEverything lives in one plain CSS file, `app/globals.css` (tokens at the top, then sections per component, then responsive, then print). There is no Tailwind, PostCSS or CSS-in-JS, and components carry no inline `style` attributes. A new page is built from the existing class vocabulary below; a new class is the exception and goes in the matching section of that file.\n\nThe site is exported as static HTML (`npm run export:html`), so every font and asset is self-hosted and nothing depends on a runtime service.",
+    "keyCharacteristics": [
+      "Pale Pearl page, white surfaces, hairline rules mixed from the text colour.",
+      "One accent, Rosso LUNA, for links, the \"Ongoing\" status, key data marks and the primary button.",
+      "One typeface (Hanken Grotesk), headings at 600, sentence case, no eyebrows or uppercase labels.",
+      "Flat: no shadows, gradients, glows, blur or hover lifts. Hover changes colour or border only.",
+      "4px corners everywhere a corner shows."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Rosso LUNA is the only accent. If something needs emphasis and is not a link, a primary action, \"Ongoing\" or a measured data mark, it gets weight or Carbone, not red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stages Are Words Rule",
+        "body": "Burning stages have no colours of their own. A stage is named in text (`StageTag`, `.tag`); data marks use the palette roles above.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase labels, eyebrows or kickers above headings. A heading says what the section is; a muted line under it says more if needed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separate things with a 1px `--rule` line or a change of surface, never a shadow. A 2px Carbone top rule marks a list group (`.block-title`, `.news-cards`, `.timeline`).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take colours from the tokens (`--ink`, `--red`, `--red-dark`, `--bg`, `--panel`, `--white`, `--muted`, `--rule`, `--rule-strong`) and mix any tint from #222222, #af2f37 or #f7f6f6.",
+      "**Do** start every inner page with `PageHead`, wrap content in `.shell`, space sections with `.section`, and end with `.page-end`.",
+      "**Do** reuse an existing card, list or block class before adding one; add new rules to the matching section of `app/globals.css`.",
+      "**Do** write status and stage as text: `Status` and `StageTag`.",
+      "**Do** use lucide-react for icons (menu, close, chevrons, download, external arrow) at the size of the text they sit with.",
+      "**Do** write reactions with `Rx` so mass numbers are superscripts.",
+      "**Do** render archive HTML with `LegacyContent` and the right `level`.",
+      "**Do** run `npm run export:html` (content checks, static build, link check) before publishing."
+    ],
+    "donts": [
+      "**Don't** add shadows, gradients, glows, blur, hover lifts, scaling or animated transitions; hover changes colour or border only.",
+      "**Don't** use eyebrows, kickers or uppercase labels above headings.",
+      "**Don't** use pills, chips or coloured badges for status or stage, and don't give burning stages their own hues.",
+      "**Don't** introduce a second typeface, a webfont service or any runtime CDN asset.",
+      "**Don't** use a radius other than 4px.",
+      "**Don't** add inline `style` attributes, Tailwind classes or CSS-in-JS.",
+      "**Don't** use emoji or Unicode glyphs as icons, or an icon set other than lucide-react."
+    ]
+  },
+  "typographyMeta": {
+    "display": {
+      "displayName": "Display",
+      "purpose": "Page title in PageHead (.h1)."
+    },
+    "display-hero": {
+      "displayName": "Display, hero",
+      "purpose": "Home hero title on the label."
+    },
+    "display-paper": {
+      "displayName": "Display, paper",
+      "purpose": "Publication page title, which is often long."
+    },
+    "headline": {
+      "displayName": "Headline",
+      "purpose": "Section titles (.h2), .feature, .box and .collab headings."
+    },
+    "headline-data": {
+      "displayName": "Headline, data",
+      "purpose": "Reaction name at the top of the rate page (.rate-title)."
+    },
+    "headline-small": {
+      "displayName": "Headline, small screens",
+      "purpose": "Section titles (.h2) below 980px."
+    },
+    "section-title": {
+      "displayName": "Section title",
+      "purpose": "Panel headings (.panel h2) and archive h1."
+    },
+    "card-title": {
+      "displayName": "Card title",
+      "purpose": "Reaction on experiment cards, timeline years, network card headings, archive h2."
+    },
+    "result": {
+      "displayName": "Result",
+      "purpose": "Key result sentence on experiment pages (.result p)."
+    },
+    "subhead": {
+      "displayName": "Subhead",
+      "purpose": "Quick links, news list titles, .block-title, inline fact figures, network info heading."
+    },
+    "prose-heading": {
+      "displayName": "Prose heading",
+      "purpose": "Archive h3."
+    },
+    "title": {
+      "displayName": "Title",
+      "purpose": ".h3, news card titles, rate page sub-headings."
+    },
+    "lead": {
+      "displayName": "Lead",
+      "purpose": "Muted sentence under a page title or in the hero; list titles, aside card titles, search field and results."
+    },
+    "item": {
+      "displayName": "Item",
+      "purpose": "Burning-stage and open-question headings, rate sidebar buttons, archive h4."
+    },
+    "body": {
+      "displayName": "Body",
+      "purpose": "Running text, abstracts, archive prose, publication and experiment rows."
+    },
+    "body-emphasis": {
+      "displayName": "Body, emphasis",
+      "purpose": "Highlight card titles, related-paper titles, bold archive paragraph heads."
+    },
+    "ui": {
+      "displayName": "Interface",
+      "purpose": "Buttons, fact values, author lists on paper pages, archive h5."
+    },
+    "nav": {
+      "displayName": "Navigation",
+      "purpose": "Header navigation, text links, quick-link text, author lines, journal lines."
+    },
+    "small": {
+      "displayName": "Small",
+      "purpose": "Meta rows, footer, filters and fields, back links, search notes."
+    },
+    "label": {
+      "displayName": "Label",
+      "purpose": "Captions, crumbs, .where, list meta, stage temperatures."
+    },
+    "tag": {
+      "displayName": "Tag",
+      "purpose": "Status, tags, dates and the footer's last line."
+    },
+    "chart": {
+      "displayName": "Chart",
+      "purpose": "Labels inside the reaction-network diagrams."
+    },
+    "chart-small": {
+      "displayName": "Chart, small",
+      "purpose": "Mass numbers in the nuclide boxes of the network diagrams."
+    }
+  }
+}
