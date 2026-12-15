@@ -151,6 +151,18 @@ sub { vertical-align: -0.2em; }
 .nav-search { display: inline-flex; align-items: center; padding: 6px; margin: -6px; }
 .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav a.nav-search[aria-current] { text-decoration: none; }
+.nav-group { position: relative; }
+.nav-group-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.nav-group-btn svg { transition: transform 0.15s; }
+.nav-group-btn:hover, .nav-group.is-open .nav-group-btn { color: var(--red); }
+.nav-group.is-open .nav-group-btn svg { transform: rotate(180deg); }
+.nav-group.is-active .nav-group-btn { color: var(--red); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.nav-group-label { display: none; }
+.nav-menu { display: none; position: absolute; top: calc(100% + 14px); left: -16px; z-index: 50; min-width: 240px; margin: 0; padding: 8px 0; list-style: none; background: var(--white); border: 1px solid var(--rule-strong); border-radius: var(--r); }
+.nav-group.is-open .nav-menu { display: block; }
+.nav-menu a { display: block; padding: 9px 16px; white-space: nowrap; }
+.nav-menu a:hover { background: var(--panel); }
+.nav .nav-menu a[aria-current] { text-decoration: none; color: var(--red); }
 .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: var(--r); }
 
 /* ----------------------------------------------------------------- footer */
@@ -617,6 +629,12 @@ details.more > div { margin-top: 18px; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .nav a:last-child { border-bottom: 0; }
   .nav a[aria-current] { text-decoration: none; }
+  .nav-group-btn { display: none; }
+  .nav-group-label { display: block; padding: 16px 0 4px; font-size: 14px; color: var(--muted); }
+  .nav-menu { display: block; position: static; min-width: 0; padding: 0; border: 0; }
+  .nav .nav-menu a { padding: 11px 0; border-bottom: 1px solid var(--rule); white-space: normal; }
+  .nav-menu a:hover { background: none; }
+  .nav-link { margin-top: 8px; }
   .nav-search { gap: 10px; margin: 0; padding: 12px 0; }
   .nav-search span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .hero { grid-template-columns: 1fr; }
