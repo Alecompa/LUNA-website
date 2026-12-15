@@ -193,7 +193,7 @@ export const EXPERIMENT_EXTRA: Record<string, ExperimentExtra> = {
   "10b-alpha": { stage: "pp", image: "/media/photos/10b-alpha.webp", figures: ["particles"], result: "α captures on ¹⁰B are candidate routes of the hot p–p chain that bypass the 3α process in primordial stars." },
   shades: { stage: "he", image: "/media/photos/shades.webp", figures: ["nealpha"], result: "The main neutron source of the s-process in massive stars, studied with 18 ³He counters and 12 liquid scintillators.", technique: "Recirculating >99.995 % ²²Ne gas target" },
   "22ne-ag": { stage: "he", figures: ["ne22GammaSetup"] },
-  "27al-pg": { stage: "nena", figures: ["alratio"] },
+  "27al-pg": { stage: "nena" },
   "12c-12c": { stage: "c", image: "/media/photos/12c-12c.webp", figures: ["c12c12"], result: "First direct access to the carbon-burning Gamow window, 1–2 MeV, where cross sections fall to sub-femtobarn.", technique: "HPGe at 0° with NaI anti-Compton shield" },
   "3he-3he-past": { stage: "pp", result: "Measured inside the solar Gamow peak: no resonance, ruling out a nuclear solution to the solar neutrino problem.", energies: "16.5–24.4 keV", technique: "Gas target · Si detectors" },
   "luna-136": { stage: "pp", result: "Electron screening at the lowest energies.", energies: "4.2–13.8 keV", technique: "Gas target · Si detectors" },

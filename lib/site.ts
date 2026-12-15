@@ -1,5 +1,6 @@
 import rawData from "@/content/imported/legacy.json";
 import updates from "@/content/updates.json";
+import experimentUpdates from "@/content/experiments.json";
 import { EXPERIMENT_EXTRA, type ExperimentExtra } from "./content";
 // Typographic fixes for the archive text, applied at load so the pinned
 // import stays byte-identical: ASCII g/a for γ/α in reaction notation,
@@ -46,12 +47,14 @@ export type Experiment = (typeof data.experiments)[number] &
 // Archive titles carry stray non-breaking spaces and an ASCII "a" for alpha.
 const cleanTitle = (t: string) =>
   t.replace(/\u00a0/g, " ").replace(/\(a,/g, "(α,").replace(/\s*at IBF\s*$/, "").trim();
+const experimentContent: Record<string, { title?: string; html: string; text: string; excerpt: string }> = experimentUpdates;
 export const experiments: Experiment[] = data.experiments.map((e) => ({
   ...e,
+  ...experimentContent[e.id],
   ...(EXPERIMENT_EXTRA[e.id] ?? { stage: "pp" }),
   // The import stores titles as HTML.
-  title: cleanTitle(e.title),
-  name: cleanTitle(e.title.replace(/<[^>]+>/g, "")),
+  title: cleanTitle(experimentContent[e.id]?.title ?? e.title),
+  name: cleanTitle((experimentContent[e.id]?.title ?? e.title).replace(/<[^>]+>/g, "")),
   image: EXPERIMENT_EXTRA[e.id]?.image || e.image,
 }));
 export const experimentById = (id: string) =>

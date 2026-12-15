@@ -602,6 +602,11 @@ details.more > div { margin-top: 18px; }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; font-size: 15px; }
 .prose td, .prose th { border: 1px solid var(--rule); padding: 8px 12px; }
 .legacy-content h1:first-child { display: none; }
+.setup-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 24px 0 48px; }
+.setup-photos img { display: block; width: 100%; max-height: none; margin: 0; padding: 0; }
+@media (max-width: 480px) {
+  .setup-photos { grid-template-columns: 1fr; }
+}
 .prose.archive { font-size: 15.5px; }
 .prose.archive h3:first-child { display: none; }
 .prose.archive p:has(> b:first-child) { margin-top: 1.4em; font-size: 16.5px; }
