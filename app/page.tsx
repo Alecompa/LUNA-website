@@ -22,11 +22,12 @@ export default async function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <h1 id="hero-title">The stars, measured from underground</h1>
+          <h1 id="hero-title">Laboratory for Underground Nuclear Astrophysics</h1>
           <p>
-            LUNA measures the nuclear reactions that power stars and make the
-            elements, at stellar energies, under 1.4&nbsp;km of rock at the INFN
-            Gran Sasso National Laboratory.
+            LUNA measures the cross sections of nuclear reactions that occur in
+            stars and in the Big Bang, at astrophysical energies, with
+            accelerators under 1.4&nbsp;km of rock at the INFN Gran Sasso
+            National Laboratory.
           </p>
           <div className="actions">
             <Link className="btn btn-primary" href="#ongoing">Ongoing experiments</Link>
@@ -40,17 +41,17 @@ export default async function Home() {
         <nav className="quick" aria-label="Results and data">
           <Link href="/publications/">
             <h2>Publications</h2>
-            <p>{publications.length} publications since {firstYear}, each with its own page and summary.</p>
+            <p>{publications.length} journal papers and proceedings since {firstYear}.</p>
             <span>Browse publications</span>
           </Link>
           <Link href="/reaction-rates/">
             <h2>Reaction rates</h2>
-            <p>{legacy.rates.length} tabulated thermonuclear rates with uncertainty bands, as CSV.</p>
+            <p>{legacy.rates.length} reaction rate tables with their uncertainties, in CSV format.</p>
             <span>Open the rate explorer</span>
           </Link>
           <Link href="/experiments/">
             <h2>Experiments</h2>
-            <p>The full programme, from Big Bang nucleosynthesis to carbon burning.</p>
+            <p>Ongoing and completed experiments, from Big Bang nucleosynthesis to carbon burning.</p>
             <span>See all experiments</span>
           </Link>
         </nav>
@@ -83,8 +84,8 @@ export default async function Home() {
             </ol>
           </section>
           <section className="panel" aria-labelledby="h-rates">
-            <h2 id="h-rates">Reaction rates for stellar models</h2>
-            <p>Tabulated LUNA rates with 1–3σ bands, ready to download with the paper to cite.</p>
+            <h2 id="h-rates">Reaction rates</h2>
+            <p>Rate tables derived from LUNA measurements, with 1σ, 2σ and 3σ limits and the reference to cite.</p>
             <ul className="rate-names">
               {legacy.rates.map((r) => (
                 <li key={r.id}>
@@ -101,12 +102,13 @@ export default async function Home() {
         <section className="section" aria-labelledby="h-why">
           <div className="box">
             <div>
-              <h2 id="h-why">A million times quieter</h2>
+              <h2 id="h-why">Why underground</h2>
               <p>
-                At stellar energies a reaction may happen once a day. Under the
-                Gran Sasso massif the cosmic-ray muon flux drops by about six
-                orders of magnitude, so LUNA can measure where reactions really
-                happen in stars instead of extrapolating from higher energies.
+                At stellar energies the expected rate can be as low as one event
+                per day. Under the Gran Sasso massif the cosmic-ray muon flux is
+                reduced by about six orders of magnitude, which allows LUNA to
+                measure cross sections directly at these energies instead of
+                extrapolating from higher ones.
               </p>
               <div className="actions">
                 <Link className="text-link" href="/about/">How it works</Link>
@@ -137,10 +139,10 @@ export default async function Home() {
           <div className="collab">
             <img src={asset(PHOTOS.collab)} alt="Members of the LUNA collaboration at Gran Sasso" width="1799" height="966" loading="lazy" />
             <div>
-              <h2 id="h-collab">{institutions.length} institutions, one laboratory</h2>
+              <h2 id="h-collab">The collaboration</h2>
               <p>
-                Groups in {countries(nations)} run LUNA together. Students and
-                postdocs join through the member institutions.
+                LUNA is run by {institutions.length} institutions in {countries(nations)}.
+                Students and postdocs join through the member institutions.
               </p>
               <div className="actions">
                 <Link className="btn btn-primary" href="/work-with-us/">Work with us</Link>

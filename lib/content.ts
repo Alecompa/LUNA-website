@@ -112,7 +112,7 @@ export const FACILITIES: Facility[] = [
     status: "operating",
     image: "/media/photos/14n-pg-mv.webp",
     figure: "lunaMv",
-    lead: "A 3.5 MV single-ended Cockcroft–Walton accelerator in a dedicated, shielded hall of Hall B, opening helium and carbon burning to underground study.",
+    lead: "A 3.5 MV single-ended Cockcroft–Walton accelerator in a shielded area of Hall B. Its proton, helium and carbon beams extend underground measurements to helium and carbon burning.",
     specs: [
       ["Energy range", "0.3–3.5 MeV"],
       ["Beams", "H⁺ 1000 eμA · ⁴He⁺ 500 eμA · ¹²C⁺ 150 eμA"],
@@ -129,7 +129,7 @@ export const FACILITIES: Facility[] = [
     status: "operating",
     image: "/media/photos/luna-5218.webp",
     figure: "luna400",
-    lead: "An inline Cockcroft–Walton machine with two beamlines, a windowless gas target and a solid target, built for months-long unattended runs.",
+    lead: "An inline Cockcroft–Walton accelerator with two beamlines, one for a windowless gas target and one for solid targets, designed for long unattended runs.",
     specs: [
       ["Beams", "H⁺ 1 mA · ⁴He⁺ 500 μA"],
       ["Energy calibration", "± 300 eV"],
@@ -146,7 +146,7 @@ export const FACILITIES: Facility[] = [
     years: "1993–2003",
     status: "retired",
     image: "/media/photos/luna-5258.webp",
-    lead: "The home-made pilot accelerator that first reached the solar Gamow window in the laboratory, with a windowless gas target and a 90° double-focusing magnet.",
+    lead: "The first LUNA accelerator, built in-house, with a windowless gas target and a 90° double-focusing magnet. It measured ³He(³He,2p)⁴He within the solar Gamow peak.",
     specs: [
       ["Beams", "p, ³He, ⁴He"],
       ["Energy precision", "better than 0.2 %"],

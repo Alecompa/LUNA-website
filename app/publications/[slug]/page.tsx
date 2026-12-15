@@ -87,7 +87,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           )}
           {p.summary && (
             <div className="result">
-              <h2>LUNA in short</h2>
+              <h2>Summary</h2>
               <p><Sup text={p.summary} /></p>
             </div>
           )}

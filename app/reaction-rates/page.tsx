@@ -5,7 +5,7 @@ export const metadata = { title: "Reaction rates" };
 export default function ReactionRates() {
   return (
     <>
-      <PageHead crumbs={[["Reaction rates"]]} title="Reaction rates" lead="Thermonuclear reaction rates from LUNA measurements, with their 1–3σ limits as published, ready to use in stellar and nucleosynthesis models." />
+      <PageHead crumbs={[["Reaction rates"]]} title="Reaction rates" lead="Thermonuclear reaction rates derived from LUNA measurements, tabulated with their 1σ, 2σ and 3σ limits as published." />
       <RateExplorer
         rates={legacy.rates}
         unavailable={legacy.unavailableRates.map((label) => {

@@ -102,7 +102,7 @@ export default function RateExplorer({
   return (
     <div className="shell rate-workspace page-end">
       <aside className="rate-sidebar">
-        <h2>Reactions with tables</h2>
+        <h2>Tabulated reactions</h2>
         {rates.map((r) => (
           <button key={r.id} aria-pressed={id === r.id} onClick={() => setId(r.id)}>
             <Rx html={r.label} />

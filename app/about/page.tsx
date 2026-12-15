@@ -10,8 +10,8 @@ export default function About() {
     <>
       <PageHead
         crumbs={[["About"]]}
-        title="Measuring the reactions that make stars shine"
-        lead="Stars make the elements through chains of nuclear reactions. LUNA measures them at the energies at which they occur in stars, deep under the Gran Sasso."
+        title="About LUNA"
+        lead="Since 1991 LUNA has measured nuclear reactions of stellar and Big Bang nucleosynthesis at astrophysical energies, in the underground laboratory of Gran Sasso."
       />
 
       <div className="shell page-end">
@@ -20,7 +20,7 @@ export default function About() {
         <section className="section feature" id="gamow" aria-labelledby="h-gamow">
           <Fig figure={FIGURES.gamowCurves} />
           <div>
-            <h2 id="h-gamow">Fusion by tunnelling: the Gamow window</h2>
+            <h2 id="h-gamow">The Gamow window</h2>
             <p>
               In the centre of the Sun protons carry about 1.3 keV, against a
               Coulomb barrier of 500 keV. Reactions happen only by quantum
@@ -33,7 +33,7 @@ export default function About() {
 
         <section className="section feature" id="underground" aria-labelledby="h-under">
           <div>
-            <h2 id="h-under">Why underground: silence under 1.4 km of rock</h2>
+            <h2 id="h-under">Why underground</h2>
             <p>
               Cosmic rays mimic the signals of rare reactions. The mountain
               cuts their flux by six orders of magnitude, and about 25 cm of
@@ -59,11 +59,11 @@ export default function About() {
         <section className="section" id="networks" aria-labelledby="h-networks">
           <div className="section-head">
             <div>
-              <h2 className="h2" id="h-networks">Every stage of a star’s life</h2>
+              <h2 className="h2" id="h-networks">Reaction networks</h2>
               <p>
-                The Big Bang, then the burning stages of stars in the order
-                they ignite. Open a stage to see its reaction network and the
-                reactions LUNA has measured.
+                Big Bang nucleosynthesis and the burning stages of stars, in
+                order of ignition. Select a stage to see its reaction network
+                and the reactions measured by LUNA.
               </p>
             </div>
             <Link className="text-link" href="/experiments/">All experiments</Link>
@@ -76,7 +76,7 @@ export default function About() {
         </section>
 
         <section className="section" id="history" aria-labelledby="h-history">
-          <div className="section-head"><h2 className="h2" id="h-history">Since 1991</h2></div>
+          <div className="section-head"><h2 className="h2" id="h-history">History</h2></div>
           <ol className="timeline">
             {TIMELINE.map((t) => (
               <li key={t.year}><strong>{t.year}</strong><span><Sup text={t.text} /></span></li>

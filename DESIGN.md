@@ -150,7 +150,7 @@ A fixed institutional palette from PRODUCT.md: near-black ink, one red, two pale
 **Font:** Hanken Grotesk, variable 100 to 900, self-hosted from `app/fonts/` (latin and latin-ext subsets), falling back to Helvetica Neue, Helvetica, Arial and system-ui. Hanken has no Greek, so γ, α, σ, ω… come from a Greek-only subset of Manrope (`app/fonts/manrope-greek.woff2`, OFL), declared under the same family name; Hanken's own superscripts, arrows and math signs come from `hanken-grotesk-symbols.woff2`. One family for everything, including chart labels. Never set formulas in a math font: LaTeX and MathML in news and abstracts are converted to plain HTML by `lib/tex.ts`.
 
 ### Hierarchy
-- **Display** (600, `clamp(36px, 4.2vw, 52px)`, line-height 1.08, `-0.01em`): the page title in `PageHead` (`.h1`). The home hero uses its own `clamp(38px, 4.2vw, 56px)`.
+- **Display** (600, `clamp(36px, 4.2vw, 52px)`, line-height 1.08, `-0.01em`): the page title in `PageHead` (`.h1`). The home hero title (the full laboratory name) uses `clamp(32px, 3.1vw, 44px)` so it fits in three lines.
 - **Headline** (600, 32px, 1.2; 28px below 980px): section titles (`.h2`), `.feature`, `.box` and `.collab` headings.
 - **Title** (600, 20px, 1.2): `.h3`. Card and list titles sit between 17px and 24px depending on the block (exp-card reaction 24px, list items 19px, publication rows 17px).
 - **Lead** (400, 19px, muted, max 58ch): the sentence under a page title or in the hero.

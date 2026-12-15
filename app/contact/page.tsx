@@ -17,8 +17,8 @@ export default function Contact() {
           <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </section>
         <section className="contact-card" id="papers" aria-labelledby="c-papers">
-          <h2 id="c-papers">Can’t access a paper?</h2>
-          <p>Write to us and we will send you a copy.</p>
+          <h2 id="c-papers">Copies of papers</h2>
+          <p>If you cannot access a paper, write to us and we will send you a copy.</p>
           <a className="text-link" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Paper request")}`}>Request a paper</a>
         </section>
         <section className="contact-card" aria-labelledby="c-study">

@@ -11,7 +11,7 @@ export default function Facilities() {
       <PageHead
         crumbs={[["Facilities"]]}
         title="Facilities"
-        lead="Two accelerators in operation in the LNGS underground halls, and the pilot machine that started it all."
+        lead="Two accelerators in operation in the underground halls of LNGS, and the 50 kV accelerator of the first LUNA experiments."
       />
       <div className="shell page-end">
         {FACILITIES.map((f) => (
@@ -52,8 +52,7 @@ export default function Facilities() {
             <div>
               <h2 className="h2" id="h-setups">Targets and detectors</h2>
               <p>
-                The <sup>12</sup>C/<sup>13</sup>C campaign combined LUNA data with measurements at the
-                shallow-underground Felsenkeller laboratory in Dresden.
+                Detectors, targets and beamlines used in recent LUNA experiments.
               </p>
             </div>
           </div>
