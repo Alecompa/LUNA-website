@@ -1,18 +1,33 @@
 import Link from "next/link";
 import type { Experiment } from "@/lib/site";
-import { stageById } from "@/lib/content";
+import { FACILITIES, FIGURES, stageById } from "@/lib/content";
+import { asset } from "@/lib/paths";
 import { Rx, Status } from "./ui";
 
-/** A text card for one experiment: status, reaction, stage and facility. */
+/** A photo for the card: the experiment's own, else a setup photo among its figures, else its facility. */
+const thumb = (e: Experiment) =>
+  e.image ||
+  (e.figures ?? []).map((f) => FIGURES[f]).find((f) => f.kind === "photo")?.src ||
+  FACILITIES.find((f) => f.name === e.facility)?.image;
+
+/** A card for one experiment: photo, status, reaction, stage and facility. */
 export default function ExperimentCard({ e }: { e: Experiment }) {
+  const src = thumb(e);
   return (
     <Link href={`/experiments/${e.id}/`} className="exp-card">
-      <Status status={e.status} />
-      <Rx html={e.title} className="rx" />
-      <span className="where">
-        {stageById(e.stage).name}
-        <br />
-        {e.facility}
+      {src && (
+        <span className="exp-thumb">
+          <img src={asset(src)} alt="" loading="lazy" />
+        </span>
+      )}
+      <span className="exp-body">
+        <Status status={e.status} />
+        <Rx html={e.title} className="rx" />
+        <span className="where">
+          {stageById(e.stage).name}
+          <br />
+          {e.facility}
+        </span>
       </span>
     </Link>
   );

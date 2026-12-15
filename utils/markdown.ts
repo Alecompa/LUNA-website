@@ -1,15 +1,14 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
-import rehypeKatex from "rehype-katex";
 import remarkParse from "remark-parse";
 import rehypeFormat from "rehype-format";
 import rehypeStringify from "rehype-stringify";
 import rehypeSlug from "rehype-slug";
 import { unified } from "unified";
+import { texToHtml } from "@/lib/tex";
 
 const articlesDirectory = path.join(process.cwd(), "content/articles");
 
@@ -35,29 +34,19 @@ export async function getContentData(
 
   const { data, content } = matter(fileContents);
 
+  // Inline math ($^{14}$N(p,$\gamma$)…) becomes HTML in the site's typeface.
   const processedContent = await unified()
     .use(remarkParse)
-    .use(remarkMath)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeKatex)
     .use(rehypeSlug)
     .use(rehypeFormat)
     .use(rehypeStringify, { allowDangerousHtml: true })
-    .process(content);
+    .process(content.replace(/\$[^$\n]+\$/g, (m) => texToHtml(m)));
 
   const contentHtml = processedContent.toString();
 
-  // Process the title to render math
-  const processedTitle = await unified()
-    .use(remarkParse)
-    .use(remarkMath)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeKatex)
-    .use(rehypeStringify, { allowDangerousHtml: true })
-    .process(data.title);
-
-  const titleHtml = processedTitle.toString().replace(/^<p>|<\/p>\s*$/g, "");
+  const titleHtml = texToHtml(data.title);
 
   // Calculate reading time (rough estimate)
   const wordsPerMinute = 200;
@@ -69,7 +58,7 @@ export async function getContentData(
     title: titleHtml,
     date: data.date,
     content: contentHtml,
-    excerpt: data.excerpt || content.slice(0, 150) + "...",
+    excerpt: texToHtml(data.excerpt || content.slice(0, 150) + "…"),
     author: data.author,
     coverImage: data.coverImage,
     readingTime: `${readingTime} min read`,

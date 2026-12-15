@@ -1,4 +1,6 @@
 import { legacy, plainTitle } from "./site";
+import { texToHtml } from "./tex";
+import abstracts from "@/content/abstracts.json";
 import {
   FIGURES,
   PUBLICATION_EXTRA,
@@ -23,7 +25,25 @@ export type Publication = {
   highlight: boolean;
   story?: "deuterium-nature";
   kind: "article" | "review" | "instrument";
+  /** From INSPIRE-HEP (scripts/fetch-abstracts.mjs), as HTML. */
+  abstract?: { html: string; source: string };
+  doi?: string;
+  arxiv?: string;
 };
+
+/** Splits APS-style structured abstracts (Background: … Purpose: …) into labelled paragraphs. */
+const structured = (html: string) => {
+  const parts = html.split(/\s*\b(Background|Purpose|Methods?|Results|Conclusions?|Summary):\s+/);
+  if (parts.length < 5) return `<p>${html}</p>`;
+  const out = parts[0].trim() ? [`<p>${parts[0].trim()}</p>`] : [];
+  for (let i = 1; i < parts.length; i += 2) out.push(`<p><b>${parts[i]}.</b> ${parts[i + 1].trim()}</p>`);
+  return out.join("");
+};
+
+type Abstract = { abstract: string; source: string; doi?: string; arxiv?: string };
+const ABSTRACTS = abstracts as Record<string, Abstract>;
+/** Same key as scripts/fetch-abstracts.mjs. */
+const abstractKey = (titleHtml: string) => plainTitle(titleHtml).toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const TOPICS: [StageId, RegExp][] = [
   ["c", /12C\s*\+\s*12C|carbon burning/i],
@@ -67,6 +87,8 @@ function build(): Publication[] {
   return legacy.pages.publications.records.map((p) => {
     const title = plainTitle(p.titleHtml);
     const journalHtml = p.parts[0] || "";
+    const href = journalHtml.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&");
+    const abs = ABSTRACTS[abstractKey(p.slugSource)];
     const authorsHtml = p.parts.slice(1).join("");
     let slug = `${p.year}-${slugify(plainTitle(p.slugSource))}`;
     while (seen.has(slug)) slug += "-2";
@@ -90,7 +112,7 @@ function build(): Publication[] {
       title,
       journalHtml,
       journal: plainTitle(journalHtml),
-      href: journalHtml.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&"),
+      href,
       authorsHtml,
       authors: plainTitle(authorsHtml),
       stage: kind === "instrument" && !extra.experiment ? "methods" : stage,
@@ -100,6 +122,9 @@ function build(): Publication[] {
       highlight: !!extra.highlight,
       story: extra.story,
       kind,
+      abstract: abs && { html: structured(texToHtml(abs.abstract)), source: abs.source },
+      doi: abs?.doi ?? href?.match(/10\.\d{4,9}\/[^\s"?#]+/)?.[0],
+      arxiv: abs?.arxiv,
     };
   });
 }

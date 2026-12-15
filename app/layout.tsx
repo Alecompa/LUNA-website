@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Header from "./components/header";
 import Footer from "./components/footer";
 import HashScroll from "./components/hash-scroll";
-import { asset } from "@/lib/site";
 export const metadata: Metadata = {
   title: {
     default: "LUNA · Laboratory for Underground Nuclear Astrophysics",
@@ -19,9 +18,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <head>
-        <link rel="stylesheet" href={asset("/vendor/katex/katex.min.css")} />
-      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

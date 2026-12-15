@@ -129,7 +129,7 @@ A fixed institutional palette from PRODUCT.md: near-black ink, one red, two pale
 
 ### Primary
 - **Rosso LUNA** (#af2f37, `--red`): text links (`.text-link`, `.meta a`, `.prose a`), the primary button, the "Ongoing" status, focus outline, the measured edges and median line in charts, the hover colour of card and list titles. Hover on filled red is **Rosso LUNA deep** (#90272d, `--red-dark`).
-- **Red tint** (`--red-tint`): the selected row in the rate table. Chart uncertainty bands use 14% to 24% red mixed with transparent.
+- **Red tint** (`--red-tint`): the hovered row in the rate table. The rate plot's 1σ, 2σ and 3σ bands are 42%, 22% and 10% red mixed with white.
 
 ### Neutral
 - **Carbone** (#222222, `--ink`): all text, the footer and the home hero background, the active filter, card borders on hover, `block-title` and `news-cards` top rules (2px).
@@ -147,7 +147,7 @@ A fixed institutional palette from PRODUCT.md: near-black ink, one red, two pale
 
 ## Typography
 
-**Font:** Hanken Grotesk, variable 100 to 900, self-hosted from `app/fonts/` (latin and latin-ext subsets), falling back to Helvetica Neue, Helvetica, Arial and system-ui. Greek letters (γ, α) come from the fallback. One family for everything, including chart labels.
+**Font:** Hanken Grotesk, variable 100 to 900, self-hosted from `app/fonts/` (latin and latin-ext subsets), falling back to Helvetica Neue, Helvetica, Arial and system-ui. Hanken has no Greek, so γ, α, σ, ω… come from a Greek-only subset of Manrope (`app/fonts/manrope-greek.woff2`, OFL), declared under the same family name; Hanken's own superscripts, arrows and math signs come from `hanken-grotesk-symbols.woff2`. One family for everything, including chart labels. Never set formulas in a math font: LaTeX and MathML in news and abstracts are converted to plain HTML by `lib/tex.ts`.
 
 ### Hierarchy
 - **Display** (600, `clamp(36px, 4.2vw, 52px)`, line-height 1.08, `-0.01em`): the page title in `PageHead` (`.h1`). The home hero uses its own `clamp(38px, 4.2vw, 56px)`.
@@ -196,11 +196,14 @@ Shared React building blocks are in `app/components/ui.tsx`: `PageHead`, `Fig`, 
 - **Figures:** `Fig` wraps an image in `.fig-frame` (white, 14px padding, zoom on click via a `<dialog class="lightbox">`) with a muted caption and a `cite` line for the source. `cover` crops to 4:3; `photo` drops the padding.
 - **Browse toolbars:** `.toolbar` holds `.filters` (outlined buttons with `aria-pressed`; pressed is Carbone filled) and `.fields` (`.field` inputs and selects, 38px). Follow with `.count`, and an `.empty-state` with a red reset button when nothing matches. Group results under `.block-title`.
 - **Navigation:** sticky white header, nav links 15.5px/500, current page red with a 2px underline at 8px offset; below 980px a 44px outlined `.menu-toggle` (lucide `Menu`/`X`) opens a full-width stacked menu. The footer is Carbone with four columns.
-- **Data views:** `.stages` (six-column burning-stage strip, open stage in Silver mist), `.net` (reaction network SVG plus a 340px info column), `.rate-workspace` / `.chart` (rate explorer). Their strokes and fills use only palette roles: rule-strong for default, red for measured, Carbone for active, muted dashed for planned.
+- **Data views:** `.stages` (six-column burning-stage strip, open stage in Silver mist), `.net` (reaction network SVG plus a 340px info column), `.rate-workspace` / `.chart` (rate page: uncertainty relative to the median as nested 1σ/2σ/3σ bands, then the full table). Their strokes and fills use only palette roles: rule-strong for default, red for measured, Carbone for active, muted dashed for planned.
 - **Focus:** every interactive element gets the global `:focus-visible` outline, 2px Rosso LUNA at 3px offset. Do not remove it.
 
 ### Archive HTML
-Imported archive text is rendered only through `LegacyContent` (`app/components/legacy-content.tsx`), which wraps it in `.prose.legacy-content`, rewrites asset paths to local ones, and re-levels the headings so the highest heading in the HTML becomes `h{level}`. Set `level` to one below the heading the content sits under: default `2` directly under the page `h1` (news, experiment and publication bodies, work with us); `3` under a section `h2` (facilities "future" block, archive browser); `4` inside a card titled with `h3` (network cards). Add `className="archive"` for the denser archive listing style. Do not restyle archive markup inline; adjust `.prose` rules in `globals.css`.
+Imported archive text is rendered only through `LegacyContent` (`app/components/legacy-content.tsx`), which wraps it in `.prose.legacy-content`, rewrites asset paths to local ones, and re-levels the headings so the highest heading in the HTML becomes `h{level}`. Set `level` to one below the heading the content sits under: default `2` directly under the page `h1` (news, experiment and publication bodies, work with us); `3` under a section `h2` (facilities "future" block, archive browser); `4` inside a card titled with `h3` (network cards). Add `className="archive"` for the denser archive listing style.
+
+### Images
+Images are never shown larger than their own pixel width: figures (`Fig`), experiment photos (`.detail-photo`) and article covers render at natural size, capped by their column. A low-resolution archive image therefore stays small and sharp, and grows on its own when replaced by a larger file. Photos that fill a frame (hero, cards, facility and wide photos) should be at least 1800 px wide for the hero and 800 px for cards. The home hero picks one of `HERO_PHOTOS` (`lib/content.ts`) at random on each load. Do not restyle archive markup inline; adjust `.prose` rules in `globals.css`.
 
 ## Do's and Don'ts
 

@@ -1,20 +1,22 @@
 import Link from "next/link";
-import { asset, experiments, legacy, newsTitles } from "@/lib/site";
+import { asset, experiments, legacy } from "@/lib/site";
+import { allNews } from "@/lib/news";
 import { FIGURES, PHOTOS } from "@/lib/content";
 import { publications } from "@/lib/publications";
 import { formatDate } from "@/lib/format";
 import { institutions } from "@/lib/people";
 import { Fig, Rx } from "./components/ui";
 import ExperimentCard from "./components/experiment-card";
+import HeroPhoto from "./components/hero-photo";
 
 const countries = (list: string[]) =>
   list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
 
-export default function Home() {
+export default async function Home() {
   const ongoing = experiments.filter((e) => e.status === "ongoing");
   const latest = publications.slice(0, 3);
   const firstYear = publications.at(-1)?.year;
-  const news = [...legacy.news].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
+  const news = (await allNews()).slice(0, 3);
   const nations = [...new Set(institutions.map((i) => i.country))];
   return (
     <>
@@ -31,9 +33,7 @@ export default function Home() {
             <Link className="btn btn-inverse" href="/about/">Why underground</Link>
           </div>
         </div>
-        <div className="hero-media">
-          <img src={asset(PHOTOS.hero)} alt="Inside the LUNA 400 kV accelerator hall" width="2400" height="1460" />
-        </div>
+        <HeroPhoto />
       </section>
 
       <div className="shell">
@@ -126,7 +126,7 @@ export default function Home() {
               <li key={n.id}>
                 <Link href={`/news/${n.id}/`}>
                   <time dateTime={n.date}>{formatDate(n.date)}</time>
-                  <h3>{newsTitles[n.id] ?? n.title}</h3>
+                  <h3 dangerouslySetInnerHTML={{ __html: n.title }} />
                 </Link>
               </li>
             ))}

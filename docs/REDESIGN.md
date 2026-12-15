@@ -10,8 +10,8 @@ Same Next.js static export, new information architecture (branch `redesign/moder
 | `/about/` | Gamow window, underground background, burning stages with their reaction networks (`?network=cno#networks` opens one), timeline, open questions |
 | `/experiments/`, `/experiments/[id]/` | Filter by burning stage and facility; detail pages with key result, facts panel, review figures and linked papers |
 | `/facilities/` | Bellotti IBF, LUNA 400 kV, LUNA 50 kV with specifications; merges the old `/resources/50-kv`, `/resources/400-kv` and `/experiments/future` pages |
-| `/publications/`, `/publications/[slug]/` | One page per paper (98) with figure, summary, authors, related experiment; the Nature deuterium story lives on its paper page |
-| `/reaction-rates/` | Rate explorer; `?rate=<id>` opens a table; method and reference shown with the downloads; catalogue-only reactions link to their experiment |
+| `/publications/`, `/publications/[slug]/` (journal-style page with abstract from INSPIRE-HEP, `npm run fetch:abstracts`) | One page per paper (98) with figure, summary, authors, related experiment; the Nature deuterium story lives on its paper page |
+| `/reaction-rates/` | Rate page: reference and downloads, uncertainty relative to the median, full table; `?rate=<id>` opens a rate; catalogue-only reactions link to their experiment |
 | `/collaboration/` | Institutions parsed from the archive, networks (merges `/network/`) |
 | `/theses/`, `/work-with-us/`, `/news/`, `/contact/` | Restyled archive content |
 
@@ -39,7 +39,7 @@ Full reference for maintainers: `DESIGN.md` at the repository root.
 Plain, institutional and print-like: white cards on a pale page, one red accent, one typeface, no decoration. It is meant to be easy to keep consistent: new pages should reuse the classes below instead of adding new styles.
 
 - **Palette (fixed):** `#222222` text, footer and dark hero; `#AF2F37` accent (hover `#90272D`); `#F7F6F6` page; `#ECEBEB` panels; `#FFFFFF` cards, tables and fields. Muted text and rules are mixed from the text colour (`--muted`, `--rule`). There are no per-stage colours: stages are named in text.
-- **Type:** Hanken Grotesk (variable, self-hosted in `app/fonts/`, OFL), falling back to Helvetica/Arial, which also supply Greek letters. Body 17 px, headings 600 weight, no uppercase labels or eyebrows.
+- **Type:** Hanken Grotesk (variable, self-hosted in `app/fonts/`, OFL); Greek letters from a matching Manrope subset under the same family name. Formulas are converted to plain HTML by `lib/tex.ts` (no KaTeX). Body 17 px, headings 600 weight, no uppercase labels or eyebrows.
 - **Styles:** a single plain CSS file, `app/globals.css`, with tokens at the top and sections per component. No Tailwind, PostCSS or CSS-in-JS, and no inline `style` attributes in components.
 - **Motion:** none beyond colour changes on hover. No hover lifts, glows, gradients, blur or animated diagrams.
 - **Icons:** lucide-react only: menu, close, chevrons, download, and an arrow on external links.

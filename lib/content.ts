@@ -66,7 +66,7 @@ export const FIGURES = {
   n14bellotti: f("/media/figures/n14-bellotti-setup.jpg", 500, 376, "Angular-distribution setup for ¹⁴N(p,γ)¹⁵O at the Bellotti Ion Beam Facility.", "photo", "oxford", "Fig. 14"),
   c12c12: f("/media/figures/c12c12-setup.jpg", 520, 321, "The ¹²C+¹²C setup at the Bellotti facility, shielding open.", "photo", "oxford", "Fig. 15"),
   nealpha: f("/media/figures/ne22-alpha-setup.jpg", 520, 390, "The ²²Ne+α setup at the Bellotti facility.", "photo", "oxford", "Fig. 16"),
-  ne22GammaSetup: f("/media/photos/22ne-ag-setup.jpg", 3016, 2322, "The ²²Ne(α,γ)²⁶Mg experimental setup at the INFN Bellotti Ion Beam Facility.", "photo"),
+  ne22GammaSetup: f("/media/photos/22ne-ag-setup.webp", 2400, 1848, "The ²²Ne(α,γ)²⁶Mg experimental setup at the INFN Bellotti Ion Beam Facility.", "photo"),
   hpgeBackground: f("/media/figures/background-hpge.webp", 2401, 1017, "γ-ray background in a HPGe detector: surface laboratory (black) versus shielded at LUNA (red).", "plot", "annrev", "Fig. 3a"),
   dpg: f("/media/figures/dpg-sfactor.webp", 2401, 1179, "S-factor of D(p,γ)³He: LUNA data (red) against the literature.", "plot", "annrev", "Fig. 3b"),
   neutronBackground: f("/media/figures/neutron-background.webp", 2401, 1019, "Neutron-counter background on the surface and underground, for aluminium and steel housings.", "plot", "annrev", "Fig. 5a"),
@@ -77,8 +77,15 @@ export const FIGURES = {
 } satisfies Record<string, Figure>;
 export type FigureId = keyof typeof FIGURES;
 
+/** Home-page hero photos; one is picked at random on each page load. Use ≥ 1800 px wide images. */
+export const HERO_PHOTOS = [
+  { src: "/media/photos/luna-5218.webp", w: 2400, h: 1460, alt: "Working on the LUNA 400 kV accelerator" },
+  { src: "/media/photos/accelerator.webp", w: 2368, h: 1233, alt: "The Bellotti Ion Beam Facility hall at Gran Sasso" },
+  { src: "/media/photos/luna-5258.webp", w: 1920, h: 1279, alt: "Detail of the LUNA 400 kV accelerator" },
+  { src: "/media/photos/22ne-ag-setup.webp", w: 2400, h: 1848, alt: "The ²²Ne(α,γ)²⁶Mg setup at the Bellotti Ion Beam Facility" },
+];
+
 export const PHOTOS = {
-  hero: "/media/photos/luna-5218.webp",
   luna400: "/media/photos/luna-5218.webp",
   collab: "/media/photos/collab-3.webp",
   collab2: "/media/photos/collab-2.webp",
@@ -138,7 +145,7 @@ export const FACILITIES: Facility[] = [
     name: "LUNA 50 kV",
     years: "1993–2003",
     status: "retired",
-    image: "/media/photos/source.webp",
+    image: "/media/photos/luna-5258.webp",
     lead: "The home-made pilot accelerator that first reached the solar Gamow window in the laboratory, with a windowless gas target and a 90° double-focusing magnet.",
     specs: [
       ["Beams", "p, ³He, ⁴He"],
