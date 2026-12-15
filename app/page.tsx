@@ -21,7 +21,8 @@ export default async function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-text">
+        <HeroPhoto />
+        <div className="hero-label">
           <h1 id="hero-title">The nuclear reactions of&nbsp;stars, measured underground</h1>
           <p>
             LUNA measures the cross sections of nuclear reactions that occur in
@@ -34,7 +35,6 @@ export default async function Home() {
             <Link className="btn btn-inverse" href="/about/">Why underground</Link>
           </div>
         </div>
-        <HeroPhoto />
       </section>
 
       <div className="shell">
