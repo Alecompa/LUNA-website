@@ -35,7 +35,7 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
   return (
     <>
       <PageHead crumbs={[["Experiments", "/experiments/"], [e.name]]} title={<Rx html={e.title} />}>
-        <p className="meta">
+        <p className="meta" data-pagefind-ignore>
           <Status status={e.status} />
           <span>{stage.name}</span>
           <span>{e.facility}</span>

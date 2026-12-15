@@ -19,6 +19,8 @@ export default function Publications() {
           <Link href="/theses/">Theses</Link>
           <a href={REVIEWS.oxford.href}>Review: Oxford Research Encyclopedia (2026)</a>
           <a href={REVIEWS.annrev.href}>Review: Annu. Rev. Nucl. Part. Sci. (2022)</a>
+          <a href={asset("/publications/luna-publications.bib")} download>All papers as BibTeX</a>
+          <a href={asset("/publications/feed.xml")}>RSS feed</a>
         </p>
       </PageHead>
       <div className="shell page-end">

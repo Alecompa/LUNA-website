@@ -5,13 +5,14 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "postbuild": "pagefind --site out --silent",
     "start": "node scripts/serve-static.mjs",
     "lint": "eslint app lib utils",
     "check:content": "node scripts/check-content.mjs",
     "check:export": "node scripts/check-export.mjs",
-    "fetch:abstracts": "node scripts/fetch-abstracts.mjs",
+    "fetch:inspire": "node scripts/fetch-inspire.mjs",
     "typecheck": "tsc --noEmit",
-    "export:html": "npm run check:content && next build && node scripts/package-export.mjs"
+    "export:html": "npm run check:content && npm run build && node scripts/package-export.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -34,6 +35,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^15.5.28",
+    "pagefind": "^1.6.0",
     "typescript": "^5"
   }
 }

@@ -8,7 +8,9 @@ export default async function News() {
   const news = await allNews();
   return (
     <>
-      <PageHead crumbs={[["News"]]} title="News" lead="Announcements and stories from the LUNA collaboration." />
+      <PageHead crumbs={[["News"]]} title="News" lead="Announcements and stories from the LUNA collaboration.">
+        <p className="meta"><a href={asset("/news/feed.xml")}>RSS feed</a></p>
+      </PageHead>
       <div className="shell page-end">
         <ol className="news-list">
           {news.map((n) => (

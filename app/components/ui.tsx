@@ -48,7 +48,7 @@ export function PageHead({
   return (
     <header className="page-head">
       <div className="shell">
-        <nav className="crumbs" aria-label="Breadcrumb">
+        <nav className="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
           <Link href="/">Home</Link>
           {crumbs.map(([label, href]) => [
             <span key={`${label}-sep`} aria-hidden>/</span>,

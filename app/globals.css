@@ -148,6 +148,9 @@ sub { vertical-align: -0.2em; }
 .nav { display: flex; align-items: center; gap: 26px; font-size: 15.5px; font-weight: 500; }
 .nav a:hover, .nav a[aria-current] { color: var(--red); }
 .nav a[aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.nav-search { display: inline-flex; align-items: center; padding: 6px; margin: -6px; }
+.nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nav a.nav-search[aria-current] { text-decoration: none; }
 .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: var(--r); }
 
 /* ----------------------------------------------------------------- footer */
@@ -444,6 +447,28 @@ input.field { min-width: 240px; }
 .abstract > div { font-size: 17px; line-height: 1.7; max-width: 68ch; }
 .abstract > div p + p { margin-top: 0.8em; }
 .abstract-source { font-size: 14px; color: var(--muted); margin-top: 12px; }
+.abstract-source a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.abstract-source a:hover { color: var(--red-dark); }
+
+/* Cite block on a publication page */
+.paper-cite { margin-bottom: 40px; min-width: 0; }
+.detail > article { min-width: 0; }
+.paper-cite-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.paper-cite h2 { font-size: 15px; font-weight: 600; }
+.paper-cite pre { margin: 0; padding: 16px 18px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+.btn-small { padding: 7px 14px; font-size: 14px; }
+
+/* Search */
+.site-search { max-width: 780px; }
+.site-search input { width: 100%; font: inherit; font-size: 19px; padding: 14px 16px; border: 1px solid var(--rule-strong); border-radius: var(--r); background: var(--white); color: var(--ink); }
+.site-search input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.search-note { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.search-results { list-style: none; padding: 0; margin: 20px 0 0; }
+.search-results li { padding: 20px 0; border-top: 1px solid var(--rule); }
+.search-results a { display: block; margin-top: 2px; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.search-results a:hover { color: var(--red); }
+.search-results p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 64ch; }
+.search-results mark { background: var(--red-tint); color: var(--ink); padding: 0 1px; }
 .facts dd a { overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------------ facilities */
@@ -592,6 +617,8 @@ details.more > div { margin-top: 18px; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .nav a:last-child { border-bottom: 0; }
   .nav a[aria-current] { text-decoration: none; }
+  .nav-search { gap: 10px; margin: 0; padding: 12px 0; }
+  .nav-search span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .hero { grid-template-columns: 1fr; }
   .hero-text { padding: 44px var(--gutter); }
   .hero-media { min-height: 0; aspect-ratio: 4 / 3; }
@@ -599,7 +626,7 @@ details.more > div { margin-top: 18px; }
   .quick a { border-left: 0; border-top: 1px solid var(--rule); }
   .quick a:first-child { border-top: 0; }
   .section { padding-top: 72px; }
-  .split, .box, .collab, .news-cards, .feature, .detail, .facility, .grid-2, .grid-3, .inst-grid, .network-grid, .contact-grid, .rate-workspace { grid-template-columns: 1fr; }
+  .split, .box, .collab, .news-cards, .feature, .detail, .facility, .grid-2, .grid-3, .inst-grid, .network-grid, .contact-grid, .rate-workspace { grid-template-columns: minmax(0, 1fr); }
   .split, .feature, .detail, .facility { gap: 40px; }
   .detail aside { position: static; }
   .box, .collab > div, .panel, .join { padding: 28px; }

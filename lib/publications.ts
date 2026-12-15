@@ -1,6 +1,7 @@
 import { legacy, plainTitle } from "./site";
 import { texToHtml } from "./tex";
-import abstracts from "@/content/abstracts.json";
+import inspire from "@/content/inspire.json";
+import { bibtexFor } from "./bibtex";
 import {
   FIGURES,
   PUBLICATION_EXTRA,
@@ -25,8 +26,13 @@ export type Publication = {
   highlight: boolean;
   story?: "deuterium-nature";
   kind: "article" | "review" | "instrument";
-  /** From INSPIRE-HEP (scripts/fetch-abstracts.mjs), as HTML. */
+  /** From INSPIRE-HEP (scripts/fetch-inspire.mjs), as HTML. */
   abstract?: { html: string; source: string };
+  /** INSPIRE's BibTeX, or one built from the archive record. */
+  bibtex: string;
+  inspire?: number;
+  /** Exact publication date when the record gives one (YYYY-MM-DD). */
+  date?: string;
   doi?: string;
   arxiv?: string;
 };
@@ -40,9 +46,9 @@ const structured = (html: string) => {
   return out.join("");
 };
 
-type Abstract = { abstract: string; source: string; doi?: string; arxiv?: string };
-const ABSTRACTS = abstracts as Record<string, Abstract>;
-/** Same key as scripts/fetch-abstracts.mjs. */
+type Inspire = { abstract?: string; source?: string; doi?: string; arxiv?: string; inspire?: number; bibtex?: string };
+const INSPIRE = inspire as Record<string, Inspire>;
+/** Same key as scripts/fetch-inspire.mjs. */
 const abstractKey = (titleHtml: string) => plainTitle(titleHtml).toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const TOPICS: [StageId, RegExp][] = [
@@ -88,7 +94,7 @@ function build(): Publication[] {
     const title = plainTitle(p.titleHtml);
     const journalHtml = p.parts[0] || "";
     const href = journalHtml.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&");
-    const abs = ABSTRACTS[abstractKey(p.slugSource)];
+    const abs = INSPIRE[abstractKey(p.slugSource)];
     const authorsHtml = p.parts.slice(1).join("");
     let slug = `${p.year}-${slugify(plainTitle(p.slugSource))}`;
     while (seen.has(slug)) slug += "-2";
@@ -122,14 +128,52 @@ function build(): Publication[] {
       highlight: !!extra.highlight,
       story: extra.story,
       kind,
-      abstract: abs && { html: structured(texToHtml(abs.abstract)), source: abs.source },
+      abstract: abs?.abstract ? { html: structured(texToHtml(abs.abstract)), source: abs.source ?? "" } : undefined,
+      bibtex: abs?.bibtex ?? "",
+      inspire: abs?.inspire,
+      date: dateOf(plainTitle(journalHtml)),
       doi: abs?.doi ?? href?.match(/10\.\d{4,9}\/[^\s"?#]+/)?.[0],
       arxiv: abs?.arxiv,
     };
   });
 }
 
-export const publications = build();
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const dateOf = (journal: string) => {
+  const m = journal.match(/Published (\d{1,2}) ([A-Z][a-z]+) (\d{4})/);
+  const month = m ? MONTHS.indexOf(m[2]) + 1 : 0;
+  return m && month ? `${m[3]}-${String(month).padStart(2, "0")}-${m[1].padStart(2, "0")}` : undefined;
+};
+
+/** Author names split out of the archive string, without the collaboration tag. */
+export const authorList = (authors: string) =>
+  authors
+    .replace(/\s*\(LUNA Collaboration\)\s*/, "")
+    .split(/,\s*|\s+and\s+/)
+    .map((a) => a.trim())
+    .filter(Boolean);
+
+function withBibtex(list: Publication[]) {
+  const used = new Set(list.map((p) => p.bibtex.match(/^@\w+\{([^,]+),/)?.[1]).filter(Boolean) as string[]);
+  for (const p of list) {
+    if (p.bibtex) continue;
+    p.bibtex = bibtexFor(
+      {
+        title: p.title,
+        authors: authorList(p.authors),
+        collaboration: /LUNA Collaboration/.test(p.authors),
+        journal: p.journal,
+        year: p.year,
+        doi: p.doi,
+        href: p.href,
+      },
+      used,
+    );
+  }
+  return list;
+}
+
+export const publications = withBibtex(build());
 export const highlights = publications.filter((p) => p.highlight);
 export const publicationsFor = (experimentId: string) =>
   publications.filter((p) => p.experiment === experimentId);

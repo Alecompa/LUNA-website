@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { asset } from "@/lib/paths";
 
 const links = [
@@ -42,6 +42,10 @@ export default function Header() {
               {name}
             </Link>
           ))}
+          <Link href="/search/" className="nav-search" aria-current={current("/search/")} onClick={() => setOpen(false)}>
+            <Search size={18} aria-hidden />
+            <span>Search</span>
+          </Link>
         </nav>
       </div>
     </header>

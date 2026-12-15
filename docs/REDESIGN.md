@@ -10,7 +10,7 @@ Same Next.js static export, new information architecture (branch `redesign/moder
 | `/about/` | Gamow window, underground background, burning stages with their reaction networks (`?network=cno#networks` opens one), timeline, open questions |
 | `/experiments/`, `/experiments/[id]/` | Filter by burning stage and facility; detail pages with key result, facts panel, review figures and linked papers |
 | `/facilities/` | Bellotti IBF, LUNA 400 kV, LUNA 50 kV with specifications; merges the old `/resources/50-kv`, `/resources/400-kv` and `/experiments/future` pages |
-| `/publications/`, `/publications/[slug]/` (journal-style page with abstract from INSPIRE-HEP, `npm run fetch:abstracts`) | One page per paper (98) with figure, summary, authors, related experiment; the Nature deuterium story lives on its paper page |
+| `/publications/`, `/publications/[slug]/` (journal-style page with abstract and BibTeX from INSPIRE-HEP, `npm run fetch:inspire`; all papers at `/publications/luna-publications.bib`) | One page per paper (98) with figure, summary, authors, related experiment; the Nature deuterium story lives on its paper page |
 | `/reaction-rates/` | Rate page: reference and downloads, uncertainty relative to the median, full table; `?rate=<id>` opens a rate; catalogue-only reactions link to their experiment |
 | `/collaboration/` | Institutions parsed from the archive, networks (merges `/network/`) |
 | `/theses/`, `/work-with-us/`, `/news/`, `/contact/` | Restyled archive content |
@@ -49,4 +49,10 @@ Shared building blocks live in `app/components/ui.tsx` (`PageHead`, `Fig`, `Rx`,
 
 ## Checks
 
-`npm run export:html` runs the content checks, the static build and the link check, and writes `exports/luna-website-html.zip`. `npm run typecheck` and `npm run lint` should both be clean.
+`npm run export:html` runs the content checks, the static build and the link check, and writes `exports/luna-website-html.zip`.
+
+## Search, feeds and citations
+
+- **Search** (`/search/`): Pagefind indexes the exported HTML after every `npm run build` (the `postbuild` script) and searches in the browser. Only `<main>` is indexed; breadcrumbs and status rows carry `data-pagefind-ignore`. In `npm run dev` there is no index, and the page says so.
+- **RSS**: `/news/feed.xml` and `/publications/feed.xml` (latest 30). Feed links need the public address: set `NEXT_PUBLIC_SITE_URL` when the site moves to its final domain (default: the Vercel testing address).
+- **BibTeX**: `content/inspire.json` holds INSPIRE-HEP abstracts and BibTeX, fetched with `npm run fetch:inspire` (stored entries are kept; delete one to refetch). Papers INSPIRE does not list get an entry built from the archive record (`lib/bibtex.ts`). `npm run typecheck` and `npm run lint` should both be clean.

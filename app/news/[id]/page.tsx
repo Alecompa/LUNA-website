@@ -22,7 +22,7 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
   return (
     <article className="reading page-end">
       <header className="reading-head">
-        <nav className="crumbs" aria-label="Breadcrumb">
+        <nav className="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
           <Link href="/">Home</Link>
           <span aria-hidden>/</span>
           <Link href="/news/">News</Link>
