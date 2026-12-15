@@ -1,4 +1,5 @@
 "use client";
+import { Sup } from "../sup";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
@@ -28,8 +29,8 @@ export default function StageExplorer({ columns, exps }: { columns: StageColumn[
           <section key={s.id} className={open === s.id ? "stage open" : "stage"} aria-label={s.name}>
             <div className="stage-head">
               <h3>{s.name}</h3>
-              <p>{s.where}</p>
-              <p className="t">{s.temperature}</p>
+              <p><Sup text={s.where} /></p>
+              <p className="t"><Sup text={s.temperature} /></p>
               <button
                 className="stage-cta"
                 aria-expanded={open === s.id}
@@ -56,7 +57,7 @@ export default function StageExplorer({ columns, exps }: { columns: StageColumn[
           </section>
         ))}
       </div>
-      <p className="stage-note">Temperatures are typical burning temperatures (MK = 10⁶ K, GK = 10⁹ K).</p>
+      <p className="stage-note">Temperatures are typical burning temperatures (MK = 10<sup>6</sup> K, GK = 10<sup>9</sup> K).</p>
       <div id="stage-network" className="stage-panel" hidden={!network}>
         {network && current && <NetworkChart network={network} exps={exps} />}
       </div>

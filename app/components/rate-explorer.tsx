@@ -1,4 +1,5 @@
 "use client";
+import { Rx } from "./ui";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
@@ -104,7 +105,7 @@ export default function RateExplorer({
         <h2>Reactions with tables</h2>
         {rates.map((r) => (
           <button key={r.id} aria-pressed={id === r.id} onClick={() => setId(r.id)}>
-            {r.label}
+            <Rx html={r.label} />
             <small>{r.rows[0][0]}–{r.validMax} GK</small>
           </button>
         ))}
@@ -113,7 +114,7 @@ export default function RateExplorer({
           <p>Measured by LUNA; no numerical table was supplied. See the experiment and its papers.</p>
           <ul>
             {unavailable.map((u) => (
-              <li key={u.label}>{u.href ? <Link href={u.href}>{u.label}</Link> : u.label}</li>
+              <li key={u.label}>{u.href ? <Link href={u.href}><Rx html={u.label} /></Link> : <Rx html={u.label} />}</li>
             ))}
           </ul>
         </div>
@@ -121,9 +122,9 @@ export default function RateExplorer({
 
       <div className="rate-main">
         <section className="rate-panel" aria-labelledby="rate-title">
-          <h2 id="rate-title" className="rate-title">{rate.label}</h2>
+          <h2 id="rate-title" className="rate-title"><Rx html={rate.label} /></h2>
           <p className="rate-meta">
-            Thermonuclear rate N<sub>A</sub>⟨σv⟩ in cm³ mol⁻¹ s⁻¹ at {tabulated.length} temperatures
+            Thermonuclear rate N<sub>A</sub>⟨σv⟩ in cm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup> at {tabulated.length} temperatures
             from {tabulated[0][0]} to {tabulated.at(-1)![0]} GK, with
             {rate.columns[0].endsWith("%") ? " quantiles " : " ±1, 2 and 3σ limits "}
             as published.
@@ -165,7 +166,7 @@ export default function RateExplorer({
           )}
           <div className="table-scroll">
             <table className="rate-table">
-              <caption className="sr-only">{rate.label}. Temperature in GK; rates in cm³ mol⁻¹ s⁻¹.</caption>
+              <caption className="sr-only"><Rx html={rate.label} />. Temperature in GK; rates in cm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup>.</caption>
               <thead>
                 <tr>
                   <th scope="col">T (GK)</th>

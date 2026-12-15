@@ -88,7 +88,7 @@ export default async function Home() {
             <ul className="rate-names">
               {legacy.rates.map((r) => (
                 <li key={r.id}>
-                  <Link href={`/reaction-rates/?rate=${r.id}`}>{r.label}</Link>
+                  <Link href={`/reaction-rates/?rate=${r.id}`}><Rx html={r.label} /></Link>
                 </li>
               ))}
             </ul>

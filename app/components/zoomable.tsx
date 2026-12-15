@@ -1,4 +1,5 @@
 "use client";
+import { Sup } from "./sup";
 import { useRef } from "react";
 import { X } from "lucide-react";
 
@@ -38,7 +39,7 @@ export default function Zoomable({
           <X />
         </button>
         <img src={src} alt={alt} />
-        {caption && <p>{caption}</p>}
+        {caption && <p><Sup text={caption} /></p>}
       </dialog>
     </>
   );

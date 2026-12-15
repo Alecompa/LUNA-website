@@ -1,3 +1,4 @@
+import { Sup } from "@/app/components/sup";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -85,7 +86,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           {p.summary && (
             <div className="result">
               <h2>LUNA in short</h2>
-              <p>{p.summary}</p>
+              <p><Sup text={p.summary} /></p>
             </div>
           )}
           {p.figure && !story && <div className="detail-figs"><Fig figure={p.figure} /></div>}

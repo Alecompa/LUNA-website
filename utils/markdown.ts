@@ -1,3 +1,4 @@
+import { supHtml } from "@/lib/format";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -55,10 +56,10 @@ export async function getContentData(
 
   return {
     id,
-    title: titleHtml,
+    title: supHtml(titleHtml),
     date: data.date,
-    content: contentHtml,
-    excerpt: texToHtml(data.excerpt || content.slice(0, 150) + "…"),
+    content: supHtml(contentHtml),
+    excerpt: supHtml(texToHtml(data.excerpt || content.slice(0, 150) + "…")),
     author: data.author,
     coverImage: data.coverImage,
     readingTime: `${readingTime} min read`,

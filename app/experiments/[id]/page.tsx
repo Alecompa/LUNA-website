@@ -1,3 +1,4 @@
+import { Sup } from "@/app/components/sup";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { experiments, experimentById, asset, rateFor } from "@/lib/site";
@@ -45,7 +46,7 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
           {e.result && (
             <div className="result">
               <h2>Key result</h2>
-              <p>{e.result}</p>
+              <p><Sup text={e.result} /></p>
             </div>
           )}
           {e.image && <img className="detail-photo" src={asset(e.image)} alt={`Setup for ${e.name}`} />}
@@ -74,9 +75,9 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
             <div><dt>Status</dt><dd>{e.status === "ongoing" ? "Ongoing" : "Completed"}</dd></div>
             <div><dt>Facility</dt><dd>{e.facility}</dd></div>
             <div><dt>Burning stage</dt><dd>{stage.name}</dd></div>
-            {stage.temperature && <div><dt>Temperature</dt><dd>{stage.temperature}</dd></div>}
-            {e.energies && <div><dt>Energies</dt><dd>{e.energies}</dd></div>}
-            {e.technique && <div><dt>Technique</dt><dd>{e.technique}</dd></div>}
+            {stage.temperature && <div><dt>Temperature</dt><dd><Sup text={stage.temperature} /></dd></div>}
+            {e.energies && <div><dt>Energies</dt><dd><Sup text={e.energies} /></dd></div>}
+            {e.technique && <div><dt>Technique</dt><dd><Sup text={e.technique} /></dd></div>}
             {e.pi && <div><dt>{e.pi.match(/,| and |\//) ? "Principal investigators" : "Principal investigator"}</dt><dd>{e.pi}</dd></div>}
           </dl>
           {rate && (

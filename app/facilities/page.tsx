@@ -1,3 +1,4 @@
+import { Sup } from "@/app/components/sup";
 import { ArrowUpRight } from "lucide-react";
 import { PageHead, Fig } from "../components/ui";
 import LegacyContent from "../components/legacy-content";
@@ -22,15 +23,15 @@ export default function Facilities() {
             <div>
               <h2 className="h2" id={`h-${f.id}`}>{f.name}</h2>
               <p className="years">{f.years}</p>
-              <p>{f.lead}</p>
+              <p><Sup text={f.lead} /></p>
               <dl className="spec">
                 {f.specs.map(([k, v]) => (
-                  <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                  <div key={k}><dt><Sup text={k} /></dt><dd><Sup text={v} /></dd></div>
                 ))}
               </dl>
               {f.paper && (
                 <a className="text-link" href={f.paper.href}>
-                  {f.paper.label} <ArrowUpRight size={16} aria-hidden />
+                  <Sup text={f.paper.label} /> <ArrowUpRight size={16} aria-hidden />
                 </a>
               )}
               {f.id === "bellotti" && (
@@ -51,7 +52,7 @@ export default function Facilities() {
             <div>
               <h2 className="h2" id="h-setups">Targets and detectors</h2>
               <p>
-                The ¹²C/¹³C campaign combined LUNA data with measurements at the
+                The <sup>12</sup>C/<sup>13</sup>C campaign combined LUNA data with measurements at the
                 shallow-underground Felsenkeller laboratory in Dresden.
               </p>
             </div>

@@ -1,3 +1,4 @@
+import { supHtml } from "@/lib/format";
 import { localHtml } from "@/lib/paths";
 
 /** Re-levels archive headings so the highest one becomes <h{level}>. */
@@ -23,7 +24,7 @@ export default function LegacyContent({
   return (
     <div
       className={`prose legacy-content ${className}`}
-      dangerouslySetInnerHTML={{ __html: relevel(localHtml(html), level) }}
+      dangerouslySetInnerHTML={{ __html: supHtml(relevel(localHtml(html), level)) }}
     />
   );
 }

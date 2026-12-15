@@ -1,3 +1,4 @@
+import { Sup } from "@/app/components/sup";
 import Link from "next/link";
 import { PageHead, Fig } from "../components/ui";
 import { asset } from "@/lib/site";
@@ -40,9 +41,9 @@ export default function About() {
               radioactivity.
             </p>
             <dl className="facts-inline">
-              <div><dt>10⁻⁶</dt><dd>muon flux, relative to the surface</dd></div>
-              <div><dt>~10⁻³</dt><dd>thermal neutron flux</dd></div>
-              <div><dt>&gt; 10³ ×</dt><dd>lower γ background with lead shielding</dd></div>
+              <div><dt>10<sup>−6</sup></dt><dd>muon flux, relative to the surface</dd></div>
+              <div><dt>~10<sup>−3</sup></dt><dd>thermal neutron flux</dd></div>
+              <div><dt>&gt; 10<sup>3</sup> ×</dt><dd>lower γ background with lead shielding</dd></div>
             </dl>
           </div>
           <Fig figure={FIGURES.hpgeBackground} />
@@ -78,7 +79,7 @@ export default function About() {
           <div className="section-head"><h2 className="h2" id="h-history">Since 1991</h2></div>
           <ol className="timeline">
             {TIMELINE.map((t) => (
-              <li key={t.year}><strong>{t.year}</strong><span>{t.text}</span></li>
+              <li key={t.year}><strong>{t.year}</strong><span><Sup text={t.text} /></span></li>
             ))}
           </ol>
         </section>
@@ -89,8 +90,8 @@ export default function About() {
             {OPEN_QUESTIONS.map((q) => (
               <div key={q.title} className="question">
                 <h3>{q.title}</h3>
-                <p>{q.text}</p>
-                <span className="r">{q.reactions}</span>
+                <p><Sup text={q.text} /></p>
+                <span className="r"><Sup text={q.reactions} /></span>
               </div>
             ))}
           </div>

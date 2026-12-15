@@ -1,3 +1,4 @@
+import { Sup } from "./sup";
 import Link from "next/link";
 import { stageById, REVIEWS, type Figure, type StageId } from "@/lib/content";
 import { asset } from "@/lib/paths";
@@ -91,7 +92,7 @@ export function Fig({
         className={`fig-frame ${cover ? "cover" : figure.kind}`}
       />
       <figcaption>
-        {figure.caption}
+        <Sup text={figure.caption} />
         <cite>{credit}</cite>
       </figcaption>
     </figure>

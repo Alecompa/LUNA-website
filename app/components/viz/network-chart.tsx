@@ -1,4 +1,6 @@
 "use client";
+import { Sup, SvgSup } from "../sup";
+import { supHtml } from "@/lib/format";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { REACTION_TYPES, type Network, type Reaction } from "@/lib/networks";
@@ -149,7 +151,7 @@ export default function NetworkChart({
           {sel && (
             <g className="net-tag" transform={`translate(${sel.mid[0]},${sel.mid[1]})`} pointerEvents="none">
               <rect x={-sel.label.length * 3.9 - 10} y={-15} width={sel.label.length * 7.8 + 20} height={26} rx={4} />
-              <text textAnchor="middle" y={4}>{sel.label}</text>
+              <text textAnchor="middle" y={4}><SvgSup text={sel.label} /></text>
             </g>
           )}
         </svg>
@@ -165,7 +167,7 @@ export default function NetworkChart({
         {sel ? (
           <>
             <span className="net-kind">{REACTION_TYPES[sel.type]}</span>
-            <h3 dangerouslySetInnerHTML={{ __html: sel.label }} />
+            <h3 dangerouslySetInnerHTML={{ __html: supHtml(sel.label) }} />
             <span className={sel.live ? "status ongoing" : "status"}>
               {sel.live
                 ? "Ongoing at LUNA"
@@ -180,7 +182,7 @@ export default function NetworkChart({
                 <span>
                   <strong dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) }} />
                   <small>{e.facility} · {e.status === "ongoing" ? "ongoing" : "completed"}</small>
-                  {e.result && <em>{e.result}</em>}
+                  {e.result && <em><Sup text={e.result} /></em>}
                 </span>
               </Link>
             ))}
@@ -189,13 +191,13 @@ export default function NetworkChart({
         ) : (
           <>
             <span className="net-kind">Reaction network</span>
-            <h3>{network.title}</h3>
-            <p>{network.text}</p>
+            <h3><Sup text={network.title} /></h3>
+            <p><Sup text={network.text} /></p>
             <p>Select an arrow, or a reaction below, to see the LUNA measurement behind it.</p>
             <div className="net-reactions">
               {measured.map((e) => (
                 <button key={e.label} className={e.live ? "live" : undefined} onClick={() => setActive(edges.indexOf(e))}>
-                  {e.label}
+                  <Sup text={e.label} />
                 </button>
               ))}
             </div>
