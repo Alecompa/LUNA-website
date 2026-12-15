@@ -20,12 +20,63 @@ typography:
     fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.01em"
+  display-hero:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "clamp(32px, 3.4vw, 48px)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
+  display-paper:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "clamp(30px, 3.4vw, 42px)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
   headline:
     fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
     fontSize: "32px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.01em"
+  headline-data:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  headline-small:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  section-title:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  card-title:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  result:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "clamp(19px, 1.8vw, 23px)"
+    fontWeight: 500
+    lineHeight: 1.4
+  subhead:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.25
+  prose-heading:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 600
+    lineHeight: 1.3
   title:
     fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
     fontSize: "20px"
@@ -37,16 +88,56 @@ typography:
     fontSize: "19px"
     fontWeight: 400
     lineHeight: 1.6
+  item:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.35
   body:
     fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
+  body-emphasis:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "16.5px"
+    fontWeight: 600
+    lineHeight: 1.4
+  ui:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: 1.2
+  nav:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "15.5px"
+    fontWeight: 500
+    lineHeight: 1.4
+  small:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
     fontSize: "14.5px"
     fontWeight: 400
     lineHeight: 1.5
+  tag:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.4
+  chart:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.2
+  chart-small:
+    fontFamily: "Hanken Grotesk, Helvetica Neue, Helvetica, Arial, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: 1
 rounded:
   r: "4px"
 spacing:
@@ -150,12 +241,17 @@ A fixed institutional palette from PRODUCT.md: near-black ink, one red, two pale
 **Font:** Hanken Grotesk, variable 100 to 900, self-hosted from `app/fonts/` (latin and latin-ext subsets), falling back to Helvetica Neue, Helvetica, Arial and system-ui. Hanken has no Greek, so γ, α, σ, ω… come from a Greek-only subset of Manrope (`app/fonts/manrope-greek.woff2`, OFL), declared under the same family name; Hanken's own superscripts, arrows and math signs come from `hanken-grotesk-symbols.woff2`. One family for everything, including chart labels. Never set formulas in a math font: LaTeX and MathML in news and abstracts are converted to plain HTML by `lib/tex.ts`.
 
 ### Hierarchy
-- **Display** (600, `clamp(36px, 4.2vw, 52px)`, line-height 1.08, `-0.01em`): the page title in `PageHead` (`.h1`). The home hero title uses `clamp(32px, 3.4vw, 48px)`.
-- **Headline** (600, 32px, 1.2; 28px below 980px): section titles (`.h2`), `.feature`, `.box` and `.collab` headings.
-- **Title** (600, 20px, 1.2): `.h3`. Card and list titles sit between 17px and 24px depending on the block (exp-card reaction 24px, list items 19px, publication rows 17px).
-- **Lead** (400, 19px, muted, max 58ch): the sentence under a page title or in the hero.
-- **Body** (400, 17px, 1.6): running text. Archive prose is 17px at 1.7, max 64ch.
-- **Label** (400, 14.5px, muted): captions, meta, `.where`, crumbs, stage temperatures. Status and tags are 14px; status is 600.
+Every size in `app/globals.css` has a role below; a new size needs a role here first. The six core steps are tokens (`--fs-h1`, `--fs-h2`, `--fs-h3`, `--fs-lg`, `--fs-body`, `--fs-sm`); the others are set where their block is styled.
+
+- **Display** (600, line-height 1.08, `-0.01em`): `clamp(36px, 4.2vw, 52px)` for the page title in `PageHead` (`.h1`); `clamp(32px, 3.4vw, 48px)` for the home hero title; `clamp(30px, 3.4vw, 42px)` for publication titles, which run long.
+- **Headline** (600, 1.2): 32px for section titles (`.h2`, `.feature`, `.box`, `.collab`), 28px below 980px; 30px for the reaction name on the rate page.
+- **Section and card titles** (600): 26px panel headings; 24px reactions on experiment cards, timeline years and network cards; 22px quick links, news list titles, `.block-title` and inline fact figures; 20px `.h3`, news cards and rate sub-headings; 18px stage and question headings and the rate sidebar.
+- **Result** (500, `clamp(19px, 1.8vw, 23px)`, 1.4): the key result sentence on experiment pages.
+- **Lead** (400, 19px, muted, max 58ch): the sentence under a page title or in the hero; also list titles, aside cards and search.
+- **Body** (400, 17px, 1.6): running text. Archive prose is 17px at 1.7, max 64ch; its headings step 26 / 24 / 21 / 18 / 16px. 16.5px (600) marks highlight and related-paper titles.
+- **Interface**: 16px buttons and fact values; 15.5px (500) navigation, text links and journal or author lines; 15px meta, footer, filters, fields.
+- **Label** (400, 14.5px, muted): captions, meta, `.where`, crumbs, stage temperatures. Status, tags and dates are 14px; status is 600.
+- **Chart**: 13px (600) labels and 11px (500) mass numbers inside the network diagrams.
 
 All headings are 600 with `text-wrap: balance`; paragraphs use `text-wrap: pretty`. Numbers in tables, years and readouts use `font-variant-numeric: tabular-nums` (`.num`).
 

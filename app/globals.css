@@ -572,7 +572,7 @@ details.more > div { margin-top: 18px; }
 .chart .band.b2 { fill: color-mix(in srgb, #af2f37 22%, white); }
 .chart .band.b3 { fill: color-mix(in srgb, #af2f37 10%, white); }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14.5px; color: var(--muted); margin-top: 8px; padding-left: 56px; }
-.chart-legend span::before { content: ""; display: inline-block; width: 16px; height: 10px; vertical-align: -1px; margin-right: 8px; border-radius: 2px; }
+.chart-legend span::before { content: ""; display: inline-block; width: 16px; height: 10px; vertical-align: -1px; margin-right: 8px; }
 .chart-legend .lg-median::before { height: 2px; vertical-align: middle; background: var(--ink); }
 .chart-legend .lg-b1::before { background: color-mix(in srgb, #af2f37 42%, white); }
 .chart-legend .lg-b2::before { background: color-mix(in srgb, #af2f37 22%, white); }
