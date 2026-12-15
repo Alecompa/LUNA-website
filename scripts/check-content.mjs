@@ -12,10 +12,10 @@ assert.equal(updates.rates.length, 1);
 assert.equal(updates.rates[0].id, "16Opg17F");
 const rates = [...data.rates, ...updates.rates];
 assert.equal(new Set(rates.map(r => r.id)).size, rates.length);
-assert.equal(data.experiments.length, 31);
-assert.equal(data.experiments.filter((e) => e.status === "ongoing").length, 5);
-assert.equal(data.experiments.filter((e) => e.status === "past").length, 26);
-assert.equal(new Set(data.experiments.map((e) => e.id)).size, 31);
+assert.equal(data.experiments.length, 33);
+assert.equal(data.experiments.filter((e) => e.status === "ongoing").length, 4);
+assert.equal(data.experiments.filter((e) => e.status === "past").length, 29);
+assert.equal(new Set(data.experiments.map((e) => e.id)).size, 33);
 assert.equal(data.experiments.find((e) => e.id === "luna-156").status, "past");
 assert.equal(data.experiments.find((e) => e.id === "14n-pg").status, "past");
 assert.equal(data.unavailableRates.length, 8);
@@ -83,5 +83,5 @@ assert(
 );
 assert(data.pages["work-with-us"].html.includes("mailto:m.aliotta@ed.ac.uk"));
 console.log(
-  "Content checks passed: 31 experiments, 6 rates / 382 rows, 8 catalogue-only entries, local assets, contact links and original-data hashes.",
+  "Content checks passed: 33 experiments, 6 rates / 382 rows, 8 catalogue-only entries, local assets, contact links and original-data hashes.",
 );
