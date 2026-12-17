@@ -36,5 +36,7 @@ export async function allNews(): Promise<NewsItem[]> {
       html: n.html.replace(/^\s*<div>\s*<p><b>[\s\S]*?<\/b>\s*<\/p>/, "<div>"),
     })),
     ...stories.map((s) => ({ id: s.id, title: s.title, date: s.date, excerpt: s.excerpt, image: s.coverImage, html: s.content })),
-  ].sort((a, b) => (a.date < b.date ? 1 : -1));
+  ]
+    .filter((item) => !item.date.startsWith("2024-"))
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
