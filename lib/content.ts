@@ -99,7 +99,6 @@ export type Facility = {
   years: string;
   status: "operating" | "retired";
   image: string;
-  figure?: FigureId;
   lead: string;
   specs: [string, string][];
   paper?: { label: string; href: string };
@@ -111,7 +110,6 @@ export const FACILITIES: Facility[] = [
     years: "Since 2023",
     status: "operating",
     image: "/media/photos/14n-pg-mv.webp",
-    figure: "lunaMv",
     lead: "A 3.5 MV single-ended Cockcroft–Walton accelerator in a shielded area of Hall B. Its proton, helium and carbon beams extend underground measurements to helium and carbon burning.",
     specs: [
       ["Energy range", "0.3–3.5 MeV"],
@@ -121,6 +119,7 @@ export const FACILITIES: Facility[] = [
       ["Builder", "High Voltage Engineering Europa"],
       ["Programme", "¹⁴N(p,γ)¹⁵O · ¹²C+¹²C · ²²Ne+α"],
     ],
+    paper: { label: "Front. Phys. 11 (2023) 1291113", href: "https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2023.1291113/full" },
   },
   {
     id: "luna-400",
@@ -128,7 +127,6 @@ export const FACILITIES: Facility[] = [
     years: "Since 2001",
     status: "operating",
     image: "/media/photos/luna-5218.webp",
-    figure: "luna400",
     lead: "An inline Cockcroft–Walton accelerator with two beamlines, one for a windowless gas target and one for solid targets, designed for long unattended runs.",
     specs: [
       ["Beams", "H⁺ 1 mA · ⁴He⁺ 500 μA"],

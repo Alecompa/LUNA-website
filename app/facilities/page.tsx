@@ -1,8 +1,7 @@
 import { Sup } from "@/app/components/sup";
 import { ArrowUpRight } from "lucide-react";
 import { PageHead, Fig } from "../components/ui";
-import LegacyContent from "../components/legacy-content";
-import { asset, legacy } from "@/lib/site";
+import { asset } from "@/lib/site";
 import { FACILITIES, FIGURES } from "@/lib/content";
 export const metadata = { title: "Facilities" };
 export default function Facilities() {
@@ -18,7 +17,6 @@ export default function Facilities() {
           <section key={f.id} id={f.id} className="facility" aria-labelledby={`h-${f.id}`}>
             <div className="facility-figs">
               <div className="facility-media"><img src={asset(f.image)} alt={f.name} loading="lazy" /></div>
-              {f.figure && <Fig figure={FIGURES[f.figure]} />}
             </div>
             <div>
               <h2 className="h2" id={`h-${f.id}`}>{f.name}</h2>
@@ -34,15 +32,6 @@ export default function Facilities() {
                   <Sup text={f.paper.label} /> <ArrowUpRight size={16} aria-hidden />
                 </a>
               )}
-              {f.id === "bellotti" && (
-                <details className="more">
-                  <summary>Original facility proposal</summary>
-                  <div>
-                    <p className="notice">Written before installation; the facility was inaugurated in October 2023.</p>
-                    <LegacyContent html={legacy.pages.future.html} level={3} />
-                  </div>
-                </details>
-              )}
             </div>
           </section>
         ))}
@@ -56,13 +45,11 @@ export default function Facilities() {
               </p>
             </div>
           </div>
-          <div className="grid-3">
-            <Fig figure={FIGURES.bgo} />
-            <Fig figure={FIGURES.particles} />
-            <Fig figure={FIGURES.n14bellotti} />
-            <Fig figure={FIGURES.c12c12} />
-            <Fig figure={FIGURES.nealpha} />
-            <Fig figure={FIGURES.beamlines} />
+          <div className="figure-carousel" role="group" aria-label="Setup images" tabIndex={0}>
+            {[
+              FIGURES.bgo, FIGURES.particles, FIGURES.n14bellotti,
+              FIGURES.c12c12, FIGURES.nealpha, FIGURES.beamlines,
+            ].map((figure) => <Fig key={figure.src} figure={figure} />)}
           </div>
         </section>
       </div>
