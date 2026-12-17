@@ -9,6 +9,11 @@ import { Fig, Rx } from "./components/ui";
 import ExperimentCard from "./components/experiment-card";
 import HeroPhoto from "./components/hero-photo";
 
+const homeExperimentCovers: Record<string, string> = {
+  "22ne-ag": "/media/photos/22ne-ag-home-cover.webp",
+  "27al-pg": "/media/photos/27al-pg-silicon-array.webp",
+};
+
 const countries = (list: string[]) =>
   list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
 
@@ -62,7 +67,13 @@ export default async function Home() {
             <Link className="text-link" href="/experiments/">All experiments</Link>
           </div>
           <div className="exp-cards">
-            {ongoing.map((e) => <ExperimentCard key={e.id} e={e} />)}
+            {ongoing.map((e) => (
+              <ExperimentCard
+                key={e.id}
+                squareCover
+                e={homeExperimentCovers[e.id] ? { ...e, image: homeExperimentCovers[e.id] } : e}
+              />
+            ))}
           </div>
         </section>
 

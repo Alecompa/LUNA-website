@@ -11,12 +11,12 @@ const thumb = (e: Experiment) =>
   FACILITIES.find((f) => f.name === e.facility)?.image;
 
 /** A card for one experiment: photo, status, reaction, stage and facility. */
-export default function ExperimentCard({ e }: { e: Experiment }) {
+export default function ExperimentCard({ e, squareCover = false }: { e: Experiment; squareCover?: boolean }) {
   const src = thumb(e);
   return (
     <Link href={`/experiments/${e.id}/`} className="exp-card">
       {src && (
-        <span className="exp-thumb">
+        <span className="exp-thumb" style={squareCover ? { aspectRatio: "1 / 1" } : undefined}>
           <img src={asset(src)} alt="" loading="lazy" />
         </span>
       )}
