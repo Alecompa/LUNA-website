@@ -68,7 +68,7 @@
   --fs-h2: 32px;
   --fs-h1: clamp(36px, 4.2vw, 52px);
 
-  --r: 4px;
+  --r: 20px;
   --shell: 1200px;
   --gutter: 32px;
   --header: 76px;

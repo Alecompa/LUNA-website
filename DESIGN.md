@@ -139,7 +139,7 @@ typography:
     fontWeight: 500
     lineHeight: 1
 rounded:
-  r: "4px"
+  r: "20px"
 spacing:
   gutter: "32px"
   gutter-narrow: "20px"
@@ -212,7 +212,7 @@ The site is exported as static HTML (`npm run export:html`), so every font and a
 - One accent, Rosso LUNA, for links, the "Ongoing" status, key data marks and the primary button.
 - One typeface (Hanken Grotesk), headings at 600, sentence case, no eyebrows or uppercase labels.
 - Flat: no shadows, gradients, glows, blur or hover lifts. Hover changes colour or border only.
-- 4px corners everywhere a corner shows.
+- 20px corners everywhere a corner shows.
 
 ## Colors
 
@@ -276,7 +276,7 @@ Flat. There is no `box-shadow` anywhere. Depth comes from tone and line: Pearl p
 
 ## Shapes
 
-One radius, 4px (`--r`), on buttons, fields, filters, cards, panels, figure frames and photos. Lists and rows have no radius; they are divided by rules. No pills, no circles except the chart dot. Photos are cropped with `object-fit: cover` to fixed ratios (4:3, 16:10, 21:9); review figures are shown whole (`contain`) inside a white frame.
+One radius, 20px (`--r`), on buttons, fields, filters, cards, panels, figure frames and photos. Lists and rows have no radius; they are divided by rules. Photos are cropped with `object-fit: cover` to fixed ratios (4:3, 16:10, 21:9); review figures are shown whole (`contain`) inside a white frame.
 
 ## Components
 
@@ -318,6 +318,6 @@ Images are never shown larger than their own pixel width: figures (`Fig`), exper
 - **Don't** use eyebrows, kickers or uppercase labels above headings.
 - **Don't** use pills, chips or coloured badges for status or stage, and don't give burning stages their own hues.
 - **Don't** introduce a second typeface, a webfont service or any runtime CDN asset.
-- **Don't** use a radius other than 4px.
+- **Don't** use a radius other than 20px.
 - **Don't** add inline `style` attributes, Tailwind classes or CSS-in-JS.
 - **Don't** use emoji or Unicode glyphs as icons, or an icon set other than lucide-react.
