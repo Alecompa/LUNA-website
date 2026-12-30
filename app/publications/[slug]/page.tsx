@@ -28,11 +28,6 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
   // The Nature deuterium story was a stand-alone page on the old site.
   const story = p.story ? legacy.pages[p.story].html.replace(/<h3>[\s\S]*?<\/h3>/, "").replace(/<p>A paper entitled[\s\S]*?<\/p>/, "") : "";
   const authors = authorList(p.authors);
-  const sourceNote = p.abstract
-    ? /arxiv/i.test(p.abstract.source)
-      ? `Authors’ abstract${p.arxiv ? ` (arXiv:${p.arxiv})` : ""}, via INSPIRE-HEP.`
-      : `Abstract${p.abstract.source ? ` as published (${p.abstract.source})` : ""}, via INSPIRE-HEP.`
-    : "";
   return (
     <div className="shell paper page-end">
       <header className="paper-head">
@@ -71,7 +66,6 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
             <section className="abstract" aria-labelledby="h-abstract">
               <h2 id="h-abstract">Abstract</h2>
               <div dangerouslySetInnerHTML={{ __html: p.abstract.html }} />
-              <p className="abstract-source">{sourceNote}</p>
             </section>
           )}
           {p.figure && !story && <div className="detail-figs"><Fig figure={p.figure} /></div>}
@@ -92,6 +86,13 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
               )}{" "}
               <a href={asset("/publications/luna-publications.bib")} download>All LUNA papers (.bib)</a>
             </p>
+            {p.abstract?.licenseUrl && (
+              <p className="abstract-source">
+                {p.abstract.copyright}{" "}
+                Abstract: <a href={p.abstract.url}>{p.abstract.source}</a>,{" "}
+                <a href={p.abstract.licenseUrl}>{p.abstract.license}</a>.
+              </p>
+            )}
           </section>
           {siblings.length > 0 && (
             <>

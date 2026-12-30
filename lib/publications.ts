@@ -2,6 +2,7 @@ import { legacy, plainTitle } from "./site";
 import { texToHtml } from "./tex";
 import inspire from "@/content/inspire.json";
 import verifiedData from "@/content/publications-verified.json";
+import publishedAbstracts from "@/content/publication-abstracts.json";
 import { bibtexFor, publishedBibtexFor, type PublishedReference } from "./bibtex";
 import {
   FIGURES,
@@ -27,8 +28,8 @@ export type Publication = {
   highlight: boolean;
   story?: "deuterium-nature";
   kind: "article" | "review" | "instrument";
-  /** From INSPIRE-HEP (scripts/fetch-inspire.mjs), as HTML. */
-  abstract?: { html: string; source: string };
+  /** Existing INSPIRE abstract or a verbatim, licensed publisher abstract. */
+  abstract?: { html: string; source: string; url?: string; license?: string; licenseUrl?: string; copyright?: string };
   /** INSPIRE's BibTeX, or one built from the archive record. */
   bibtex: string;
   inspire?: number;
@@ -53,6 +54,17 @@ const structured = (html: string) => {
 
 type Inspire = { abstract?: string; source?: string; doi?: string; arxiv?: string; inspire?: number; bibtex?: string };
 const INSPIRE = inspire as Record<string, Inspire>;
+type PublishedAbstract = { abstract: string; source: string; url: string; license?: string; licenseUrl?: string; copyright?: string; format: string };
+const PUBLISHED_ABSTRACTS = publishedAbstracts as Record<string, PublishedAbstract>;
+// Convert publisher markup for display only; preserve wording and punctuation.
+const publishedAbstractHtml = (record: PublishedAbstract) => {
+  const markup = record.format === "jats"
+    ? record.abstract.replace(/(<\/?)[\w]+:/g, "$1").replace(/<math\b[\s\S]*?<\/math>/g, m => m.replace(/>\s+</g, "><"))
+    : record.format === "html-blocks" ? record.abstract : `<p>${record.abstract}</p>`;
+  return texToHtml(markup).replace(/\s+/g, " ")
+    .replace(/\s+([.,;:])/g, "$1").replace(/:\s+(?=<sup>)/g, ":")
+    .replace(/<p>\s+/g, "<p>").replace(/\s+<\/p>/g, "</p>").trim();
+};
 /** Same key as scripts/fetch-inspire.mjs. */
 const abstractKey = (titleHtml: string) => plainTitle(titleHtml).toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -105,6 +117,7 @@ function build(): Publication[] {
     // An erratum must never inherit the original article's abstract or identifiers.
     const abs = verified && cachedAbstract?.doi && verified.doi.toLowerCase() !== cachedAbstract.doi.toLowerCase()
       ? undefined : cachedAbstract;
+    const publisherAbstract = !abs?.abstract && verified ? PUBLISHED_ABSTRACTS[verified.doi.toLowerCase()] : undefined;
     const titleHtml = verified?.titleHtml ?? p.titleHtml.replace(/<\/?p>/g, "");
     const title = plainTitle(titleHtml);
     const extras = PUBLICATION_EXTRA.filter((x) => x.match.test(archiveTitle));
@@ -141,7 +154,11 @@ function build(): Publication[] {
       highlight: !!extra.highlight,
       story: extra.story,
       kind,
-      abstract: abs?.abstract ? { html: structured(texToHtml(abs.abstract)), source: abs.source ?? "" } : undefined,
+      abstract: abs?.abstract ? { html: structured(texToHtml(abs.abstract)), source: abs.source ?? "" } : publisherAbstract ? {
+        html: publishedAbstractHtml(publisherAbstract), source: publisherAbstract.source,
+        url: publisherAbstract.url, license: publisherAbstract.license,
+        licenseUrl: publisherAbstract.licenseUrl, copyright: publisherAbstract.copyright,
+      } : undefined,
       bibtex: abs?.bibtex ?? "",
       inspire: abs?.inspire,
       date: verified?.date ?? dateOf(plainTitle(journalHtml)),

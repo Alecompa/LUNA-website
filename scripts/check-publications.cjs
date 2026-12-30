@@ -17,6 +17,20 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const verified = require('../content/publications-verified.json');
 const { publications, authorList } = require('../lib/publications.ts');
+const addedAbstracts = require('../content/publication-abstracts.json');
+for (const [doi, record] of Object.entries(addedAbstracts)) {
+  const paper = publications.find(p => p.doi.toLowerCase() === doi);
+  assert(paper?.abstract, `${doi}: imported abstract must appear on its own paper`);
+  assert.equal(paper.abstract.url, record.url);
+  assert.equal(paper.abstract.licenseUrl, record.licenseUrl);
+  assert(!/<\/?(?:\w+:|math\b|jats\b)/.test(paper.abstract.html), `${doi}: unconverted publisher markup`);
+  assert(record.abstract && (record.userProvided || record.license && record.licenseEvidenceUrl), `${doi}: retain source text and reuse evidence`);
+  if (record.userProvided) {
+    assert(record.originalText, `${doi}: retain the supplied abstract`);
+    assert.equal((paper.abstract.html.match(/<p(?:\s[^>]*)?>/g) || []).length, 5, `${doi}: preserve structured abstract paragraphs`);
+    assert(!/&#x|\\~|\*/.test(paper.abstract.html), `${doi}: decode pasted formatting`);
+  }
+}
 assert.equal(publications.length, Object.keys(verified).length, 'Every listed paper needs a checked reference');
 assert.equal(new Set(publications.map(p => p.doi.toLowerCase())).size, publications.length, 'An erratum needs its own DOI');
 const keys = new Set();
