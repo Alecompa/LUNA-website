@@ -80,5 +80,93 @@
     "format": "html",
     "userProvided": true,
     "formattingNote": "Removed all supplied hyperlinks while retaining their visible text; removed code formatting around α."
+  },
+  "10.1140/epja/i2003-10125-0": {
+    "abstract": "The electron screening effect in the d(d,p)t reaction has been studied for deuterated metals, insulators, and semiconductors, <i>i.e.</i> 58 samples in total. As compared to measurements performed with a gaseous D<sub>2</sub> target, a large effect has been observed in most metals, while a small (gaseous) effect is found, <i>e.g.</i>, for the insulators, semiconductors, and lanthanides. The periodic table provides the ordering of the observed small and large effects in the samples. An explanation of the large effects in metals is possibly provided by the classical plasma screening of Debye applied to the quasi-free metallic electrons. The data also provide information on the solubility of hydrogen in the samples.",
+    "originalText": "The electron screening effect in the d(d,p)t reaction has been studied for deuterated metals, insulators, and semiconductors, *i.e.* 58 samples in total. As compared to measurements performed with a gaseous D2 target, a large effect has been observed in most metals, while a small (gaseous) effect is found, *e.g.*, for the insulators, semiconductors, and lanthanides. The periodic table provides the ordering of the observed small and large effects in the samples. An explanation of the large effects in metals is possibly provided by the classical plasma screening of Debye applied to the quasi-free metallic electrons. The data also provide information on the solubility of hydrogen in the samples.",
+    "source": "The European Physical Journal A / Springer",
+    "url": "https://doi.org/10.1140/epja/i2003-10125-0",
+    "format": "html",
+    "userProvided": true
+  },
+  "10.1016/s0168-9002(03)01435-9": {
+    "abstract": "A second high current accelerator of 400 kV has been installed at the underground laboratory of Gran Sasso, called LUNA II. We describe this new facility as well as measurements of the proton beam characteristics: absolute energy, energy spread, and long-term energy stability. The absolute energy was determined to a precision of ±300 eV at <i>E</i><sub>p</sub> = 130–400 keV using the energy of the capture γ-ray transition of <sup>12</sup>C(p,γ)<sup>13</sup>N as well as resonance energies at <i>E</i><sub>p</sub> = 309–389 keV of <sup>23</sup>Na(p,γ)<sup>24</sup>Mg, <sup>26</sup>Mg(p,γ)<sup>27</sup>Al, and <sup>25</sup>Mg(p,γ)<sup>26</sup>Al. The resonance studies led to a proton energy spread of better than 100 eV and a long-term energy stability of 5 eV per hour.",
+    "originalText": "A second high current accelerator of `400kV` has been installed at the underground laboratory of Gran Sasso, called LUNA II. We describe this new facility as well as measurements of the [proton beam](https://www.sciencedirect.com/topics/physics-and-astronomy/proton-beams) characteristics: absolute energy, energy spread, and long-term energy stability. The absolute energy was determined to a precision of `±300eV` at *E*p=130–`400keV` using the energy of the capture γ-ray transition of `12C(p,γ)13N` as well as [resonance energies](https://www.sciencedirect.com/topics/engineering/resonance-energy) at *E*p=309–`389keV` of `23Na(p,γ)24Mg`, `26Mg(p,γ)27Al`, and `25Mg(p,γ)26Al`. The resonance studies led to a [proton energy](https://www.sciencedirect.com/topics/physics-and-astronomy/proton-energy) spread of better than `100eV` and a long-term energy stability of `5eV` per hour.",
+    "source": "Nuclear Instruments and Methods in Physics Research A / Elsevier",
+    "url": "https://doi.org/10.1016/s0168-9002(03)01435-9",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Removed all supplied hyperlinks and code formatting; formatted isotope superscripts, E_p subscripts, and spacing between values and units. Wording unchanged."
+  },
+  "10.1007/s10050-002-8766-5": {
+    "abstract": "The recent observation of a large electron screening effect in the d(d, p)t reaction using a deuterated Ta target has been confirmed using somewhat different experimental approaches: <i>U</i><sub>e</sub> = 309 ± 12 eV for the electron screening potential energy. The high <i>U</i><sub>e</sub> value arises from the environment of the deuterons in the Ta matrix, but a quantitative explanation is missing.",
+    "originalText": "The recent observation of a large electron screening effect in the d(d, p)t reaction using a deuterated Ta target has been confirmed using somewhat different experimental approaches: *U* e = 309±12 eV for the electron screening potential energy. The high *U* e value arises from the environment of the deuterons in the Ta matrix, but a quantitative explanation is missing.",
+    "source": "The European Physical Journal A / Springer",
+    "url": "https://doi.org/10.1007/s10050-002-8766-5",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Formatted U_e subscripts and spacing around ±. Wording unchanged."
+  },
+  "10.1007/s001140100267": {
+    "abstract": "It is in the nature of astrophysics that many of the processes and most of the objects one tries to understand are physically inaccessible. Thus, it is important that those aspects that can be studied in the laboratory be rather well understood. The electron-screening effect on fusion reactions addresses one such aspect: the observed effect under laboratory conditions is presently not understood.",
+    "originalText": "It is in the nature of astrophysics that many of the processes and most of the objects one tries to understand are physically inaccessible. Thus, it is important that those aspects that can be studied in the laboratory be rather well understood. The electron-screening effect on fusion reactions addresses one such aspect: the observed effect under laboratory conditions is presently not understood.",
+    "source": "Naturwissenschaften / Springer",
+    "url": "https://doi.org/10.1007/s001140100267",
+    "format": "html",
+    "userProvided": true
+  },
+  "10.1016/s0146-6410(01)00104-1": {
+    "abstract": "Investigations during the last 60 years have shown <sup>[1-3]</sup> that we are connected with distant space and time not only by our imaginations but also through a common cosmic heritage: the chemical elements that make up our bodies. These elements were created by nuclear reactions in the hot interiors of remote and long-vanished stars over many billions of years. Their nuclear fuels finally spent, these giant stars met death in cataclysmic explosions, scattering far and wide the atoms of heavy elements synthesized deep within their cores. Eventually this material, as well as material lost by smaller stars during red-giant stages, collected into clouds of gas in interstellar space; these, in turn, slowly collapsed giving birth to new generations of stars, thus leading to a cyclic evolution that is still going on. The present picture is that all elements from carbon to uranium have been produced entirely within stars during their fiery lifetimes and explosive deaths. A few of the lightest elements were formed before the stars even existed, during the birth of the universe itself. In addition, a few of the most reactive light elements appear to have been synthesized in intergalactic space by cosmic rays. Thus, theories of nucleosynthesis have identified the most important sites of element formation and also the diverse nuclear processes involved in their production. The detailed understanding of our cosmic heritage combines astrophysics and nuclear physics, and forms what is called nuclear astrophysics. Nuclear reactions are at the heart of nuclear astrophysics: they influence sensitively the nucleosynthesis of the elements in the earliest stages of the universe and in all the objects formed thereafter, and control the associated energy generation, neutrino luminosity, and evolution of stars. A good knowledge of the rates of these reactions is essential to understanding this broad picture.",
+    "originalText": "Investigations during the last 60 years have shown [1-3] that we are connected with distant\nspace and time not only by our imaginations but also through a common cosmic heritage: the\nchemical elements that make up our bodies. These elements were created by nuclear reactions\nin the hot interiors of remote and long-vanished stars over many billions of years. Their\nnuclear fuels finally spent, these giant stars met death in cataclysmic explosions, scattering far\nand wide the atoms of heavy elements synthesized deep within their cores. Eventually this\nmaterial, as well as material lost by smaller stars during red-giant stages, collected into clouds\nof gas in interstellar space; these, in turn, slowly collapsed giving birth to new generations of\nstars, thus leading to a cyclic evolution that is still going on. The present picture is that all\nelements from carbon to uranium have been produced entirely within stars during their fiery\nlifetimes and explosive deaths. A few of the lightest elements were formed before the stars\neven existed, during the birth of the universe itself. In addition, a few of the most reactive\nlight elements appear to have been synthesized in intergalactic space by cosmic rays. Thus,\ntheories of nucleosynthesis have identified the most important sites of element formation and\nalso the diverse nuclear processes involved in their production. The detailed under\\~anding of\nour cosmic heritage combines astrophysics and nuclear physics, and forms what is called\nnuclear astrophysics. Nuclear reactions are at the heart of nuclear astrophysics: they influence\nsensitively the nucleosynthesis of the elements in the earliest stages of the universe and in all\nthe objects formed thereafter, and control the associated energy generation, neutrino\nluminosity, and evolution of stars. A good knowledge of the rates of these reactions is\nessential to understanding this broad picture.",
+    "source": "Progress in Particle and Nuclear Physics / Elsevier",
+    "url": "https://doi.org/10.1016/s0146-6410(01)00104-1",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Joined PDF line breaks and formatted the supplied citation marker as superscript. Restored the extraction artifact under~anding to understanding. No other wording changes."
+  },
+  "10.1016/s0375-9474(01)00366-9": {
+    "abstract": "The cross section of the reactions <sup>3</sup>He(d, p)<sup>4</sup>He and d(<sup>3</sup>He, p)<sup>4</sup>He has been measured at the center-of-mass energies <i>E</i> = 5 to 60 keV and 10 to 40 keV, respectively. The experiments were performed to determine the magnitude of the electron screening effect leading to the respective electron-screening potential energy <i>U</i><sub>e</sub> = 219 ± 7 and 109 ± 9 eV, which are both significantly higher than the respective values from atomic physics models, <i>U</i><sub>e</sub> = 120 and 65 eV.",
+    "originalText": "The cross section of the reactions 3He(d, p)`4`He and d(3He, p)4He has been measured at the center-of-mass energies `E=5` to 60 keV and 10 to 40 keV, respectively. The experiments were performed to determine the magnitude of the electron screening effect leading to the respective electron-screening potential energy `Ue=219±7` and `109±9` eV, which are both significantly higher than the respective values from atomic physics models, `Ue=120` and 65 eV.",
+    "source": "Nuclear Physics A / Elsevier",
+    "url": "https://doi.org/10.1016/s0375-9474(01)00366-9",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Removed code formatting; formatted isotope superscripts, E and U_e notation, and spacing around = and ±. Wording unchanged."
+  },
+  "10.1016/s0375-9474(01)00773-4": {
+    "abstract": "The D(<sup>3</sup>He,p)<sup>4</sup>He cross section has been measured at <i>E</i> = 4.2 to 13.8 keV using the LUNA accelerator facility installed in the Gran Sasso National Laboratory (LNGS). The experimental setup and the interpretation of results in terms of electron screening potential are described. In the same experiment an estimate of the observed stopping power of the <sup>3</sup>He ions in D<sub>2</sub> target has been obtained and it turned out to be in good agreement with the standard compilation.",
+    "originalText": "The D(3He,p)4He cross section has been measured at E = 4.2 to 13.8 keV using the LUNA accelerator facility installed in the Gran Sasso National Laboratory (LNGS). The experimental setup and the interpretation of results in terms of electron screening potential are described. In the same experiment an estimate of the observed stopping power of the 3He ions in D2 target has been obtained and it turned out to be in good agreement with the standard compilation.",
+    "source": "Nuclear Physics A / Elsevier",
+    "url": "https://doi.org/10.1016/s0375-9474(01)00773-4",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Transcribed the user-supplied abstract screenshot; formatted isotope superscripts, molecular deuterium subscript and energy variable. Wording unchanged."
+  },
+  "10.1007/s100530050054": {
+    "abstract": "The energy loss of deuterons in <sup>3</sup>He gas was measured at <i>E</i><sub>d</sub> = 15 to 100 keV using the <sup>3</sup>He pressure dependence of the <sup>3</sup>He(d,p)<sup>4</sup>He cross-section at a given incident energy. At the highest energies, the observed energy loss is in good agreement with a standard compilation. However, with decreasing energy the experimental values drop steadily below the theoretical values and near <i>E</i><sub>d</sub> = 18 keV they drop sharply (within 1 keV) reaching the domain of nuclear stopping power. This threshold behavior is due to the minimum 1<i>s</i> → 2<i>s</i> electron excitation of the He target atoms, <i>i.e.</i> it is a quantum effect. Some consequences are discussed.",
+    "originalText": "The energy loss of deuterons in 3He gas was measured at *E* d = 15 to 100 keV using the 3He pressure dependence of the 3He(d,p)4He cross-section at a given incident energy. At the highest energies, the observed energy loss is in good agreement with a standard compilation. However, with decreasing energy the experimental values drop steadily below the theoretical values and near *E* d = 18 keV they drop sharply (within 1 keV) reaching the domain of nuclear stopping power. This threshold behavior is due to the minimum 1*s* → 2*s* electron excitation of the He target atoms, *i.e.* it is a quantum effect. Some consequences are discussed.",
+    "source": "The European Physical Journal A / Springer",
+    "url": "https://doi.org/10.1007/s100530050054",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Formatted isotope superscripts, E_d subscripts, orbital notation and supplied italics. Wording unchanged."
+  },
+  "10.1007/bf01291186": {
+    "abstract": "A summer institute was convened at the Gran Sasso Laboratory (Italy), 27th June to 7th July 1994, in part to explore the advantages of an accelerator laboratory deep underground, particularly for crucial nuclear-astrophysics measurements presently limited at low energies by cosmic-ray backgrounds. Here we review specific reactions identified as needing further study in a low-background environment, and outline suitable facilities to carry out such studies.",
+    "originalText": "A summer institute was convened at the Gran Sasso Laboratory (Italy), 27. June to 7. July 1994, in part to explore the advantages of an accelerator laboratory deep underground, particularly for crucial nuclear-astrophysics measurements presently limited at low energies by cosmic-ray backgrounds. Here we review specific reactions identified as needing further study in a low-background environment, and outline suitable facilities to carry out such studies.",
+    "source": "Zeitschrift für Physik A / Springer",
+    "url": "https://doi.org/10.1007/bf01291186",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Date wording changed to 27th June to 7th July 1994 at the user’s request; original supplied text retained separately."
+  },
+  "10.1007/bf01290685": {
+    "abstract": "Cross section measurements of the <i>d</i>(<sup>3</sup>He,<i>p</i>)<sup>4</sup>He reaction have been extended to an energy as low as <i>E</i><sub>cm</sub> = 5.4 keV. The data have an improved accuracy compared with previous work and confirm the existence of electron screening. The combined analysis of the present and previous data leads to an electron screening potential of <i>U</i><sub>e</sub> = 123 ± 9 eV. A similar analysis of previous data for <sup>3</sup>He(<i>d, p</i>)<sup>4</sup>He leads to <i>U</i><sub>e</sub> = 186 ± 9 eV. Both screening potentials differ due to the molecular and atomic aggregate state of the targets involved in these investigations and are significantly larger than expected from available atomic physics models, supporting the general trend in studies of electron screening.",
+    "originalText": "Cross section measurements of the*d*(3He,*p*)4He reaction have been extended to an energy as low as*E* *cm* =5.4 keV. The data have an improved accuracy compared with previous work and confirm the existence of electron screening. The combined analysis of the present and previous data leads to an electron screening potential of*U* *e* =123 ± 9 eV. A similar analysis of previous data for3He(*d, p*)4He leads to*U* *e* =186 ± 9 eV. Both screening potentials differ due to the molecular and atomic aggregate state of the targets involved in these investigations and are significantly larger than expected from available atomic physics models, supporting the general trend in studies of electron screening.",
+    "source": "Zeitschrift für Physik A / Springer",
+    "url": "https://doi.org/10.1007/bf01290685",
+    "format": "html",
+    "userProvided": true,
+    "formattingNote": "Restored missing spaces from pasted text; formatted isotope superscripts, E_cm and U_e subscripts, and supplied italics. Wording unchanged."
   }
 }

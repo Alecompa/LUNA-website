@@ -1,6 +1,6 @@
 # Missing abstract review
 
-Reviewed all 98 paper pages. Before this change, 76 had an abstract and 22 did not. Added two verbatim publisher abstracts with explicit Creative Commons reuse terms and seven abstracts supplied by the user. Existing abstracts, titles, references and author lists are unchanged. No abstracts were paraphrased or invented.
+Reviewed all 98 paper pages. Before this change, 76 had an abstract and 22 did not. Added two verbatim publisher abstracts with explicit Creative Commons reuse terms and seventeen abstracts supplied by the user. Existing abstracts, titles, references and author lists are unchanged. No abstracts were paraphrased or invented.
 
 ## Added
 
@@ -23,20 +23,34 @@ The APS abstract is retained in its original publisher-deposited JATS form, obta
 
 - [10.1016/j.nima.2006.09.093](https://doi.org/10.1016/j.nima.2006.09.093) — user-supplied abstract; all supplied hyperlinks and code formatting removed. Wording unchanged.
 
-## Still without imported abstracts
+- [10.1140/epja/i2003-10125-0](https://doi.org/10.1140/epja/i2003-10125-0) — user-supplied abstract; italics and molecular deuterium subscript formatted. Wording unchanged.
 
-There are now 85 pages with abstracts. Of the 13 without an abstract, the erratum and the 2016 topical-issue editorial are intentionally excluded from the request, as confirmed by the user. The remaining 11 records are listed below. Full verbatim reuse was not established for these records. The 2016 topical-issue editorial has no separately headed abstract in the published editorial. The erratum must never inherit the original article’s abstract. A missing abstract is not replaced with a generated summary. Exact publisher text supplied by the user can be imported without rewriting.
+- [10.1016/s0168-9002(03)01435-9](https://doi.org/10.1016/s0168-9002(03)01435-9) — user-supplied abstract; links and code formatting removed; isotope superscripts, proton-energy subscripts and unit spacing formatted. Wording unchanged.
 
-| Paper | DOI |
-| --- | --- |
-| Enhanced electron screening in d(d,p)t for deuterated metals | [10.1140/epja/i2003-10125-0](https://doi.org/10.1140/epja/i2003-10125-0) |
-| The LUNA II 400 kV accelerator | [10.1016/s0168-9002(03)01435-9](https://doi.org/10.1016/s0168-9002(03)01435-9) |
-| Enhanced electron screening in d (d,p)t for deuterated Ta | [10.1007/s10050-002-8766-5](https://doi.org/10.1007/s10050-002-8766-5) |
-| Electron-screening effects on fusion reactions | [10.1007/s001140100267](https://doi.org/10.1007/s001140100267) |
-| Nuclear reactions in stars | [10.1016/s0146-6410(01)00104-1](https://doi.org/10.1016/s0146-6410(01)00104-1) |
-| Electron screening effect in the reactions 3He(d,p)4He and d(3He,p)4He | [10.1016/s0375-9474(01)00366-9](https://doi.org/10.1016/s0375-9474(01)00366-9) |
-| The D(3He,p)4He fusion reaction: electron screening effect and astrophysical S(E) factor at low energies | [10.1016/s0375-9474(01)00773-4](https://doi.org/10.1016/s0375-9474(01)00773-4) |
-| Energy loss of deuterons in 3He gas: a threshold effect | [10.1007/s100530050054](https://doi.org/10.1007/s100530050054) |
-| Prospects for underground accelerator research | [10.1007/bf01291186](https://doi.org/10.1007/bf01291186) |
-| Electron screening in the d+3He fusion reaction | [10.1007/bf01290685](https://doi.org/10.1007/bf01290685) |
-| Nuclear aspects in solar neutrino astrophysics | [10.1016/0920-5632(94)90272-0](https://doi.org/10.1016/0920-5632(94)90272-0) |
+- [10.1007/s10050-002-8766-5](https://doi.org/10.1007/s10050-002-8766-5) — user-supplied abstract; screening-potential subscript and uncertainty spacing formatted. Wording unchanged.
+
+- [10.1007/s001140100267](https://doi.org/10.1007/s001140100267) — user-supplied abstract; text imported unchanged.
+
+- [10.1016/s0146-6410(01)00104-1](https://doi.org/10.1016/s0146-6410(01)00104-1) — user-supplied text; PDF line breaks joined and citation marker formatted; extraction artifact “under~anding” restored to “understanding”. No other wording changes.
+
+- [10.1016/s0375-9474(01)00366-9](https://doi.org/10.1016/s0375-9474(01)00366-9) — user-supplied abstract; code formatting removed; isotope and screening-potential notation formatted. Wording unchanged.
+
+- [10.1016/s0375-9474(01)00773-4](https://doi.org/10.1016/s0375-9474(01)00773-4) — abstract transcribed from the user-supplied screenshot; isotopes, molecular deuterium and energy variable formatted. Wording unchanged.
+
+- [10.1007/s100530050054](https://doi.org/10.1007/s100530050054) — user-supplied abstract; isotopes, deuteron-energy subscripts and orbital notation formatted. Wording unchanged.
+
+- [10.1007/bf01291186](https://doi.org/10.1007/bf01291186) — user-supplied abstract; date wording updated to “27th June to 7th July 1994” at the user’s request; published laboratory name retained.
+
+- [10.1007/bf01290685](https://doi.org/10.1007/bf01290685) — user-supplied abstract; missing spaces restored and isotope/energy/screening-potential notation formatted. Wording unchanged.
+
+## Completion status
+
+All requested abstracts have been added: 95 of the 98 paper pages now display an abstract. No requested abstracts remain outstanding.
+
+The following three entries intentionally remain without an abstract, as confirmed by the user:
+
+- Erratum: Three New Low-Energy Resonances in the 22Ne(p,γ)23Na Reaction — DOI 10.1103/physrevlett.120.239901.
+- Topical issue on underground nuclear astrophysics and solar neutrinos: Impact on astrophysics, solar and neutrino physics — DOI 10.1140/epja/i2016-16088-y.
+- Nuclear aspects in solar neutrino astrophysics — DOI 10.1016/0920-5632(94)90272-0.
+
+The erratum must never inherit the original article’s abstract. No abstracts were invented to fill these entries.
