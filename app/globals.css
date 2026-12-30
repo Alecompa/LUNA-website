@@ -292,6 +292,10 @@ sub { vertical-align: -0.2em; }
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .feature h2 { font-size: var(--fs-h2); }
 .feature p { margin-top: 14px; color: var(--muted); max-width: 56ch; }
+.feature-gamow { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+.feature-gamow .fig { max-width: 440px; }
+.feature-depth { align-items: start; }
+.feature-depth p { margin-top: 0; }
 .facts-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin-top: 28px; border-top: 1px solid var(--rule); }
 .facts-inline div { padding: 14px 16px 0 0; }
 .facts-inline dt { font-size: 22px; font-weight: 600; }

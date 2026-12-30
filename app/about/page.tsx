@@ -17,7 +17,7 @@ export default function About() {
       <div className="shell page-end">
         <img className="wide-photo" src={asset(PHOTOS.luna400)} alt="The LUNA 400 kV accelerator" width="2400" height="1460" />
 
-        <section className="section feature" id="gamow" aria-labelledby="h-gamow">
+        <section className="section feature feature-gamow" id="gamow" aria-labelledby="h-gamow">
           <Fig figure={FIGURES.gamowCurves} />
           <div>
             <h2 id="h-gamow">The Gamow window</h2>
@@ -49,10 +49,15 @@ export default function About() {
           <Fig figure={FIGURES.hpgeBackground} />
         </section>
 
-        <section className="section" aria-label="Cosmic-ray flux and depth">
-          <div className="grid-2">
-            <Fig figure={FIGURES.depth} />
-            <Fig figure={FIGURES.dpg} />
+        <section className="section feature feature-depth" aria-label="Cosmic-ray flux and depth">
+          <Fig figure={FIGURES.depth} />
+          <div>
+            <p>
+              The laboratory comparison shows how cosmic-ray muon flux
+              decreases with depth. Beneath 1.4 km of rock, LNGS is among the
+              deepest sites shown, providing the low-background conditions
+              needed to detect LUNA’s rare nuclear reactions.
+            </p>
           </div>
         </section>
 
@@ -69,10 +74,6 @@ export default function About() {
             <Link className="text-link" href="/experiments/">All experiments</Link>
           </div>
           <StageMap />
-          <div className="grid-2 section">
-            <Fig figure={FIGURES.network} />
-            <Fig figure={FIGURES.nenamgal} />
-          </div>
         </section>
 
         <section className="section" id="history" aria-labelledby="h-history">
