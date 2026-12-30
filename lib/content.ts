@@ -82,7 +82,6 @@ export const HERO_PHOTOS = [
   { src: "/media/photos/luna-5218.webp", w: 2400, h: 1460, alt: "Working on the LUNA 400 kV accelerator" },
   { src: "/media/photos/accelerator.webp", w: 2368, h: 1233, alt: "The Bellotti Ion Beam Facility hall at Gran Sasso" },
   { src: "/media/photos/luna-5258.webp", w: 1920, h: 1279, alt: "Detail of the LUNA 400 kV accelerator" },
-  { src: "/media/photos/22ne-ag-setup.webp", w: 2400, h: 1848, alt: "The ²²Ne(α,γ)²⁶Mg setup at the Bellotti Ion Beam Facility" },
 ];
 
 export const PHOTOS = {
