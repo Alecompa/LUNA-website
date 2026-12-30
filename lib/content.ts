@@ -53,8 +53,8 @@ const f = (src: string, w: number, h: number, caption: string, kind: Figure["kin
 export const FIGURES = {
   network: f("/media/figures/pp-cno-network.jpg", 520, 203, "Hydrogen burning: the three p–p chains and the CNO cycles.", "diagram", "oxford", "Fig. 1"),
   gamow: f("/media/figures/gamow-peak.jpg", 520, 313, "The Gamow peak for ⁶Li(p,γ)⁷Be at 5 MK: the product of the Maxwell–Boltzmann tail and the tunnelling probability.", "plot", "oxford", "Fig. 2"),
-  gamowCurves: f("/media/figures/gamow-curves.webp", 2401, 1699, "The Gamow peak (green) at 15 MK: Maxwell–Boltzmann distribution times tunnelling probability. For heavier nuclei, p+¹⁴N and α+¹²C, it shifts to higher energy and shrinks by orders of magnitude.", "plot", "annrev", "Fig. 1"),
-  depth: f("/media/figures/depth-flux.jpg", 520, 247, "Cosmic-ray fluxes versus depth. Under 1.4 km of rock, Gran Sasso suppresses the muon flux by about six orders of magnitude.", "plot", "oxford", "Fig. 3"),
+  gamowCurves: f("/media/figures/gamow-curves.webp", 2401, 1699, "The Gamow peak at 15 MK is the convolution between the Maxwell–Boltzmann distribution and the tunnelling probability. For heavier nuclei, p+¹⁴N and α+¹²C, it shifts to higher energy and shrinks by orders of magnitude.", "plot", "annrev", "Fig. 1"),
+  depth: f("/media/figures/depth-flux.jpg", 520, 247, "Cosmic-ray fluxes versus depth. Under 1.4 km of rock, the Gran Sasso National Laboratory suppresses the muon flux by about six orders of magnitude.", "plot", "oxford", "Fig. 3"),
   luna400: f("/media/figures/luna400-setup.jpg", 520, 540, "The LUNA 400 kV accelerator with its solid-target (red) and gas-target (blue) beamlines.", "photo", "oxford", "Fig. 4"),
   beamlines: f("/media/figures/luna400-beamlines.webp", 1939, 1354, "Inside the LUNA 400 kV hall.", "photo", "annrev", "Fig. 2"),
   carbon: f("/media/figures/carbon-sfactors.jpg", 520, 156, "S-factors of ¹²C+p and ¹³C+p from LUNA and Felsenkeller, with the Gamow windows of red-giant and AGB burning.", "plot", "oxford", "Fig. 8"),
@@ -80,7 +80,7 @@ export type FigureId = keyof typeof FIGURES;
 /** Home-page hero photos; one is picked at random on each page load. Use ≥ 1800 px wide images. */
 export const HERO_PHOTOS = [
   { src: "/media/photos/luna-5218.webp", w: 2400, h: 1460, alt: "Working on the LUNA 400 kV accelerator" },
-  { src: "/media/photos/accelerator.webp", w: 2368, h: 1233, alt: "The Bellotti Ion Beam Facility hall at Gran Sasso" },
+  { src: "/media/photos/accelerator.webp", w: 2368, h: 1233, alt: "The Bellotti Ion Beam Facility hall at the Gran Sasso National Laboratory" },
   { src: "/media/photos/luna-5258.webp", w: 1920, h: 1279, alt: "Detail of the LUNA 400 kV accelerator" },
 ];
 
@@ -154,7 +154,7 @@ export const FACILITIES: Facility[] = [
 ];
 
 export const TIMELINE = [
-  { year: "1991", text: "LUNA founded at Gran Sasso" },
+  { year: "1991", text: "LUNA founded at the Gran Sasso National Laboratory" },
   { year: "1999", text: "³He(³He,2p)⁴He measured inside the solar Gamow peak" },
   { year: "2001", text: "400 kV accelerator replaces the 50 kV pilot" },
   { year: "2004", text: "¹⁴N(p,γ)¹⁵O rate 40 % lower: globular clusters ~1 Gyr older" },

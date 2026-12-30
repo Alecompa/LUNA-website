@@ -11,7 +11,7 @@ export default function About() {
       <PageHead
         crumbs={[["About"]]}
         title="About LUNA"
-        lead="Since 1991 LUNA has measured nuclear reactions of stellar and Big Bang nucleosynthesis at astrophysical energies, in the underground laboratory of Gran Sasso."
+        lead="Since 1991 LUNA has measured nuclear reactions of stellar and Big Bang nucleosynthesis at astrophysical energies, in the underground Gran Sasso National Laboratory."
       />
 
       <div className="shell page-end">
@@ -25,8 +25,7 @@ export default function About() {
               In the centre of the Sun protons carry about 1.3 keV, against a
               Coulomb barrier of 500 keV. Reactions happen only by quantum
               tunnelling, in a narrow energy window where cross sections fall
-              to picobarns or femtobarns: even with intense beams, about one
-              event a day.
+              to picobarns or femtobarns.
             </p>
           </div>
         </section>
@@ -35,15 +34,15 @@ export default function About() {
           <div>
             <h2 id="h-under">Why underground</h2>
             <p>
-              Cosmic rays mimic the signals of rare reactions. The mountain
-              cuts their flux by six orders of magnitude, and about 25 cm of
-              lead removes more than 99.9 % of the remaining environmental
-              radioactivity.
+              Cosmic rays hide the nuclear reaction signal. Their flux
+              is reduced by six orders of magnitude under the Gran Sasso mountain, and
+              about 25 cm of lead removes more than 99.9% of the remaining
+              environmental radioactivity.
             </p>
             <dl className="facts-inline">
               <div><dt>10<sup>−6</sup></dt><dd>muon flux, relative to the surface</dd></div>
               <div><dt>~10<sup>−3</sup></dt><dd>thermal neutron flux</dd></div>
-              <div><dt>&gt; 10<sup>3</sup> ×</dt><dd>lower γ background with lead shielding</dd></div>
+              <div><dt>&gt; 10<sup>3</sup></dt><dd>lower γ background with lead shielding</dd></div>
             </dl>
           </div>
           <Fig figure={FIGURES.hpgeBackground} />
@@ -53,10 +52,11 @@ export default function About() {
           <Fig figure={FIGURES.depth} />
           <div>
             <p>
-              The laboratory comparison shows how cosmic-ray muon flux
-              decreases with depth. Beneath 1.4 km of rock, LNGS is among the
-              deepest sites shown, providing the low-background conditions
-              needed to detect LUNA’s rare nuclear reactions.
+              The deeper the laboratory, the greater the reduction in cosmic-ray
+              muon flux. Beneath 1.4 km of rock, the Gran Sasso National Laboratory
+              is among the deepest sites shown, providing the low-background
+              conditions that allow LUNA to directly detect signals from nuclear
+              reactions.
             </p>
           </div>
         </section>
