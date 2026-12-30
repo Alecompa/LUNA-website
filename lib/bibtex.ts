@@ -11,6 +11,40 @@ const texTitle = (title: string) =>
     .replace(/[αβγδνσμω]/g, (c) => `{$\\${GREEK[c]}$}`)
     .replace(/(^|[\s(),/+-])(\d{1,3}(?:,\d{1,3})*)(?=[A-Z][a-z]?(?:[\s(),+/-]|$))/g, "$1$^{$2}$");
 
+export type PublishedReference = {
+  titleHtml: string;
+  doi: string;
+  journal: string;
+  journalAbbreviation: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  year: string;
+  authors: { given: string; family: string }[];
+  type: string;
+  date?: string;
+  collaboration?: string;
+};
+
+/** Use the complete publisher author list and structured reference fields. */
+export function publishedBibtexFor(p: PublishedReference, key: string, arxiv?: string) {
+  const title = p.titleHtml.replace(/<[^>]+>/g, "");
+  const fields: [string, string | undefined][] = [
+    ["author", p.authors.map(a => `{${a.family}}, ${a.given}`).join(" and ")],
+    ["collaboration", p.collaboration],
+    ["title", `{${texTitle(title)}}`],
+    ["doi", p.doi],
+    [p.type === "proceedings-article" ? "booktitle" : "journal", p.journalAbbreviation],
+    ["volume", p.volume],
+    ["number", p.issue || undefined],
+    ["pages", p.pages.replace(/–/g, "--").replace(/(?<=\d)-(?=\d)/g, "--")],
+    ["year", p.year],
+    ["eprint", arxiv],
+    ["archivePrefix", arxiv ? "arXiv" : undefined],
+  ];
+  return `@${p.type === "proceedings-article" ? "inproceedings" : "article"}{${key},\n${fields.filter(([,v]) => v).map(([k,v]) => `    ${k} = "${v}"`).join(",\n")}\n}`;
+}
+
 /** "M. P. Takács" to "Takács, M. P.". */
 const surnameFirst = (name: string) => {
   const parts = name.trim().split(/\s+/);

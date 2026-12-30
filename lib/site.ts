@@ -18,6 +18,7 @@ const tidy = (s: string) =>
     .replace(/[𝑝𝑛𝛾𝛼]/gu, (c) => MATH_ITALIC[c])
     .replace(/Clover (<\/b>)?g(<b>)? -detector/g, "Clover $1γ$2-detector")
     .replace(/”Federico II”/g, "“Federico II”")
+    .replace(/Della Vedova/g, "Dalla Vedova")
     .replace(/Phys\. Rev\. C\. 00, 002800 \(2025<\/a>\)/g, "Phys. Rev. C (2025), accepted</a>");
 const data: typeof rawData = JSON.parse(tidy(JSON.stringify(rawData)));
 // Keep additions separate from the pinned legacy import so reimports retain them.

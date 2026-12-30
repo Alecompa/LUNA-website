@@ -1,7 +1,8 @@
 import { legacy, plainTitle } from "./site";
 import { texToHtml } from "./tex";
 import inspire from "@/content/inspire.json";
-import { bibtexFor } from "./bibtex";
+import verifiedData from "@/content/publications-verified.json";
+import { bibtexFor, publishedBibtexFor, type PublishedReference } from "./bibtex";
 import {
   FIGURES,
   PUBLICATION_EXTRA,
@@ -35,7 +36,11 @@ export type Publication = {
   date?: string;
   doi?: string;
   arxiv?: string;
+  citationVerified?: boolean;
 };
+
+const VERIFIED = verifiedData as Record<string, PublishedReference>;
+const htmlText = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Splits APS-style structured abstracts (Background: … Purpose: …) into labelled paragraphs. */
 const structured = (html: string) => {
@@ -91,30 +96,38 @@ const slugify = (s: string) =>
 function build(): Publication[] {
   const seen = new Set<string>();
   return legacy.pages.publications.records.map((p) => {
-    const title = plainTitle(p.titleHtml);
-    const journalHtml = p.parts[0] || "";
-    const href = journalHtml.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&");
-    const abs = INSPIRE[abstractKey(p.slugSource)];
-    const authorsHtml = p.parts.slice(1).join("");
+    const archiveTitle = plainTitle(p.titleHtml);
     let slug = `${p.year}-${slugify(plainTitle(p.slugSource))}`;
     while (seen.has(slug)) slug += "-2";
     seen.add(slug);
-    const extras = PUBLICATION_EXTRA.filter((x) => x.match.test(title));
+    const verified = VERIFIED[slug];
+    const cachedAbstract = INSPIRE[abstractKey(p.slugSource)];
+    // An erratum must never inherit the original article's abstract or identifiers.
+    const abs = verified && cachedAbstract?.doi && verified.doi.toLowerCase() !== cachedAbstract.doi.toLowerCase()
+      ? undefined : cachedAbstract;
+    const titleHtml = verified?.titleHtml ?? p.titleHtml.replace(/<\/?p>/g, "");
+    const title = plainTitle(titleHtml);
+    const extras = PUBLICATION_EXTRA.filter((x) => x.match.test(archiveTitle));
     const extra = Object.assign({}, ...extras) as Partial<
       (typeof PUBLICATION_EXTRA)[number]
     >;
+    const citation = verified ? `${verified.journalAbbreviation} ${verified.volume}, ${verified.pages.replace(/-/g, "–")} (${verified.year})` : undefined;
+    const dateLabel = verified?.date ? new Date(`${verified.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : undefined;
+    const journalHtml = verified ? `<p><a href="https://doi.org/${htmlText(verified.doi)}">${htmlText(citation!)}</a>${dateLabel ? ` · Published ${dateLabel}` : ""}</p>` : (p.parts[0] || "");
+    const authorsHtml = verified ? `<p>${verified.authors.map(a => htmlText(`${a.given} ${a.family}`)).join(", ")}</p>` : p.parts.slice(1).join("");
+    const href = journalHtml.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&");
     const stage =
-      TOPICS.find(([, re]) => re.test(title))?.[0] ??
-      (INSTRUMENT.test(title) ? "methods" : "pp");
-    const kind = REVIEW.test(title)
+      TOPICS.find(([, re]) => re.test(archiveTitle))?.[0] ??
+      (INSTRUMENT.test(archiveTitle) ? "methods" : "pp");
+    const kind = REVIEW.test(archiveTitle)
       ? "review"
-      : INSTRUMENT.test(title)
+      : INSTRUMENT.test(archiveTitle)
         ? "instrument"
         : "article";
     return {
       slug,
-      year: p.year,
-      titleHtml: p.titleHtml.replace(/<\/?p>/g, ""),
+      year: verified?.year ?? p.year,
+      titleHtml,
       title,
       journalHtml,
       journal: plainTitle(journalHtml),
@@ -131,9 +144,10 @@ function build(): Publication[] {
       abstract: abs?.abstract ? { html: structured(texToHtml(abs.abstract)), source: abs.source ?? "" } : undefined,
       bibtex: abs?.bibtex ?? "",
       inspire: abs?.inspire,
-      date: dateOf(plainTitle(journalHtml)),
-      doi: abs?.doi ?? href?.match(/10\.\d{4,9}\/[^\s"?#]+/)?.[0],
+      date: verified?.date ?? dateOf(plainTitle(journalHtml)),
+      doi: verified?.doi ?? abs?.doi ?? href?.match(/10\.\d{4,9}\/[^\s"?#]+/)?.[0],
       arxiv: abs?.arxiv,
+      citationVerified: !!verified,
     };
   });
 }
@@ -154,8 +168,16 @@ export const authorList = (authors: string) =>
     .filter(Boolean);
 
 function withBibtex(list: Publication[]) {
-  const used = new Set(list.map((p) => p.bibtex.match(/^@\w+\{([^,]+),/)?.[1]).filter(Boolean) as string[]);
+  const used = new Set<string>();
   for (const p of list) {
+    const verified = VERIFIED[p.slug];
+    if (verified) {
+      let key = p.bibtex.match(/^@\w+\{([^,]+),/)?.[1] ?? `LUNA:${p.slug.replace(/-/g, "")}`;
+      while (used.has(key)) key += "x";
+      used.add(key);
+      p.bibtex = publishedBibtexFor(verified, key, p.arxiv);
+      continue;
+    }
     if (p.bibtex) continue;
     p.bibtex = bibtexFor(
       {
@@ -173,7 +195,7 @@ function withBibtex(list: Publication[]) {
   return list;
 }
 
-export const publications = withBibtex(build());
+export const publications = withBibtex(build()).sort((a,b) => Number(b.year) - Number(a.year));
 export const highlights = publications.filter((p) => p.highlight);
 export const publicationsFor = (experimentId: string) =>
   publications.filter((p) => p.experiment === experimentId);

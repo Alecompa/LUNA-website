@@ -231,10 +231,23 @@ export type PublicationExtra = {
 };
 export const PUBLICATION_EXTRA: PublicationExtra[] = [
   { match: /16O\(p,γ\)17F Reaction and the C and O/, experiment: "luna-166", figure: "network", highlight: true },
-  { match: /new detection array for underground charged particle/, figure: "particles", summary: "Silicon detectors in backward geometry with 20–80 keV resolution at 3 MeV and about 10 % efficiency." },
-  { match: /21Ne\(p,γ\)22Na/, experiment: "luna-167", figure: "neon", summary: "Five low-energy resonances at 127.3, 271.4, 272.3, 291.5 and 352.6 keV." },
+  {
+    match: /new detection array for underground charged particle/,
+    figure: "particles",
+    summary: "Silicon detectors in backward geometry with 20–80 keV resolution at 3 MeV and about 10 % efficiency.",
+  },
+  {
+    match: /Improved direct measurement.*21Ne\(p,γ\)22Na/,
+    experiment: "luna-167",
+    figure: "neon",
+    summary: "Five low-energy resonances at 127.3, 271.4, 272.3, 291.5 and 352.6 keV.",
+  },
   { match: /comprehensive study of the 14N\(p,γ\)15O/, experiment: "14n-pg", figure: "n14bellotti" },
-  { match: /Detector characterization for a new 12C\+12C/, experiment: "12c-12c", figure: "c12c12" },
+  {
+    match: /Detector characterization for a new 12C\+12C/,
+    experiment: "12c-12c",
+    figure: "c12c12",
+  },
   { match: /high energy resolution gas target setup/, figure: "luna400" },
   { match: /Rate of 17O destruction/, experiment: "luna-156", figure: "network" },
   { match: /R-Matrix Fitting: 12C\(p,γ\)13N/, experiment: "luna-147", figure: "carbon" },

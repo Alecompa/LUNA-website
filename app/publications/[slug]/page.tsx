@@ -1,10 +1,10 @@
-import { Sup } from "@/app/components/sup";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { legacy, experimentById, rateFor, asset } from "@/lib/site";
 import { authorList, publications, publicationBySlug, publicationsFor } from "@/lib/publications";
 import CopyButton from "@/app/components/copy-button";
+import PaperAuthors from "@/app/components/paper-authors";
 import { stageById } from "@/lib/content";
 import { Fig, Rx, Status } from "@/app/components/ui";
 import LegacyContent from "@/app/components/legacy-content";
@@ -28,7 +28,6 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
   // The Nature deuterium story was a stand-alone page on the old site.
   const story = p.story ? legacy.pages[p.story].html.replace(/<h3>[\s\S]*?<\/h3>/, "").replace(/<p>A paper entitled[\s\S]*?<\/p>/, "") : "";
   const authors = authorList(p.authors);
-  const SHOWN = 12;
   const sourceNote = p.abstract
     ? /arxiv/i.test(p.abstract.source)
       ? `Authors’ abstract${p.arxiv ? ` (arXiv:${p.arxiv})` : ""}, via INSPIRE-HEP.`
@@ -49,17 +48,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           {p.highlight && <span className="status ongoing">Highlight</span>}
         </p>
         <Rx as="h1" className="h1" html={p.titleHtml} />
-        <div className="paper-authors">
-          {authors.slice(0, SHOWN).join(", ")}
-          {authors.length > SHOWN && " "}
-          {authors.length > SHOWN && (
-            <details>
-              <summary>and {authors.length - SHOWN} more</summary>
-              {authors.slice(SHOWN).join(", ")}
-            </details>
-          )}
-          {/\(LUNA Collaboration\)/.test(p.authors) && <span className="collab-name"> (LUNA Collaboration)</span>}
-        </div>
+        <PaperAuthors authors={authors} />
         <div className="actions">
           {p.href && (
             <a className="btn btn-primary" href={p.href}>
@@ -85,12 +74,6 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
               <p className="abstract-source">{sourceNote}</p>
             </section>
           )}
-          {p.summary && (
-            <div className="result">
-              <h2>Summary</h2>
-              <p><Sup text={p.summary} /></p>
-            </div>
-          )}
           {p.figure && !story && <div className="detail-figs"><Fig figure={p.figure} /></div>}
           {story && <LegacyContent html={story} />}
           <section className="paper-cite" id="cite" aria-labelledby="h-cite">
@@ -100,7 +83,9 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
             </div>
             <pre>{p.bibtex}</pre>
             <p className="abstract-source">
-              {p.inspire ? (
+              {p.citationVerified ? (
+                <>Citation checked against the <a href={p.href}>published article</a>.</>
+              ) : p.inspire ? (
                 <>BibTeX from <a href={`https://inspirehep.net/literature/${p.inspire}`}>INSPIRE-HEP</a>.</>
               ) : (
                 "BibTeX from the LUNA archive record; check volume and pages against the journal."

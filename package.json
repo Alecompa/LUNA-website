@@ -9,10 +9,11 @@
     "start": "node scripts/serve-static.mjs",
     "lint": "eslint app lib utils",
     "check:content": "node scripts/check-content.mjs",
+    "check:publications": "node scripts/check-publications.cjs",
     "check:export": "node scripts/check-export.mjs",
     "fetch:inspire": "node scripts/fetch-inspire.mjs",
     "typecheck": "tsc --noEmit",
-    "export:html": "npm run check:content && npm run build && node scripts/package-export.mjs"
+    "export:html": "npm run check:content && npm run check:publications && npm run build && node scripts/package-export.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
