@@ -11,7 +11,7 @@ export default function About() {
       <PageHead
         crumbs={[["About"]]}
         title="About LUNA"
-        lead="Since 1991 LUNA has measured nuclear reactions of stellar and Big Bang nucleosynthesis at astrophysical energies, in the underground Gran Sasso National Laboratory."
+        lead="Since 1991, the LUNA collaboration has directly measured the cross sections of nuclear reactions involved in stellar and Big Bang nucleosynthesis, at astrophysically relevant energies, in the underground Gran Sasso National Laboratory."
       />
 
       <div className="shell page-end">
@@ -20,12 +20,15 @@ export default function About() {
         <section className="section feature feature-gamow" id="gamow" aria-labelledby="h-gamow">
           <Fig figure={FIGURES.gamowCurves} />
           <div>
-            <h2 id="h-gamow">The Gamow window</h2>
+            <h2 id="h-gamow">Why are direct measurements challenging</h2>
             <p>
-              In the centre of the Sun protons carry about 1.3 keV, against a
-              Coulomb barrier of 500 keV. Reactions happen only by quantum
-              tunnelling, in a narrow energy window where cross sections fall
-              to picobarns or femtobarns.
+              In the centre of the Sun, protons carry about 1.3 keV, far below
+              the Coulomb barrier of 500 keV. Nuclear reactions occur through
+              quantum tunnelling, predominantly within a narrow energy range
+              called the Gamow window. At these energies, cross sections can
+              be as small as picobarns or femtobarns, making direct measurements
+              extremely challenging. Detecting such rare events requires an
+              exceptionally low-background environment.
             </p>
           </div>
         </section>
@@ -34,10 +37,12 @@ export default function About() {
           <div>
             <h2 id="h-under">Why underground</h2>
             <p>
-              Cosmic rays hide the nuclear reaction signal. Their flux
-              is reduced by six orders of magnitude under the Gran Sasso mountain, and
-              about 25 cm of lead removes more than 99.9% of the remaining
-              environmental radioactivity.
+              Cosmic-ray background can obscure the weak signals from nuclear
+              reactions. Beneath the Gran Sasso mountain, the cosmic-ray muon
+              flux is reduced by six orders of magnitude. Additional shielding
+              with about 25 cm of lead removes more than 99.9% of the remaining
+              environmental radioactivity, creating the low-background conditions
+              needed for LUNA’s direct measurements.
             </p>
             <dl className="facts-inline">
               <div><dt>10<sup>−6</sup></dt><dd>muon flux, relative to the surface</dd></div>
