@@ -127,6 +127,8 @@ sub { vertical-align: -0.2em; }
 }
 .btn-primary { background: var(--red); color: var(--white); }
 .btn-primary:hover { background: var(--red-dark); }
+.btn-light { background: var(--panel); color: var(--ink); }
+.btn-light:hover { background: var(--bg); }
 .btn-secondary { border-color: var(--ink); color: var(--ink); }
 .btn-secondary:hover { background: var(--ink); color: var(--white); }
 .btn-inverse { border-color: color-mix(in srgb, #f7f6f6 45%, #222222); color: var(--on-dark); }

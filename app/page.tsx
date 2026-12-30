@@ -36,8 +36,8 @@ export default async function Home() {
             National Laboratory.
           </p>
           <div className="actions">
-            <Link className="btn btn-primary" href="#ongoing">Ongoing experiments</Link>
-            <Link className="btn btn-inverse" href="/about/">About LUNA</Link>
+            <Link className="btn btn-light" href="#ongoing">Ongoing experiments</Link>
+            <Link className="btn btn-primary" href="/about/">About LUNA</Link>
           </div>
         </div>
       </section>
