@@ -32,7 +32,7 @@ export default function PublicationBrowser({ items }: { items: Item[] }) {
   };
   return (
     <>
-      <div className="toolbar">
+      <div className="toolbar toolbar-publications">
         <div className="filters" role="group" aria-label="Topic">
           <button aria-pressed={stage === "all"} onClick={() => setStage("all")}>All topics</button>
           {FILTERS.map((s) => (

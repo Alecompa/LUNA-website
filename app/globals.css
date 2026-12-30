@@ -411,6 +411,7 @@ input.field { min-width: 240px; }
 .exp-row span { font-size: 14.5px; color: var(--muted); }
 
 /* publications */
+.toolbar-publications { border-bottom: 0; }
 .highlight-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .highlight-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
 .highlight-card:hover { border-color: var(--ink); }
