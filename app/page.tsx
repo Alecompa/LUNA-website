@@ -114,17 +114,21 @@ export default async function Home() {
             <div>
               <h2 id="h-why">Why underground</h2>
               <p>
-                At stellar energies the expected rate can be as low as one event
-                per day. Under the Gran Sasso massif the cosmic-ray muon flux is
-                reduced by about six orders of magnitude, which allows LUNA to
-                measure cross sections directly at these energies instead of
-                extrapolating from higher ones.
+                At stellar energies the expected reaction rate can be as low as
+                one event per day. At underground Gran Sasso National Laboratory
+                the cosmic-ray muon flux is reduced by about six orders of
+                magnitude thanks to 1.4 km of rocks. This unique environment
+                allows the LUNA collaboration to directly measure the cross
+                sections at astrophysical energies.
               </p>
               <div className="actions">
                 <Link className="text-link" href="/about/">How it works</Link>
               </div>
             </div>
-            <Fig figure={FIGURES.depth} />
+            <Fig figure={{
+              ...FIGURES.depth,
+              caption: "Cosmic-ray flux versus depth. Different underground laboratories are underlined and the Gran Sasso National laboratory is among the deepest sites in the world.",
+            }} />
           </div>
         </section>
 

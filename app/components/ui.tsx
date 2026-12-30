@@ -67,7 +67,7 @@ export function PageHead({
   );
 }
 
-/** A numbered review figure or archive image, shown whole, with its source. */
+/** A review figure or archive image, shown whole, with its source. */
 export function Fig({
   figure,
   cover,
@@ -79,7 +79,7 @@ export function Fig({
 }) {
   const credit =
     figure.source && figure.source !== "archive"
-      ? `${REVIEWS[figure.source].short}${figure.fig ? `, ${figure.fig}` : ""}`
+      ? REVIEWS[figure.source].short
       : "LUNA archive";
   return (
     <figure className={`fig ${className}`}>
