@@ -37,6 +37,30 @@ export const reactionHtml = (s: string) =>
         ),
   );
 
+/** Display isotope masses and Greek reaction symbols in abstract text without changing its source. */
+export const abstractNotationHtml = (html: string) => {
+  const elements = new Set("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U".split(" "));
+  // These trailing-number forms occur in imported abstracts as isotope notation.
+  // Keep molecular formulas such as D2 distinct from isotope mass numbers.
+  const trailingIsotopes = new Set(["Li6", "Li7", "Be7", "O18", "Na23", "Mg24", "H2", "He3", "He4"]);
+  let scriptDepth = 0;
+  return supHtml(html).split(/(<[^>]*>)/g).map(part => {
+    if (part.startsWith("<")) {
+      if (/^<(?:sup|sub)\b/i.test(part)) scriptDepth++;
+      else if (/^<\/(?:sup|sub)>/i.test(part)) scriptDepth--;
+      return part;
+    }
+    if (scriptDepth) return part;
+    return part
+      .replace(/\((alpha|a)(?=\s*,)/g, "(α")
+      .replace(/,(\s*)(gamma|g|alpha|a)(?=\s*\))/g, (_, space, symbol) => `,${space}${symbol === "gamma" || symbol === "g" ? "γ" : "α"}`)
+      .replace(/\b([A-Z][a-z]?)(\d{1,3})\b/g,
+        (match, element, mass) => trailingIsotopes.has(match) ? `<sup>${mass}</sup>${element}` : match)
+      .replace(/(^|[^\w.&])(\d{1,3})([A-Z][a-z]?)(?![A-Za-z])/g,
+        (match, before, mass, element) => elements.has(element) ? `${before}<sup>${mass}</sup>${element}` : match);
+  }).join("");
+};
+
 export const formatDate = (d?: string) =>
   d
     ? new Date(d).toLocaleDateString("en-GB", {

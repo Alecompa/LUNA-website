@@ -470,6 +470,7 @@ input.field { min-width: 240px; }
 .abstract { margin-bottom: 40px; }
 .abstract h2 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
 .abstract > div { font-size: 17px; line-height: 1.7; max-width: 68ch; }
+.abstract > div, .abstract > div * { font-style: normal; font-weight: 400; }
 .abstract > div p + p { margin-top: 0.8em; }
 .abstract > div p.abstract-section + p.abstract-section { margin-top: 0; }
 .abstract-source { font-size: 14px; color: var(--muted); margin-top: 12px; }

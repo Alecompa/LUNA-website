@@ -1,5 +1,6 @@
 import { legacy, plainTitle } from "./site";
 import { texToHtml } from "./tex";
+import { abstractNotationHtml } from "./format";
 import inspire from "@/content/inspire.json";
 import verifiedData from "@/content/publications-verified.json";
 import publishedAbstracts from "@/content/publication-abstracts.json";
@@ -154,8 +155,8 @@ function build(): Publication[] {
       highlight: !!extra.highlight,
       story: extra.story,
       kind,
-      abstract: abs?.abstract ? { html: structured(texToHtml(abs.abstract)), source: abs.source ?? "" } : publisherAbstract ? {
-        html: publishedAbstractHtml(publisherAbstract), source: publisherAbstract.source,
+      abstract: abs?.abstract ? { html: abstractNotationHtml(structured(texToHtml(abs.abstract))), source: abs.source ?? "" } : publisherAbstract ? {
+        html: abstractNotationHtml(publishedAbstractHtml(publisherAbstract)), source: publisherAbstract.source,
         url: publisherAbstract.url, license: publisherAbstract.license,
         licenseUrl: publisherAbstract.licenseUrl, copyright: publisherAbstract.copyright,
       } : undefined,

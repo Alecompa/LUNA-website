@@ -17,6 +17,11 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const verified = require('../content/publications-verified.json');
 const { publications, authorList } = require('../lib/publications.ts');
+const { abstractNotationHtml } = require('../lib/format.ts');
+assert.equal(abstractNotationHtml('Li6(p,γ)Be7; O18(p,α)15N; 13C(alpha,n)16O'),
+  '<sup>6</sup>Li(p,γ)<sup>7</sup>Be; <sup>18</sup>O(p,α)<sup>15</sup>N; <sup>13</sup>C(α,n)<sup>16</sup>O');
+assert.equal(abstractNotationHtml('<sup>13</sup>C(α,n)<sup>16</sup>O in D<sub>2</sub> at 400 keV and 2 MK'),
+  '<sup>13</sup>C(α,n)<sup>16</sup>O in D<sub>2</sub> at 400 keV and 2 MK');
 const addedAbstracts = require('../content/publication-abstracts.json');
 for (const [doi, record] of Object.entries(addedAbstracts)) {
   const paper = publications.find(p => p.doi.toLowerCase() === doi);
