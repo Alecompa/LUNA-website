@@ -57,7 +57,6 @@ export default function StageExplorer({ columns, exps }: { columns: StageColumn[
           </section>
         ))}
       </div>
-      <p className="stage-note">Temperatures are typical burning temperatures (MK = 10<sup>6</sup> K, GK = 10<sup>9</sup> K).</p>
       <div id="stage-network" className="stage-panel" hidden={!network}>
         {network && current && <NetworkChart network={network} exps={exps} />}
       </div>
