@@ -30,10 +30,9 @@ export default async function Home() {
         <div className="hero-label">
           <h1 id="hero-title">The nuclear reactions of&nbsp;stars, measured underground</h1>
           <p>
-            LUNA measures the cross sections of nuclear reactions that occur in
-            stars and in the Big Bang, at astrophysical energies, with
-            accelerators under 1.4&nbsp;km of rock at the INFN Gran Sasso
-            National Laboratory.
+            The LUNA collaboration measures the cross sections of stellar and
+            Big Bang nuclear reactions at astrophysical energies, deep
+            underground at the Gran Sasso National Laboratory.
           </p>
           <div className="actions">
             <Link className="btn btn-light" href="#ongoing">Ongoing experiments</Link>
