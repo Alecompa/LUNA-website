@@ -20,7 +20,13 @@ const tidy = (s: string) =>
     .replace(/”Federico II”/g, "“Federico II”")
     .replace(/Della Vedova/g, "Dalla Vedova")
     .replace(/Phys\. Rev\. C\. 00, 002800 \(2025<\/a>\)/g, "Phys. Rev. C (2025), accepted</a>");
-const data: typeof rawData = JSON.parse(tidy(JSON.stringify(rawData)));
+const tidiedData: typeof rawData = JSON.parse(tidy(JSON.stringify(rawData)));
+// Standardize editorial institution mentions, preserving publication records verbatim.
+const namedData: typeof rawData = JSON.parse(JSON.stringify(tidiedData).replace(
+  /Laboratori Nazionali del Gran Sasso|Gran Sasso National Laboratories|Gran Sasso (?:underground [Ll]aborator(?:y|ies)|[Ll]aborator(?:y|ies))|\bLNGS\b/g,
+  "Gran Sasso National Laboratory",
+));
+const data = { ...namedData, pages: { ...namedData.pages, publications: tidiedData.pages.publications } };
 // Keep additions separate from the pinned legacy import so reimports retain them.
 export const archiveUpdated = updates.updated;
 export const legacy = {

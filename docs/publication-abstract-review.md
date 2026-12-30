@@ -1,6 +1,6 @@
 # Missing abstract review
 
-Reviewed all 98 paper pages. Before this change, 76 had an abstract and 22 did not. Added two verbatim publisher abstracts with explicit Creative Commons reuse terms and one abstract supplied by the user. Existing abstracts, titles, references and author lists are unchanged. No abstracts were paraphrased or invented.
+Reviewed all 98 paper pages. Before this change, 76 had an abstract and 22 did not. Added two verbatim publisher abstracts with explicit Creative Commons reuse terms and seven abstracts supplied by the user. Existing abstracts, titles, references and author lists are unchanged. No abstracts were paraphrased or invented.
 
 ## Added
 
@@ -11,19 +11,24 @@ The APS abstract is retained in its original publisher-deposited JATS form, obta
 
 - [10.1051/0004-6361/201629624](https://doi.org/10.1051/0004-6361/201629624) — user-supplied published abstract; five labelled paragraphs preserved, pasted entities decoded, isotope and solar-mass notation formatted. No wording changes.
 
+- [10.1038/s41550-016-0027](https://doi.org/10.1038/s41550-016-0027) — user-supplied abstract; isotope and reference-marker superscripts formatted. Only a missing space in “grainsfor” was restored; wording otherwise unchanged.
+
+- [10.1016/j.astropartphys.2017.01.007](https://doi.org/10.1016/j.astropartphys.2017.01.007) — user-supplied abstract; isotope superscripts, italic reaction symbols and E with cm subscript formatted. Wording unchanged, including the published laboratory name.
+
+- [10.1093/mnras/stw3029](https://doi.org/10.1093/mnras/stw3029) — user-supplied abstract; isotope superscripts, solar-mass notation and metallicity subscript formatted. Wording unchanged.
+
+- [10.1016/j.nima.2015.11.019](https://doi.org/10.1016/j.nima.2015.11.019) — user-supplied abstract; all supplied hyperlinks removed while keeping their visible text; isotope superscripts formatted. Wording unchanged.
+
+- [10.1088/0954-3899/36/4/045202](https://doi.org/10.1088/0954-3899/36/4/045202) — user-supplied abstract; isotope superscripts formatted. Wording unchanged.
+
+- [10.1016/j.nima.2006.09.093](https://doi.org/10.1016/j.nima.2006.09.093) — user-supplied abstract; all supplied hyperlinks and code formatting removed. Wording unchanged.
+
 ## Still without imported abstracts
 
-There are now 79 pages with abstracts. Of the 19 without an abstract, the erratum is intentionally excluded from the request. The remaining 18 records are listed below. Full verbatim reuse was not established for these records. The 2016 topical-issue editorial has no separately headed abstract in the published editorial. The erratum must never inherit the original article’s abstract. A missing abstract is not replaced with a generated summary. Exact publisher text supplied by the user can be imported without rewriting.
+There are now 85 pages with abstracts. Of the 13 without an abstract, the erratum and the 2016 topical-issue editorial are intentionally excluded from the request, as confirmed by the user. The remaining 11 records are listed below. Full verbatim reuse was not established for these records. The 2016 topical-issue editorial has no separately headed abstract in the published editorial. The erratum must never inherit the original article’s abstract. A missing abstract is not replaced with a generated summary. Exact publisher text supplied by the user can be imported without rewriting.
 
 | Paper | DOI |
 | --- | --- |
-| Origin of meteoritic stardust unveiled by a revised proton-capture rate of 17O | [10.1038/s41550-016-0027](https://doi.org/10.1038/s41550-016-0027) |
-| Big Bang 6Li nucleosynthesis studied deep underground (LUNA collaboration) | [10.1016/j.astropartphys.2017.01.007](https://doi.org/10.1016/j.astropartphys.2017.01.007) |
-| 22Ne and 23Na ejecta from intermediate-mass stars: the impact of the new LUNA rate for 22Ne(p,γ)23Na | [10.1093/mnras/stw3029](https://doi.org/10.1093/mnras/stw3029) |
-| Ultra-sensitive γ-ray spectroscopy set-up for investigating primordial lithium problem | [10.1016/j.nima.2015.11.019](https://doi.org/10.1016/j.nima.2015.11.019) |
-| Topical issue on underground nuclear astrophysics and solar neutrinos: Impact on astrophysics, solar and neutrino physics | [10.1140/epja/i2016-16088-y](https://doi.org/10.1140/epja/i2016-16088-y) |
-| Direct measurement of the 15N(p,γ)16O total cross section at novae energies | [10.1088/0954-3899/36/4/045202](https://doi.org/10.1088/0954-3899/36/4/045202) |
-| Study of beam heating effect in a gas target through Rutherford scattering | [10.1016/j.nima.2006.09.093](https://doi.org/10.1016/j.nima.2006.09.093) |
 | Enhanced electron screening in d(d,p)t for deuterated metals | [10.1140/epja/i2003-10125-0](https://doi.org/10.1140/epja/i2003-10125-0) |
 | The LUNA II 400 kV accelerator | [10.1016/s0168-9002(03)01435-9](https://doi.org/10.1016/s0168-9002(03)01435-9) |
 | Enhanced electron screening in d (d,p)t for deuterated Ta | [10.1007/s10050-002-8766-5](https://doi.org/10.1007/s10050-002-8766-5) |

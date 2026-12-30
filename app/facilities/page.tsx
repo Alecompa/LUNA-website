@@ -10,7 +10,7 @@ export default function Facilities() {
       <PageHead
         crumbs={[["Facilities"]]}
         title="Facilities"
-        lead="Two accelerators in operation in the underground halls of LNGS, and the 50 kV accelerator of the first LUNA experiments."
+        lead="Two accelerators in operation in the underground halls of the Gran Sasso National Laboratory, and the 50 kV accelerator of the first LUNA experiments."
       />
       <div className="shell page-end">
         {FACILITIES.map((f) => (

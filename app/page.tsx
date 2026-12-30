@@ -127,7 +127,7 @@ export default async function Home() {
             </div>
             <Fig figure={{
               ...FIGURES.depth,
-              caption: "Cosmic-ray flux versus depth. Different underground laboratories are underlined and the Gran Sasso National laboratory is among the deepest sites in the world.",
+              caption: "Cosmic-ray flux versus depth. Different underground laboratories are underlined and the Gran Sasso National Laboratory is among the deepest sites in the world.",
             }} />
           </div>
         </section>
@@ -151,7 +151,7 @@ export default async function Home() {
 
         <section className="section page-end" aria-labelledby="h-collab">
           <div className="collab">
-            <img src={asset(PHOTOS.collab)} alt="Members of the LUNA collaboration at Gran Sasso" width="1799" height="966" loading="lazy" />
+            <img src={asset(PHOTOS.collab)} alt="Members of the LUNA collaboration at the Gran Sasso National Laboratory" width="1799" height="966" loading="lazy" />
             <div>
               <h2 id="h-collab">The collaboration</h2>
               <p>

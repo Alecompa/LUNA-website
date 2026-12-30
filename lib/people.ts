@@ -56,9 +56,9 @@ const parsed = parse();
 export const spokesperson = { name: parsed.spokesperson, institution: parsed.spokesInst };
 // Two entries carry a second affiliation that the generic split misreads.
 export const institutions = parsed.list.map((i) =>
-  i.name.startsWith("Laboratori Nazionali del Gran Sasso")
-    ? { ...i, name: "INFN Laboratori Nazionali del Gran Sasso · GSSI (*)", city: "Assergi · L’Aquila" }
+  i.name.startsWith("Gran Sasso National Laboratory")
+    ? { ...i, name: "INFN Gran Sasso National Laboratory · GSSI (*)", city: "Assergi · L’Aquila" }
     : i.name.startsWith("Osservatorio Astronomico di Collurania")
-      ? { ...i, name: "Osservatorio Astronomico di Collurania and INFN LNGS", city: "Teramo" }
+      ? { ...i, name: "Osservatorio Astronomico di Collurania and INFN Gran Sasso National Laboratory", city: "Teramo" }
       : i,
 ).map((i) => ({ ...i, logos: (LOGOS[i.city] || []).map((f) => `/images/institutions/${f}`) }));

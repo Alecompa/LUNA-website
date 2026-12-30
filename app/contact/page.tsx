@@ -27,7 +27,7 @@ export default function Contact() {
           <Link className="text-link" href="/work-with-us/">Work with us</Link>
         </section>
         <section className="contact-card" aria-labelledby="c-lab">
-          <h2 id="c-lab">Laboratori Nazionali del Gran Sasso</h2>
+          <h2 id="c-lab">Gran Sasso National Laboratory</h2>
           <p>INFN, Assergi (L’Aquila), Italy</p>
           <a className="text-link" href="https://www.lngs.infn.it/">lngs.infn.it <ArrowUpRight size={16} aria-hidden /></a>
         </section>

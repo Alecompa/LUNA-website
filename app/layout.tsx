@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s · LUNA",
   },
   description:
-    "Nuclear astrophysics at the Gran Sasso National Laboratories. Explore the LUNA experiments, publications and thermonuclear reaction rates.",
+    "Nuclear astrophysics at the Gran Sasso National Laboratory. Explore the LUNA experiments, publications and thermonuclear reaction rates.",
   alternates: {
     types: {
       "application/rss+xml": [

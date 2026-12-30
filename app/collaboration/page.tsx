@@ -17,7 +17,7 @@ export default function Collaboration() {
         lead={`${members} researchers from ${institutions.length} institutions in ${countries.length} countries. Spokesperson: ${spokesperson.name}, INFN Roma.`}
       />
       <div className="shell page-end">
-        <img className="wide-photo" src={asset(PHOTOS.collab)} alt="Members of the LUNA collaboration at Gran Sasso" width="1799" height="966" />
+        <img className="wide-photo" src={asset(PHOTOS.collab)} alt="Members of the LUNA collaboration at the Gran Sasso National Laboratory" width="1799" height="966" />
 
         <section className="section" id="institutions" aria-labelledby="h-inst">
           <div className="section-head"><h2 className="h2" id="h-inst">Institutions</h2></div>

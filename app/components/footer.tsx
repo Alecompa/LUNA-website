@@ -10,7 +10,7 @@ export default function Footer() {
           <p>
             Laboratory for Underground Nuclear Astrophysics
             <br />
-            INFN Laboratori Nazionali del Gran Sasso
+            INFN Gran Sasso National Laboratory
             <br />
             Assergi (L’Aquila), Italy
           </p>
@@ -33,13 +33,13 @@ export default function Footer() {
         <nav aria-labelledby="f-contact">
           <h2 id="f-contact">Contact</h2>
           <Link href="/contact/">Get in touch</Link>
-          <a href="https://www.lngs.infn.it/">LNGS</a>
+          <a href="https://www.lngs.infn.it/">Gran Sasso National Laboratory</a>
           <a href="https://www.infn.it/">INFN</a>
         </nav>
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} The LUNA Collaboration</span>
-        <span>INFN Laboratori Nazionali del Gran Sasso</span>
+        <span>INFN Gran Sasso National Laboratory</span>
       </div>
     </footer>
   );

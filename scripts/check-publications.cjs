@@ -27,7 +27,9 @@ for (const [doi, record] of Object.entries(addedAbstracts)) {
   assert(record.abstract && (record.userProvided || record.license && record.licenseEvidenceUrl), `${doi}: retain source text and reuse evidence`);
   if (record.userProvided) {
     assert(record.originalText, `${doi}: retain the supplied abstract`);
-    assert.equal((paper.abstract.html.match(/<p(?:\s[^>]*)?>/g) || []).length, 5, `${doi}: preserve structured abstract paragraphs`);
+    if (doi === '10.1051/0004-6361/201629624') {
+      assert.equal((paper.abstract.html.match(/<p(?:\s[^>]*)?>/g) || []).length, 5, `${doi}: preserve structured abstract paragraphs`);
+    }
     assert(!/&#x|\\~|\*/.test(paper.abstract.html), `${doi}: decode pasted formatting`);
   }
 }
