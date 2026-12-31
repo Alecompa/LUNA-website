@@ -55,9 +55,12 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
   const cover = e.image && !curatedSources.has(e.image) && !photos.some((p) => p.src === e.image) ? e.image : undefined;
   const archivePhotos = photos.filter((p, index) => !curatedSources.has(p.src) && photos.findIndex((other) => other.src === p.src) === index);
   const galleryCount = Number(Boolean(cover)) + figs.length + archivePhotos.length;
-  const compactDescription = e.id === "10b-alpha" || e.id === "27al-pg";
+  const compactDescription = e.id === "10b-alpha" || e.id === "27al-pg" || e.id === "22ne-ag" || e.id === "12c-12c";
+  const descriptionText = e.id === "12c-12c"
+    ? text.replace(/<p>\s*<strong><sup>12<\/sup>C\+<sup>12<\/sup>C<\/strong>\s*<\/p>/i, "").replace(/<p>\s*<b>(?:Astrophysical Motivation|Experiment)<\/b>\s*<\/p>/gi, "").replace(/<br\s*\/?>\s*/gi, " ")
+    : text;
   const description = compactDescription
-    ? abstractNotationHtml(text.replace(/<\/p>\s*<p>/g, " ").replace(/<h[1-6]>(?:\s|&nbsp;)*<\/h[1-6]>/g, "").replace(/<h2>\s*Experimental setup\s*<\/h2>/i, ""))
+    ? abstractNotationHtml(descriptionText.replace(/<h[1-6]>(?:\s|&nbsp;)*<\/h[1-6]>/g, "").replace(/<h[1-6]>\s*(?:Experimental setup|Astrophysical Motivation|Experimental Aims)\s*<\/h[1-6]>/gi, "").replace(/<\/p>\s*<p>/g, " "))
     : text;
   const siblings = experiments.filter((x) => x.name === e.name && x.id !== e.id);
   const rate = rateFor(e.name);
@@ -74,7 +77,7 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
         <article>
           <LegacyContent html={description} className={compactDescription ? "experiment-description-compact" : ""} />
           {galleryCount > 0 && (
-            <div className={`experiment-gallery${galleryCount > 1 ? " two" : ""}`} aria-label="Experiment images">
+            <div className={`experiment-gallery${galleryCount > 1 ? " two" : ""}${e.id === "12c-12c" ? " carbon-fusion" : ""}`} aria-label="Experiment images">
               {cover && (
                 <figure className="fig">
                   <Zoomable src={asset(cover)} alt={`Setup for ${e.name}`} className="fig-frame photo" />

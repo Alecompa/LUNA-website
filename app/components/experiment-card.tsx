@@ -4,8 +4,9 @@ import { FACILITIES, FIGURES, stageById } from "@/lib/content";
 import { asset } from "@/lib/paths";
 import { Rx, Status } from "./ui";
 
-/** A photo for the card: the experiment's own, else a setup photo among its figures, else its facility. */
+/** A photo for the card: its dedicated cover, experiment photo, setup figure, or facility. */
 const thumb = (e: Experiment) =>
+  e.cardImage ||
   e.image ||
   (e.figures ?? []).map((f) => FIGURES[f]).find((f) => f.kind === "photo")?.src ||
   FACILITIES.find((f) => f.name === e.facility)?.image;

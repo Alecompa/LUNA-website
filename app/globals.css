@@ -457,6 +457,8 @@ input.field { min-width: 240px; }
 .experiment-gallery { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 32px; }
 .experiment-gallery.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .experiment-gallery .fig-frame { max-width: 100%; }
+/* Match the ²²Ne setup photo width at its 560px height limit. */
+.experiment-gallery.carbon-fusion { max-width: 727px; }
 .experiment-gallery .fig-frame img { max-height: 560px; object-fit: contain; }
 .experiment-description-compact p:last-child { margin-bottom: 0; }
 .experiment-description-compact + .experiment-gallery { margin-top: 36px; }

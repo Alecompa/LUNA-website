@@ -66,6 +66,7 @@ export const FIGURES = {
   n14bellotti: f("/media/figures/n14-bellotti-setup.jpg", 500, 376, "Angular-distribution setup for ¹⁴N(p,γ)¹⁵O at the Bellotti Ion Beam Facility.", "photo", "oxford", "Fig. 14"),
   c12c12: f("/media/figures/c12c12-setup.jpg", 520, 321, "The ¹²C+¹²C setup at the Bellotti facility, shielding open.", "photo", "oxford", "Fig. 15"),
   nealpha: f("/media/figures/ne22-alpha-setup.jpg", 520, 390, "The ²²Ne+α setup at the Bellotti facility.", "photo", "oxford", "Fig. 16"),
+  c12c12Setup: f("/media/photos/12c-12c-setup.webp", 2400, 1600, "The ¹²C+¹²C experimental setup at the INFN Bellotti Ion Beam Facility.", "photo"),
   ne22GammaSetup: f("/media/photos/22ne-ag-setup.webp", 2400, 1848, "The ²²Ne(α,γ)²⁶Mg experimental setup at the INFN Bellotti Ion Beam Facility.", "photo"),
   hpgeBackground: f("/media/figures/background-hpge.webp", 2401, 1017, "γ-ray background in a HPGe detector: surface laboratory (black) versus shielded at LUNA (red).", "plot", "annrev", "Fig. 3a"),
   dpg: f("/media/figures/dpg-sfactor.webp", 2401, 1179, "S-factor of D(p,γ)³He: LUNA data (red) against the literature.", "plot", "annrev", "Fig. 3b"),
@@ -179,6 +180,7 @@ export const OPEN_QUESTIONS = [
 export type ExperimentExtra = {
   stage: StageId;
   image?: string;
+  cardImage?: string;
   figures?: FigureId[];
   result?: string;
   energies?: string;
@@ -191,7 +193,7 @@ export const EXPERIMENT_EXTRA: Record<string, ExperimentExtra> = {
   shades: { stage: "he", image: "/media/photos/shades.webp", figures: ["nealpha"], result: "The main neutron source of the s-process in massive stars, studied with 18 ³He counters and 12 liquid scintillators.", technique: "Recirculating >99.995 % ²²Ne gas target" },
   "22ne-ag": { stage: "he", figures: ["ne22GammaSetup"] },
   "27al-pg": { stage: "nena", image: "/media/photos/27al-pg-silicon-array.webp" },
-  "12c-12c": { stage: "c", image: "/media/photos/12c-12c.webp", figures: ["c12c12"], result: "First direct access to the carbon-burning Gamow window, 1–2 MeV, where cross sections fall to sub-femtobarn.", technique: "HPGe at 0° with NaI anti-Compton shield" },
+  "12c-12c": { stage: "c", image: "/media/photos/12c-12c-setup.webp", cardImage: "/media/photos/12c-12c-home-cover.webp", figures: ["c12c12Setup"], result: "First direct access to the carbon-burning Gamow window, 1–2 MeV, where cross sections fall to sub-femtobarn.", technique: "HPGe at 0° with NaI anti-Compton shield" },
   "3he-3he-past": { stage: "pp", result: "Measured inside the solar Gamow peak: no resonance, ruling out a nuclear solution to the solar neutrino problem.", energies: "16.5–24.4 keV", technique: "Gas target · Si detectors" },
   "luna-136": { stage: "pp", result: "Electron screening at the lowest energies.", energies: "4.2–13.8 keV", technique: "Gas target · Si detectors" },
   "luna-137": { stage: "pp", result: "Electron screening in deuterated metals." },
