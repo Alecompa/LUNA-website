@@ -55,9 +55,9 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
   const cover = e.image && !curatedSources.has(e.image) && !photos.some((p) => p.src === e.image) ? e.image : undefined;
   const archivePhotos = photos.filter((p, index) => !curatedSources.has(p.src) && photos.findIndex((other) => other.src === p.src) === index);
   const galleryCount = Number(Boolean(cover)) + figs.length + archivePhotos.length;
-  const compactSquareGallery = e.id === "10b-alpha";
-  const description = compactSquareGallery
-    ? abstractNotationHtml(text.replace(/<\/p>\s*<p>/g, " ").replace(/<h[1-6]>(?:\s|&nbsp;)*<\/h[1-6]>/g, ""))
+  const compactDescription = e.id === "10b-alpha" || e.id === "27al-pg";
+  const description = compactDescription
+    ? abstractNotationHtml(text.replace(/<\/p>\s*<p>/g, " ").replace(/<h[1-6]>(?:\s|&nbsp;)*<\/h[1-6]>/g, "").replace(/<h2>\s*Experimental setup\s*<\/h2>/i, ""))
     : text;
   const siblings = experiments.filter((x) => x.name === e.name && x.id !== e.id);
   const rate = rateFor(e.name);
@@ -72,19 +72,18 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
       </PageHead>
       <div className="shell detail page-end">
         <article>
-          <LegacyContent html={description} className={compactSquareGallery ? "experiment-description-compact" : ""} />
+          <LegacyContent html={description} className={compactDescription ? "experiment-description-compact" : ""} />
           {galleryCount > 0 && (
-            <div className={`experiment-gallery${galleryCount > 1 ? " two" : ""}${compactSquareGallery ? " compact-square" : ""}`} aria-label="Experiment images">
+            <div className={`experiment-gallery${galleryCount > 1 ? " two" : ""}`} aria-label="Experiment images">
               {cover && (
                 <figure className="fig">
                   <Zoomable src={asset(cover)} alt={`Setup for ${e.name}`} className="fig-frame photo" />
                 </figure>
               )}
-              {figs.map((f) => <Fig key={f.src} figure={f} />)}
+              {figs.map((f) => <Fig key={f.src} figure={f} showCaption={false} />)}
               {archivePhotos.map((p) => (
                 <figure className="fig" key={p.src}>
-                  <Zoomable src={asset(p.src)} alt={p.alt} caption={p.caption} width={p.width} height={p.height} className="fig-frame photo" />
-                  {p.caption && <figcaption><Sup text={p.caption} /></figcaption>}
+                  <Zoomable src={asset(p.src)} alt={p.alt} width={p.width} height={p.height} className="fig-frame photo" />
                 </figure>
               ))}
             </div>

@@ -72,10 +72,12 @@ export function Fig({
   figure,
   cover,
   className = "",
+  showCaption = true,
 }: {
   figure: Figure;
   cover?: boolean;
   className?: string;
+  showCaption?: boolean;
 }) {
   const credit =
     figure.source && figure.source !== "archive"
@@ -86,15 +88,17 @@ export function Fig({
       <Zoomable
         src={asset(figure.src)}
         alt={figure.caption}
-        caption={figure.caption}
+        caption={showCaption ? figure.caption : undefined}
         width={figure.w}
         height={figure.h}
         className={`fig-frame ${cover ? "cover" : figure.kind}`}
       />
-      <figcaption>
-        <Sup text={figure.caption} />
-        <cite>{credit}</cite>
-      </figcaption>
+      {showCaption && (
+        <figcaption>
+          <Sup text={figure.caption} />
+          <cite>{credit}</cite>
+        </figcaption>
+      )}
     </figure>
   );
 }

@@ -459,9 +459,7 @@ input.field { min-width: 240px; }
 .experiment-gallery .fig-frame { max-width: 100%; }
 .experiment-gallery .fig-frame img { max-height: 560px; object-fit: contain; }
 .experiment-description-compact p:last-child { margin-bottom: 0; }
-.experiment-gallery.compact-square { max-width: 64ch; font-size: 17px; gap: 12px; margin-top: 36px; }
-.experiment-gallery.compact-square .fig-frame { display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; }
-.experiment-gallery.compact-square .fig-frame img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
+.experiment-description-compact + .experiment-gallery { margin-top: 36px; }
 @media (max-width: 480px) { .experiment-gallery.two { grid-template-columns: minmax(0, 1fr); } }
 .related a { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .related a:hover strong { color: var(--red); }
