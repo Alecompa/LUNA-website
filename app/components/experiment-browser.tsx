@@ -1,39 +1,30 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { STAGES, stageById } from "@/lib/content";
+import { FACILITIES, STAGES, stageById } from "@/lib/content";
 import type { Experiment } from "@/lib/site";
 import { reactionHtml } from "@/lib/format";
 import ExperimentCard from "./experiment-card";
 
 export default function ExperimentBrowser({ items }: { items: Experiment[] }) {
-  const facilities = useMemo(() => [...new Set(items.map((e) => e.facility))].sort(), [items]);
   const [stage, setStage] = useState("all");
-  const [facility, setFacility] = useState("all");
-  const [query, setQuery] = useState("");
   useEffect(() => {
     const h = window.location.hash.slice(1);
     if (STAGES.some((s) => s.id === h)) setStage(h);
   }, []);
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase();
-    return items.filter(
-      (e) =>
-        (stage === "all" || e.stage === stage) &&
-        (facility === "all" || e.facility === facility) &&
-        `${e.name} ${e.pi} ${e.facility}`.toLowerCase().includes(q),
-    );
-  }, [items, stage, facility, query]);
+  const filtered = useMemo(() => items.filter((e) => stage === "all" || e.stage === stage), [items, stage]);
   const ongoing = filtered.filter((e) => e.status === "ongoing");
   const past = filtered.filter((e) => e.status === "past");
+  const acceleratorNames = [...new Set([...FACILITIES.slice().reverse().map((f) => f.name), ...past.map((e) => e.facility)])];
+  const completedGroups = acceleratorNames
+    .map((name) => ({ name, experiments: past.filter((e) => e.facility === name) }))
+    .filter((group) => group.experiments.length > 0);
   const reset = () => {
     setStage("all");
-    setFacility("all");
-    setQuery("");
   };
   return (
     <>
-      <div className="toolbar">
+      <div className="toolbar toolbar-experiments">
         <div className="filters" role="group" aria-label="Burning stage">
           <button aria-pressed={stage === "all"} onClick={() => setStage("all")}>All stages</button>
           {STAGES.map((s) => (
@@ -41,13 +32,6 @@ export default function ExperimentBrowser({ items }: { items: Experiment[] }) {
               {s.short}
             </button>
           ))}
-        </div>
-        <div className="fields">
-          <select className="field" value={facility} onChange={(e) => setFacility(e.target.value)} aria-label="Facility">
-            <option value="all">All facilities</option>
-            {facilities.map((f) => <option key={f}>{f}</option>)}
-          </select>
-          <input type="search" className="field" placeholder="Search reaction or PI" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search experiments" />
         </div>
       </div>
 
@@ -62,12 +46,22 @@ export default function ExperimentBrowser({ items }: { items: Experiment[] }) {
       {past.length > 0 && (
         <>
           <h2 className="block-title" id="past">Completed ({past.length})</h2>
-          <div className="exp-list">
-            {past.map((e) => (
-              <Link key={e.id} href={`/experiments/${e.id}/`} className="exp-row">
-                <strong dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) }} />
-                <span>{stageById(e.stage).name} · {e.facility}</span>
-              </Link>
+          <div className="exp-groups">
+            {completedGroups.map(({ name, experiments }) => (
+              <section key={name} className="exp-group" aria-label={`${name} completed experiments`}>
+                <div className="exp-group-heading">
+                  <h3>{name}</h3>
+                  <span>{experiments.length} {experiments.length === 1 ? "experiment" : "experiments"}</span>
+                </div>
+                <div className="exp-list">
+                  {experiments.map((e) => (
+                    <Link key={e.id} href={`/experiments/${e.id}/`} className="exp-row">
+                      <strong dangerouslySetInnerHTML={{ __html: reactionHtml(e.title) }} />
+                      <span>{stageById(e.stage).name}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </>
