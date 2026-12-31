@@ -4934,7 +4934,10 @@
     "source": "https://api.crossref.org/works/10.1140/epja/s10050-020-00149-1",
     "publisherUrl": "https://link.springer.com/10.1140/epja/s10050-020-00149-1",
     "checkedAt": "2026-12-30",
-    "date": "2020-05-20"
+    "date": "2020-05-20",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://link.springer.com/article/10.1140/epja/s10050-020-00149-1",
+    "collaborationNote": "Explicit collaboration credit below the article title."
   },
   "2020-a-new-approach-to-monitor-13c-targets-degradation-in-situ": {
     "titleHtml": "A new approach to monitor <sup>13</sup>C-targets degradation in situ for <sup>13</sup>C(α,n)<sup>16</sup>O cross-section measurements at LUNA",
@@ -9097,7 +9100,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevlett.109.202501",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevLett.109.202501",
     "checkedAt": "2026-12-30",
-    "date": "2012-11-13"
+    "date": "2012-11-13",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.109.202501",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "2012-preparation-and-characterisation-of-isotopically-enriched-ta2o5-targets-for": {
     "titleHtml": "Preparation and characterisation of isotopically enriched Ta2O5 targets for nuclear astrophysics studies",
@@ -9665,7 +9671,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevc.83.045804",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevC.83.045804",
     "checkedAt": "2026-12-30",
-    "date": "2011-04-19"
+    "date": "2011-04-19",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.83.045804",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "2010-constraining-the-s-factor-of-15n-p-g-16o": {
     "titleHtml": "Constraining the S factor of <sup>15</sup>N(p,γ)<sup>16</sup>O at astrophysical energies",
@@ -10019,7 +10028,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevc.82.015801",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevC.82.015801",
     "checkedAt": "2026-12-30",
-    "date": "2010-07-06"
+    "date": "2010-07-06",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.82.015801",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "2010-an-actively-vetoed-clover-g-detector-for-nuclear-astrophysics": {
     "titleHtml": "An actively vetoed Clover γ-detector for nuclear astrophysics at LUNA",
@@ -10690,7 +10702,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevc.78.022802",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevC.78.022802",
     "checkedAt": "2026-12-30",
-    "date": "2008-08-21"
+    "date": "2008-08-21",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.78.022802",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "2008-nuclear-astrophysics-at-luna-status-and-perspectives": {
     "titleHtml": "Nuclear Astrophysics At LUNA: Status And Perspectives",
@@ -11398,7 +11413,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevc.75.065803",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevC.75.065803",
     "checkedAt": "2026-12-30",
-    "date": "2007-06-13"
+    "date": "2007-06-13",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.75.065803",
+    "collaborationNote": "Collaboration credit in the publisher author listing."
   },
   "2007-3he-a-g-7be-cross-section-at-low-energies": {
     "titleHtml": "<sup>3</sup>He(α,γ)<sup>7</sup>Be cross section at low energies",
@@ -11535,7 +11553,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevc.75.035805",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevC.75.035805",
     "checkedAt": "2026-12-30",
-    "date": "2007-03-12"
+    "date": "2007-03-12",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.75.035805",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "2006-activation-measurement-of-the-3he-a-g-7be-cross": {
     "titleHtml": "Activation Measurement of the <sup>3</sup>He(α,γ)<sup>7</sup>Be Cross Section at Low Energy",
@@ -11672,7 +11693,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevlett.97.122502",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevLett.97.122502",
     "checkedAt": "2026-12-30",
-    "date": "2006-09-19"
+    "date": "2006-09-19",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.97.122502",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "2006-low-energy-measurement-of-the-14n-p-g-15o": {
     "titleHtml": "Low energy measurement of the 14N(p,γ)15O total cross section at the LUNA underground facility",
@@ -11812,7 +11836,10 @@
     "type": "journal-article",
     "source": "https://api.crossref.org/works/10.1016/j.nuclphysa.2006.09.001",
     "publisherUrl": "https://linkinghub.elsevier.com/retrieve/pii/S0375947406005902",
-    "checkedAt": "2026-12-30"
+    "checkedAt": "2026-12-30",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://www.sciencedirect.com/science/article/pii/S0375947406005902",
+    "collaborationNote": "Collaboration listed as a group author."
   },
   "2006-first-measurement-of-the-14n-p-g-15o-cross": {
     "titleHtml": "First measurement of the 14N(p,γ)15O cross section down to 70 keV",
@@ -11952,7 +11979,10 @@
     "type": "journal-article",
     "source": "https://api.crossref.org/works/10.1016/j.physletb.2006.02.021",
     "publisherUrl": "https://linkinghub.elsevier.com/retrieve/pii/S0370269306001973",
-    "checkedAt": "2026-12-30"
+    "checkedAt": "2026-12-30",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://www.sciencedirect.com/science/article/pii/S0370269306001973",
+    "collaborationNote": "Collaboration listed as a group author."
   },
   "2006-study-of-beam-heating-effect-in-a-gas-target": {
     "titleHtml": "Study of beam heating effect in a gas target through Rutherford scattering",
@@ -12241,7 +12271,10 @@
     "source": "https://api.crossref.org/works/10.1140/epja/i2005-10138-7",
     "publisherUrl": "http://link.springer.com/10.1140/epja/i2005-10138-7",
     "checkedAt": "2026-12-30",
-    "date": "2005-10-12"
+    "date": "2005-10-12",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://archive.int.washington.edu/PROGRAMS/solar_papers/14N%2Bp/imbriani.pdf",
+    "collaborationNote": "Published article credits LUNA Collaboration in the title author-attribution footnote on page 455."
   },
   "2005-feasibility-of-low-energy-radiative-capture-experiments-at-the-luna-underground": {
     "titleHtml": "Feasibility of low-energy radiative-capture experiments at the LUNA underground accelerator facility",
@@ -13193,7 +13226,10 @@
     "type": "journal-article",
     "source": "https://api.crossref.org/works/10.1016/s0168-9002(02)00577-6",
     "publisherUrl": "https://linkinghub.elsevier.com/retrieve/pii/S0168900202005776",
-    "checkedAt": "2026-12-30"
+    "checkedAt": "2026-12-30",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://people.na.infn.it/~imbriani/papers/luna_gastarget.pdf",
+    "collaborationNote": "Published article explicitly credits The LUNA collaboration before the abstract on page 160."
   },
   "2002-first-measurement-of-the-d-p-g-3he-cross": {
     "titleHtml": "First measurement of the d(p,γ)3He cross section down to the solar Gamow peak",
@@ -13353,7 +13389,10 @@
     "type": "journal-article",
     "source": "https://api.crossref.org/works/10.1016/s0375-9474(02)00749-2",
     "publisherUrl": "https://linkinghub.elsevier.com/retrieve/pii/S0375947402007492",
-    "checkedAt": "2026-12-30"
+    "checkedAt": "2026-12-30",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://www.sciencedirect.com/science/article/abs/pii/S0375947402007492",
+    "collaborationNote": "Collaboration listed as a group author."
   },
   "2002-enhanced-electron-screening-in-d-d-p-t-for": {
     "titleHtml": "Enhanced electron screening in d (d,p)t for deuterated Ta",
@@ -14203,7 +14242,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevlett.82.5205",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevLett.82.5205",
     "checkedAt": "2026-12-30",
-    "date": "1999-06-28"
+    "date": "1999-06-28",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.5205",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "1998-cross-section-of-3he-3he-2p-4he-measured-at": {
     "titleHtml": "Cross section of <sup>3</sup>He(<sup>3</sup>He,2p)<sup>4</sup>He measured at solar energies",
@@ -14296,7 +14338,10 @@
     "source": "https://api.crossref.org/works/10.1103/physrevc.57.2700",
     "publisherUrl": "https://link.aps.org/doi/10.1103/PhysRevC.57.2700",
     "checkedAt": "2026-12-30",
-    "date": "1998-05-01"
+    "date": "1998-05-01",
+    "collaboration": "LUNA",
+    "collaborationSource": "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.57.2700",
+    "collaborationNote": "Collaboration credit following the author list."
   },
   "1996-measurements-of-the-3he-3he-2p-4he-cross-section": {
     "titleHtml": "Measurement of the 3He(3He,2p)4He cross section within the solar Gamow peak",

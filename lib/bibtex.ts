@@ -24,6 +24,8 @@ export type PublishedReference = {
   type: string;
   date?: string;
   collaboration?: string;
+  collaborationSource?: string;
+  collaborationNote?: string;
 };
 
 /** Use the complete publisher author list and structured reference fields. */

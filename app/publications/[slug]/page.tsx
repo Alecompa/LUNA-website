@@ -43,7 +43,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           {p.highlight && <span className="status ongoing">Highlight</span>}
         </p>
         <Rx as="h1" className="h1" html={p.titleHtml} />
-        <PaperAuthors authors={authors} />
+        <PaperAuthors authors={authors} lunaCollaboration={p.lunaCollaboration} />
         <div className="actions">
           {p.href && (
             <a className="btn btn-primary" href={p.href}>

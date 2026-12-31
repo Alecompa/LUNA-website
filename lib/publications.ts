@@ -22,6 +22,8 @@ export type Publication = {
   href?: string;
   authorsHtml: string;
   authors: string;
+  /** Explicit group-author credit in the published reference. */
+  lunaCollaboration: boolean;
   stage: StageId;
   figure?: Figure;
   summary?: string;
@@ -148,6 +150,7 @@ function build(): Publication[] {
       href,
       authorsHtml,
       authors: plainTitle(authorsHtml),
+      lunaCollaboration: /^(?:the\s+)?luna(?:\s+collaboration)?$/i.test(verified?.collaboration?.trim() ?? ""),
       stage: kind === "instrument" && !extra.experiment ? "methods" : stage,
       figure: extra.figure ? FIGURES[extra.figure] : undefined,
       summary: extra.summary,
@@ -201,7 +204,7 @@ function withBibtex(list: Publication[]) {
       {
         title: p.title,
         authors: authorList(p.authors),
-        collaboration: /LUNA Collaboration/.test(p.authors),
+        collaboration: p.lunaCollaboration,
         journal: p.journal,
         year: p.year,
         doi: p.doi,

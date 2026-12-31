@@ -51,6 +51,9 @@ for (const paper of publications) {
   const names = record.authors.map(a => `${a.given} ${a.family}`);
   assert.equal(new Set(names).size, names.length, `${paper.slug}: duplicate author`);
   assert.deepEqual(authorList(paper.authors), names, `${paper.slug}: names or order changed`);
+  assert.equal(paper.lunaCollaboration, record.collaboration === 'LUNA', `${paper.slug}: incorrect collaboration label`);
+  assert.equal(paper.bibtex.includes('collaboration = "LUNA"'), paper.lunaCollaboration, `${paper.slug}: BibTeX collaboration differs from page`);
+  if (record.collaborationSource) assert(record.collaborationNote, `${paper.slug}: missing collaboration evidence`);
   assert.equal(paper.year, record.year);
   assert.equal(paper.href, `https://doi.org/${record.doi}`);
   assert.equal(paper.doi, record.doi);
@@ -74,4 +77,7 @@ const editorsCase = publications.find(p => p.doi === '10.1063/1.2939316');
 assert.equal(authorList(editorsCase.authors).length, 30, 'Volume editors must not become paper authors');
 const piatti = publications.find(p => p.doi.endsWith('s10050-022-00827-2'));
 assert.equal(authorList(piatti.authors).length, 47, 'Surname-first archive names must not be split into extra authors');
+assert(publications.find(p => p.doi === '10.1140/epja/s10050-020-00149-1').lunaCollaboration, 'Publisher collaboration credit must be retained');
+assert(!publications.find(p => p.doi === '10.1103/physrevc.110.l032801').lunaCollaboration, 'A mention in the abstract is not a group-author credit');
+assert(!publications.find(p => p.doi === '10.1038/s41586-020-2878-4').lunaCollaboration, 'Collaboration membership does not establish a group-author credit');
 console.log(`Publication checks passed: ${publications.length} unique DOI records, ${authors} author entries, matching page/BibTeX authors and references.`);
