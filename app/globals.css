@@ -294,10 +294,12 @@ sub { vertical-align: -0.2em; }
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .feature h2 { font-size: var(--fs-h2); }
 .feature p { margin-top: 14px; color: var(--muted); max-width: 56ch; }
-.feature-gamow { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
-.feature-gamow .fig { max-width: 440px; }
+.feature-gamow { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
 .feature-depth { align-items: start; }
 .feature-depth p { margin-top: 0; }
+/* Consistent plot widths on About LUNA; keep the taller Gamow plot readable. */
+.feature-gamow .fig-frame, #underground .fig-frame, .feature-depth .fig-frame { width: 100%; }
+#underground .fig-frame img, .feature-depth .fig-frame img { width: 100%; aspect-ratio: 1473 / 710; object-fit: contain; }
 .facts-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin-top: 28px; border-top: 1px solid var(--rule); }
 .facts-inline div { padding: 14px 16px 0 0; }
 .facts-inline dt { font-size: 22px; font-weight: 600; }
@@ -430,7 +432,7 @@ input.field { min-width: 240px; }
 .pub-list { display: flex; flex-direction: column; }
 .pub-year { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--rule); padding-block: 24px; }
 .thesis-list > .pub-year:first-child { border-top: 0; }
-.pub-year > h2, .pub-year > .year { font-size: 22px; color: var(--red); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pub-year > h2, .pub-year > .year { font-size: 22px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 .pub-items { display: flex; flex-direction: column; }
 .pub-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 24px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .pub-items .pub-row:last-child { border-bottom: 0; }
