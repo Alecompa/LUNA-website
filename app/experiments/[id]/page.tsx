@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { experiments, experimentById, asset, rateFor } from "@/lib/site";
 import { FIGURES, stageById } from "@/lib/content";
 import { publicationsFor } from "@/lib/publications";
+import { abstractNotationHtml } from "@/lib/format";
 import { PageHead, Fig, Rx, Status } from "@/app/components/ui";
 import LegacyContent from "@/app/components/legacy-content";
+import Zoomable from "@/app/components/zoomable";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,12 +26,39 @@ const body = (html: string) =>
 const withoutPublications = (html: string) =>
   html.replace(/<(h4|p)>\s*(?:<strong>)?Publications:?(?:<\/strong>)?\s*<\/\1>[\s\S]*$/, "</div>");
 
+// Move the archive's standalone image paragraphs and captioned figures into the
+// same gallery as the curated photos, leaving the surrounding prose intact.
+function separateImages(html: string) {
+  const photos: { src: string; alt: string; caption?: string; width?: number; height?: number }[] = [];
+  const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))?.[1];
+  const text = html.replace(
+    /<figure\b[^>]*>\s*(<img\b[^>]*>)\s*(?:<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>)?\s*<\/figure>|<p\b[^>]*>(?:\s|&nbsp;)*?(<img\b[^>]*>)(?:\s|&nbsp;)*?<\/p>/gi,
+    (original, figureImage, caption, paragraphImage) => {
+      const tag = figureImage || paragraphImage;
+      const src = attribute(tag, "src");
+      if (!src) return original;
+      photos.push({ src, alt: attribute(tag, "alt") || "Experimental setup", caption, width: Number(attribute(tag, "width")) || undefined, height: Number(attribute(tag, "height")) || undefined });
+      return "";
+    },
+  ).replace(/<div class="setup-photos">\s*<\/div>/g, "");
+  return { text, photos };
+}
+
 export default async function ExperimentPage({ params }: { params: Promise<{ id: string }> }) {
   const e = experimentById((await params).id);
   if (!e) notFound();
   const stage = stageById(e.stage);
   const pubs = publicationsFor(e.id);
   const figs = (e.figures ?? []).map((f) => FIGURES[f]);
+  const { text, photos } = separateImages(pubs.length ? withoutPublications(body(e.html)) : body(e.html));
+  const curatedSources = new Set(figs.map((f) => f.src));
+  const cover = e.image && !curatedSources.has(e.image) && !photos.some((p) => p.src === e.image) ? e.image : undefined;
+  const archivePhotos = photos.filter((p, index) => !curatedSources.has(p.src) && photos.findIndex((other) => other.src === p.src) === index);
+  const galleryCount = Number(Boolean(cover)) + figs.length + archivePhotos.length;
+  const compactSquareGallery = e.id === "10b-alpha";
+  const description = compactSquareGallery
+    ? abstractNotationHtml(text.replace(/<\/p>\s*<p>/g, " ").replace(/<h[1-6]>(?:\s|&nbsp;)*<\/h[1-6]>/g, ""))
+    : text;
   const siblings = experiments.filter((x) => x.name === e.name && x.id !== e.id);
   const rate = rateFor(e.name);
   return (
@@ -43,19 +72,23 @@ export default async function ExperimentPage({ params }: { params: Promise<{ id:
       </PageHead>
       <div className="shell detail page-end">
         <article>
-          {e.result && (
-            <div className="result">
-              <h2>Key result</h2>
-              <p><Sup text={e.result} /></p>
-            </div>
-          )}
-          {e.image && <img className="detail-photo" src={asset(e.image)} alt={`Setup for ${e.name}`} />}
-          {figs.length > 0 && (
-            <div className={figs.length > 1 ? "detail-figs two" : "detail-figs"}>
+          <LegacyContent html={description} className={compactSquareGallery ? "experiment-description-compact" : ""} />
+          {galleryCount > 0 && (
+            <div className={`experiment-gallery${galleryCount > 1 ? " two" : ""}${compactSquareGallery ? " compact-square" : ""}`} aria-label="Experiment images">
+              {cover && (
+                <figure className="fig">
+                  <Zoomable src={asset(cover)} alt={`Setup for ${e.name}`} className="fig-frame photo" />
+                </figure>
+              )}
               {figs.map((f) => <Fig key={f.src} figure={f} />)}
+              {archivePhotos.map((p) => (
+                <figure className="fig" key={p.src}>
+                  <Zoomable src={asset(p.src)} alt={p.alt} caption={p.caption} width={p.width} height={p.height} className="fig-frame photo" />
+                  {p.caption && <figcaption><Sup text={p.caption} /></figcaption>}
+                </figure>
+              ))}
             </div>
           )}
-          <LegacyContent html={pubs.length ? withoutPublications(body(e.html)) : body(e.html)} />
           {pubs.length > 0 && (
             <>
               <h2 className="block-title">Publications</h2>
