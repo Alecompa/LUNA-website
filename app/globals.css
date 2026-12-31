@@ -429,7 +429,8 @@ input.field { min-width: 240px; }
 .highlight-card:hover h3 { color: var(--red); }
 .pub-list { display: flex; flex-direction: column; }
 .pub-year { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--rule); padding-block: 24px; }
-.pub-year > h2, .pub-year > .year { font-size: 22px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.thesis-list > .pub-year:first-child { border-top: 0; }
+.pub-year > h2, .pub-year > .year { font-size: 22px; color: var(--red); font-weight: 600; font-variant-numeric: tabular-nums; }
 .pub-items { display: flex; flex-direction: column; }
 .pub-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 24px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .pub-items .pub-row:last-child { border-bottom: 0; }

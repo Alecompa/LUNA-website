@@ -56,7 +56,6 @@ export default function PublicationBrowser({ items }: { items: Item[] }) {
                     <h4 dangerouslySetInnerHTML={{ __html: reactionHtml(p.titleHtml) }} />
                     <p className="pub-meta">
                       <span>{p.short}</span>
-                      {p.highlight && <span className="hl">Highlight</span>}
                     </p>
                   </div>
                   {p.thumb ? (
